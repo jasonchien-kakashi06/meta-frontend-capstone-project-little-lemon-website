@@ -1,4 +1,4 @@
-import "./App.css";
+import './index.css';
 
 import littleLemonLogo from "./assets/header_logo.svg";
 import heroSectionImage from "./assets/hero_section_image.jpg";
@@ -13,24 +13,13 @@ import about_photo1 from "./assets/about_photo1.jpg";
 import about_photo2 from "./assets/about_photo2.jpg";
 import footer_logo from "./assets/footer_logo.png";
 
+import Header from "./components/Header";
+
+
 function App() {
     return (
         <>
-            { /* header section with nav links */}
-            <header aria-label="Header">
-                <nav>
-                    <img src={littleLemonLogo} alt="little lemon logo" />
-                    
-                    <ul>
-                        <li><a href="/#">Home</a></li>
-                        <li><a href="/#">About</a></li>
-                        <li><a href="/#">Menu</a></li>
-                        <li><a href="/#">Reservation</a></li>
-                        <li><a href="/#">Order Online</a></li>
-                        <li><a href="/#">Login</a></li>
-                    </ul>
-                </nav>
-            </header>
+            <Header />
             { /* hero section */ }
             <section aria-label="Hero Section" style={{ backgroundColor:"#495E57", padding: "2rem", color:"#FFFFFF" }}>
                 <div>
