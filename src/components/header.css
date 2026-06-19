@@ -1,0 +1,36 @@
+header {
+    min-height: 125px;
+}
+
+header img {
+    width: 150px;
+    grid-column: 2 / span 3;
+    /* col2 grid line (gl) to col5 gl cover 3 col tracks */
+    cursor: pointer;
+}
+
+header nav {
+    grid-column: 5 / span 8;
+    /* col 5 to col 13 gl to cover 8 col tracks */
+}
+
+header img {
+    align-self: center;
+}
+
+header nav {
+    align-self: center;
+    /* this controls the grid child items which is the header nav */
+    /* header ehe grid layout container */
+}
+header nav ul {
+    display: flex;
+    gap: 2rem;
+    align-self: center;
+}
+
+header nav ul a {
+    font-family: var(--headerFont);
+    font-size: 1rem;
+}
+

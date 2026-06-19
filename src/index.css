@@ -15,3 +15,32 @@ body {
   column-gap: 20px;
   padding-inline: 70px;
 }
+
+ul {
+  list-style: none;
+}
+
+a { 
+  text-decoration: none;
+  color: var(--bodyParagraph);
+}
+
+a:hover {
+  color: #000000;
+  text-decoration: underline;
+  text-decoration-color: var(--pYellowHover);
+}
+
+
+:root {
+  /* Fonts & Sizes */
+  --headerFont: "Markazi Text", serif;
+
+  /* Primary Colors */
+  --pYellowHover: #f7dc57;
+
+  /* Words Colors */
+  --bodyParagraph: #333333;
+
+  
+}

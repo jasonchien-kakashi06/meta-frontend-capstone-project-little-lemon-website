@@ -1,6 +1,5 @@
 import './index.css';
 
-import littleLemonLogo from "./assets/header_logo.svg";
 import heroSectionImage from "./assets/hero_section_image.jpg";
 import greekSalad from "./assets/greek_salad.jpg";
 import bruchetta from "./assets/bruchetta.jpg";
@@ -14,6 +13,7 @@ import about_photo2 from "./assets/about_photo2.jpg";
 import footer_logo from "./assets/footer_logo.png";
 
 import Header from "./components/Header";
+import Footer from "./components/Footer";
 
 
 function App() {
@@ -169,47 +169,7 @@ function App() {
             </section>
 
             { /* footer section */ }
-            <footer aria-label="Footer">
-                <img src={footer_logo} alt="Little Lemon Footer Logo" width="202" height="361" />
-                <div>
-                    <div>
-                        <h4>Navigation</h4>
-                        <ul>
-                            <li><a href="/#">Home</a></li>
-                            <li><a href="/#">About</a></li>
-                            <li><a href="/#">Menu</a></li>
-                            <li><a href="/#">Reservation</a></li>
-                            <li><a href="/#">Order Online</a></li>
-                            <li><a href="/#">Login</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4>Hours & Contacts</h4>
-                        <ul>
-                            <li>Business Hours:</li>
-                            <li>Tuesday - Sunday</li>
-                            <li>10:30 AM - 11:00 PM</li>
-                            <li>Address:</li>
-                            <li>1500 West Taylor Street</li>
-                            <li>Chicago, IL 60607</li>
-                            <li>Phone Number:</li>
-                            <li>709-709-7709</li>
-                            <li><a href="/#" >Email Us</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4>Social Media Links</h4>
-                        <ul>
-                            <li><a href="/#">Facebook</a></li>
-                            <li><a href="/#">Instagram</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div>
-                    <p>2026 © Little lemon</p>
-                </div>
-            </footer>
-            
+            <Footer />            
         </>
     );
 }
