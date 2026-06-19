@@ -1,0 +1,66 @@
+.hero-section {
+    position: relative;
+    background-color: var(--pGreen);
+    height: 400px;
+}
+
+.hero-section > .hero-content-container {
+    grid-column: 2 / span 5;
+    /* col2 gl to col7 gl span 5 col tracks */
+    display:flex;
+    margin-top: 30px;
+    align-items: center;
+    flex-direction: column;
+}
+
+.hero-section > .hero-content-container > .hero-content {
+    max-width: 300px;
+}
+
+.hero-section > .hero-content-container > .hero-content > .title-container > h1 {
+    /* font-size:  var(--mainH); */
+    font-size: 50px;
+    color: var(--pYellow);
+}
+
+.hero-section > .hero-content-container > .hero-content > .title-container > .sub-heading {
+    color: var(--wPH);
+}
+
+
+.hero-section > .hero-content-container > .hero-content > p {
+    font-size: var(--pMd);
+    color: var(--wPH);
+    opacity: 0.8;
+    margin-bottom: 2rem;
+}
+
+.hero-section > .img-container {
+    grid-column: 7 / span 5;
+    /* col7 gl to col12 gl ; span 5 col tracks */
+    justify-self: center;
+    position: absolute;
+    top: 20px;
+    width: 370px;
+    height: 420px;
+}
+
+.hero-section > .img-container > img {
+    border-radius: 20px;
+}
+
+/* if the device is `screen` and the viewport's width <= 1024 */
+@media screen and (max-width: 1024px) {
+    .hero-section > .hero-content-container {
+        /* grid-column: 1 / span 6; */
+        grid-column-start: 1;
+        grid-column-end: 7;
+    }
+
+    .hero-section > .img-container {
+        /* grid-column: 7 / span 6; */
+        grid-column-start: 7;
+        grid-column-end: 13;
+    }
+
+}

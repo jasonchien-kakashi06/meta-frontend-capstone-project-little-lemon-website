@@ -1,11 +1,12 @@
-import heroSectionImage from "../../assets/hero_section_image.jpg";
 import "./hero.css"
+import heroSectionImage from "../../assets/hero_section_image.jpg";
+import Button from "../button/Button.jsx";
 
 
 const Hero = () => {
     return (
         <>
-            <div>
+            <div className="hero-content-container">
                 <div className="hero-content">
                     <div className="title-container">
                         <h1>Little Lemon</h1>
@@ -14,7 +15,7 @@ const Hero = () => {
                     <p>
                         We are family owned Mediterranean restaurant, focused on traditional recipes served with a modern twist.
                     </p>
-                    <button>Reserve a table</button>
+                    <Button text="Reserve a Table"></Button>
                 </div>
             </div>
             <div className="img-container">

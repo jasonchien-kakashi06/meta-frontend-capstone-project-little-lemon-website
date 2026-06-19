@@ -1,0 +1,17 @@
+.primary-btn {
+    color: var(--bH);
+    font-family: var(--paragraphFont);
+    font-size: var(--pMd);
+    font-weight: 700;
+    background-color: var(--pYellow);
+    border-radius: 1rem;
+    min-width: 200px;
+    min-height: 50px;
+    cursor:pointer;
+}
+
+
+.primary-btn:hover {
+    color: #333333;
+    background-color: #f7dc57;
+}
