@@ -35,9 +35,14 @@ a:hover {
 :root {
   /* Fonts & Sizes */
   --headerFont: "Markazi Text", serif;
+  --paragraphFont: "Karla, sans-serif";
 
   /* Primary Colors */
+  --pGreen: #495e57;
   --pYellowHover: #f7dc57;
+
+  /* Secondary Colors */
+  --highlight: #edefee;
 
   /* Words Colors */
   --bodyParagraph: #333333;

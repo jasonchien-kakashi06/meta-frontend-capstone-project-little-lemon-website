@@ -1,4 +1,63 @@
 footer {
     position: relative;
     min-height: 420px;
+    background-color: var(--highlight);
+}
+
+footer .footerLogo {
+    grid-column: 3 / span 2;
+    /* col3 gl to col5 gl span 2 column tracks */
+    align-self: center;
+    width: 150px;
+}
+
+footer h4 {
+    font-family: var(--paragraphFont);
+    font-weight: 500;
+    /* --smExH: 20px */
+    font-size: 20px;
+    color: var(--pGreen);
+}
+
+footer a, footer li {
+    font-family: var(--paragraphFont);
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--bodyParagraph);
+}
+
+
+
+footer > div:first-of-type {
+    grid-column: 5 / span 6;
+    /* col5 gl to col11 gl span 6 column tracks */
+    display: flex;
+    /* align-items: center; */
+}
+
+footer > div:first-of-type > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+footer ul {
+    display: flex;
+    flex-direction: column;
+    /* gap: 6px; */
+    /* margin-left: 6px; */
+}
+
+footer > div:last-child {
+    /* force the copyright go into the next row since we need 12 column tracks */
+    grid-column: span 12;
+    display: flex;
+    justify-content: center;
+}
+
+
+footer > div:last-child p {
+    align-self: flex-end;
 }

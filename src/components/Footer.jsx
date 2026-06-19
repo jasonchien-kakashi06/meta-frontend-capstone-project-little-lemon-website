@@ -4,40 +4,42 @@ import footer_logo from "../assets/footer_logo.png";
 const Footer = () => {
     return (
             <footer aria-label="Footer" className="twelveColGrid">
-                <img src={footer_logo} alt="Little Lemon Footer Logo" className="footerLogo" width="202" height="361" />
+                <img src={footer_logo} alt="Little Lemon Footer Logo" className="footerLogo" height="361" />
                 
                 <div>
-                    <div aira-label="Footer Navigation">
-                        <h4>Navigation</h4>
-                        <ul>
-                            <li><a href="/#">Home</a></li>
-                            <li><a href="/#">About</a></li>
-                            <li><a href="/#">Menu</a></li>
-                            <li><a href="/#">Reservation</a></li>
-                            <li><a href="/#">Order Online</a></li>
-                            <li><a href="/#">Login</a></li>
-                        </ul>
-                    </div>
-                    <div aria-label="Hours & Contacts">
-                        <h4>Hours & Contacts</h4>
-                        <ul>
-                            <li>Business Hours:</li>
-                            <li>Tuesday - Sunday</li>
-                            <li>10:30 AM - 11:00 PM</li>
-                            <li>Address:</li>
-                            <li>1500 West Taylor Street</li>
-                            <li>Chicago, IL 60607</li>
-                            <li>Phone Number:</li>
-                            <li>709-709-7709</li>
-                            <li><a href="/#" >Email Us</a></li>
-                        </ul>
-                    </div>
-                    <div aria-label="Social Media Links">
-                        <h4>Social Media Links</h4>
-                        <ul>
-                            <li><a href="/#">Facebook</a></li>
-                            <li><a href="/#">Instagram</a></li>
-                        </ul>
+                    <div>
+                        <div aira-label="Footer Navigation">
+                            <h4>Navigation</h4>
+                            <ul>
+                                <li><a href="/#">Home</a></li>
+                                <li><a href="/#">About</a></li>
+                                <li><a href="/#">Menu</a></li>
+                                <li><a href="/#">Reservation</a></li>
+                                <li><a href="/#">Order Online</a></li>
+                                <li><a href="/#">Login</a></li>
+                            </ul>
+                        </div>
+                        <div aria-label="Hours & Contacts">
+                            <h4>Hours & Contacts</h4>
+                            <ul>
+                                <li>Business Hours:</li>
+                                <li>Tuesday - Sunday</li>
+                                <li>10:30 AM - 11:00 PM</li>
+                                <li>Address:</li>
+                                <li>1500 West Taylor Street</li>
+                                <li>Chicago, IL 60607</li>
+                                <li>Phone Number:</li>
+                                <li>709-709-7709</li>
+                                <li><a href="/#" >Email Us</a></li>
+                            </ul>
+                        </div>
+                        <div aria-label="Social Media Links">
+                            <h4>Social Links</h4>
+                            <ul>
+                                <li><a href="/#">Facebook</a></li>
+                                <li><a href="/#">Instagram</a></li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
                 <div>
