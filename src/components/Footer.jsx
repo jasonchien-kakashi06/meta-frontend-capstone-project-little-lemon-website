@@ -6,8 +6,8 @@ const Footer = () => {
             <footer aria-label="Footer" className="twelveColGrid">
                 <img src={footer_logo} alt="Little Lemon Footer Logo" className="footerLogo" height="361" />
                 
-                <div>
-                    <div>
+                <div className="footer-nav-content-container">
+                    <div className="footer-nav-content">
                         <div aira-label="Footer Navigation">
                             <h4>Navigation</h4>
                             <ul>
@@ -21,15 +21,16 @@ const Footer = () => {
                         </div>
                         <div aria-label="Hours & Contacts">
                             <h4>Hours & Contacts</h4>
+                            { /* consider using p tag within <li></li> */ }
                             <ul>
-                                <li>Business Hours:</li>
                                 <li>Tuesday - Sunday</li>
                                 <li>10:30 AM - 11:00 PM</li>
-                                <li>Address:</li>
+                                <br />
                                 <li>1500 West Taylor Street</li>
                                 <li>Chicago, IL 60607</li>
-                                <li>Phone Number:</li>
+                                <br />
                                 <li>709-709-7709</li>
+                                <br />
                                 <li><a href="/#" >Email Us</a></li>
                             </ul>
                         </div>

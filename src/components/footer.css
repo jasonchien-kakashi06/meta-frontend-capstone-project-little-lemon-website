@@ -5,18 +5,27 @@ footer {
 }
 
 footer .footerLogo {
-    grid-column: 3 / span 2;
+    /* original grid design */
+    /* grid-column: 3 / span 2; */
     /* col3 gl to col5 gl span 2 column tracks */
+
+    grid-column: 2 / span 2;
     align-self: center;
-    width: 150px;
+    width: 130px;
+    height: 230px;
+    margin-top: -2rem;
 }
 
 footer h4 {
     font-family: var(--paragraphFont);
     font-weight: 500;
-    /* --smExH: 20px */
-    font-size: 20px;
+    font-size: 25px;
     color: var(--pGreen);
+    margin-bottom: 1rem;
+}
+
+footer > .footer-nav-content-container > .footer-nav-content ul li {
+    line-height: 1.5;
 }
 
 footer a, footer li {
@@ -27,18 +36,30 @@ footer a, footer li {
 }
 
 
+/* previous design */
+/* footer > div: first-of-type */
+footer > .footer-nav-content-container {
+    /* grid-column-start: 5; */
+    /* grid-column-end: 12; */
+    /* previous grid design */
+    /* grid-column: 5 / span 6; */
 
-footer > div:first-of-type {
-    grid-column: 5 / span 6;
-    /* col5 gl to col11 gl span 6 column tracks */
+    grid-column: 4 / span 9;
+    /* col4 gl to col13 gl span 9 column tracks */
+    
     display: flex;
-    /* align-items: center; */
+    align-items: center;
+    /* align-items of flex container not the grid */
 }
 
-footer > div:first-of-type > div {
+
+/* previous design */
+/* footer > div:first-of-type > div */
+/* parent container of Navigation, Hours & Contacts, and Social Links */
+footer > .footer-nav-content-container > .footer-nav-content {
     display: flex;
     justify-content: space-between;
-    gap: 1.5rem;
+    /* gap: 1.5rem; */
     flex-wrap: wrap;
     width: 100%;
 }
@@ -50,14 +71,44 @@ footer ul {
     /* margin-left: 6px; */
 }
 
+/* last-child is the copyright content */
 footer > div:last-child {
     /* force the copyright go into the next row since we need 12 column tracks */
     grid-column: span 12;
     display: flex;
     justify-content: center;
+    margin-bottom: 1rem; 
 }
-
 
 footer > div:last-child p {
     align-self: flex-end;
+}
+
+/* browser viewport's width equals to or less than 1435 px */
+@media screen and (max-width: 1435px) {
+    footer .footerLogo {
+        grid-column: 2 / span 2;
+        /* col2 gl to col4 gl span 2 col tracks */
+    }
+
+    footer > div:first-of-type {
+        /* previous design */
+        /* grid-column: 5 / span 7; */
+        /* col5 gl to col12 gl span 7 col tracks */
+        grid-column: 5 / span 8;
+        /* col5 gl to col13 gl span 8 col tracks */
+    }
+}
+
+/* browser viewport's width equals to or less than 1024 px */
+@media screen and (max-width: 1024px) {
+    footer .footerLogo {
+        grid-column: 1 / span 2;
+        /* col1 gl to col3 gl span 2 col tracks */
+    }
+
+    footer > div:first-of-type {
+        grid-column: 4 / span 9;
+        /* col4 gl to col13 gl span 9 col tracks */
+    }
 }
