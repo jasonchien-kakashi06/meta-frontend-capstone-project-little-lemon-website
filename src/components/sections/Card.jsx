@@ -1,19 +1,22 @@
+import "./Card.css"
 const Card = (props) => {
     return (
-        <article aria-label="Food Card" style={{ margin: "1rem" }}>
-            <div>
-                <img src={props.image} alt="greek salad" width="275" height="256" /> { /* food.image */ }
+        <article className="card-container">
+            <div className="card-image-container">
+                <img src={props.image} alt="greek salad" width="275" height="256" /> 
             </div>
-            <div aria-label="Card Content">
-                <div aria-label="Title and Price">
-                    <h4>{props.title}</h4> { /* food.title */}
-                    <p>${props.price}</p> { /* food.price */}
-                </div>
-                { /* food.description */ }
-                <p aria-label="Food Description">
-                    {props.description}
-                </p>
+            <div className="card-content-container">
                 <div>
+                    <h4>{props.title}</h4> 
+                    <p>${props.price}</p> 
+                </div>
+                
+                <div>
+                    <p>
+                        {props.description}
+                    </p>
+                </div>
+                <div className="card-order-container">
                     <a href="/#">Order a delivery &#9829;</a>
                 </div>
             </div>
