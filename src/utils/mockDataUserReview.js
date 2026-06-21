@@ -22,7 +22,7 @@ const users = [
         full_name: "Chris Kim",
         username: "CK72",
         image: require("../assets/profile_photo4.png"),
-        review: "Review Description">"Such a chilled out atmosphere - love it!"
+        review: "Such a chilled out atmosphere - love it!"
     },
 
 ]

@@ -26,58 +26,8 @@ const Sections = () => {
 
 
             { /* testimonials section */ }
-            <section aria-label="Testimonials Section">
+            <section aria-label="Testimonials Section" className="testimonials-section twelveColGrid">
                 <Testimonials />
-
-                {/* <div>
-                    <h1>Testimonials</h1>
-                    <div className="reviewsContainer">
-                        <article>
-                            <div className="imgContainer">
-                                <img src={profile_photo1} alt="profile of a user"/>
-                            </div>
-                            <div aria-label="Name and Username">
-                                <p>Sara Lopez</p>
-                                <small>Username: Sara72</small>
-                            </div>
-                            <span>Star Rating: start star start star star</span>
-                            <p aria-label="Review Description">"Seriously cannot stop thinking about the Turkish Mac n' Cheese!!"</p>
-                        </article>
-                        <article>
-                            <div className="imgContainer">
-                                <img src={profile_photo2} alt="profile of a user" />
-                            </div>
-                            <div aria-label="Name and Username">
-                                <p>Jon Do</p>
-                                <small>Johnny_Utah</small>
-                            </div>
-                            <span>Star Rating: start star start star star</span>
-                            <p aria-label="Review Description">"We had such a great time celebrating my grandmothers birthday!"</p>
-                        </article>
-                        <article>
-                            <div className="imgConrtainer">
-                                <img src={profile_photo3} alt="profile of a user" />
-                            </div>
-                            <div aria-label="Name and Username">
-                                <p>Jenny Sun</p>
-                                <small>JennyS</small>
-                            </div>
-                            <span>Star Rating: star star star star star</span>
-                            <p aria-label="Review Description">"Best Feta Salad in town. Flawless everytime!"</p>
-                        </article>
-                        <article>
-                            <div className="imgContainer">
-                                <img src={profile_photo4} alt="profile of a user" />
-                            </div>
-                            <div aria-label="Name and Username">
-                                <p>Chris Kim</p>
-                                <small>CK72</small>
-                            </div>
-                            <span>Star Rating: star star star star star</span>
-                            <p aria-label="Review Description">"Such a chilled out atmosphere - love it!"</p>
-                        </article>
-                    </div>
-                </div> */}
             </section>
 
             { /* about section */ }

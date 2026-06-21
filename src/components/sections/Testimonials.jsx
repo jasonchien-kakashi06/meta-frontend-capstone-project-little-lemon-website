@@ -1,5 +1,6 @@
 import Review from "./Review";
 import users from "../../utils/mockDataUserReview.js"
+import "./Testimonials.css"
 
 const Testimonials = () => {
     // console.log(users);
@@ -8,18 +9,16 @@ const Testimonials = () => {
     // console.log(mapped);
     return (
         <>
-            <div>
-                <h1>Testimonials</h1>
-                <div className="reviewsContainer">
-                    {users.map((user, index) => (
-                        <Review key={index} 
-                            image = {user.image}
-                            full_name = {user.full_name} 
-                            username = {user.username}
-                            review={user.review} 
-                        />
-                    ))}
-                </div>
+            <h1>Testimonials</h1>
+            <div className="reviews-container">
+                {users.map((user, index) => (
+                    <Review key={index} 
+                        image = {user.image}
+                        full_name = {user.full_name} 
+                        username = {user.username}
+                        review={user.review} 
+                    />
+                ))}
             </div>
         </>
     )

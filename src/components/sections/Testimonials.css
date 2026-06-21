@@ -1,0 +1,42 @@
+.testimonials-section {
+    background-color: #FBDABB;
+    margin-top: 2rem;
+    padding-bottom: 180px;
+}
+
+.testimonials-section > h1 {
+    grid-column: 1 / 13;
+    text-align: center;
+    margin: 2em 0;
+}
+
+.testimonials-section > .reviews-container {
+    /* previous design */
+    grid-column: 3 / span 8;
+    /* start col3 gl span 8 columns tracks end at col11 gl
+
+    /* new design */
+    /* grid-column-start: 2; */
+    /* grid-column-end: 10; */
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    /* flex-wrap: wrap; */
+}
+
+@media screen and (max-width: 1460px) {
+    .testimonials-section > .reviews-container {
+        grid-column: 2 / span 10;
+        /* grid-column-start: 2; */
+        /* grid-column-end: 12; */
+
+    }
+}
+
+
+@media screen and (max-width: 1190px) {
+    .testimonials-section > .reviews-container {
+        grid-column: span 12;
+        /* span 12 col tracks col1 gl to col13 gl */
+    }
+}
