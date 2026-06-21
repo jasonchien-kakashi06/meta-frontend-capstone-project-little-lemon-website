@@ -1,4 +1,5 @@
 import "./Card.css"
+import orderIcon from "../../assets/order_icon.png"
 const Card = (props) => {
     return (
         <article className="card-container">
@@ -15,9 +16,10 @@ const Card = (props) => {
                     <p>
                         {props.description}
                     </p>
-                </div>
+               </div>
                 <div className="card-order-container">
-                    <a href="/#">Order a delivery &#9829;</a>
+                    <a href="/#">Order a delivery</a>
+                    <img src={orderIcon} alt="order icon" />
                 </div>
             </div>
         </article>
