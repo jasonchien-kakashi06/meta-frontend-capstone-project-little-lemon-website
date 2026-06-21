@@ -1,9 +1,11 @@
 import "./Review.css";
+import Stars from "./Stars.jsx";
 
 const Review = ({ image, full_name, username, review }) => {
     return (
         <>
             <article className="review-article">
+                <Stars number={5} />
                 <div className="review-user-profile">
                     <div className="image-container">
                         <img src={image} alt="profile of a user"/>
@@ -14,9 +16,7 @@ const Review = ({ image, full_name, username, review }) => {
                     </div>
                 </div>
 
-                <div>
-                    <span>Star Rating: start star start star star</span>
-                </div>
+                
                 <p aria-label="Review Description">{review}</p>
             </article>
         </>

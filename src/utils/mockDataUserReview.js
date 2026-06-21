@@ -10,7 +10,7 @@ const users = [
         full_name: "Jon Do",
         username: "Johnny_Utash",
         image: require("../assets/profile_photo2.png"),
-        review: "Review Description">"We had such a great time celebrating my grandmothers birthday!"
+        review: "We had such a great time celebrating my grandmothers birthday!"
     },
     {
         full_name: "Jenny Sun",
