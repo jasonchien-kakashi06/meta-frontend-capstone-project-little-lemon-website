@@ -1,12 +1,13 @@
 import Hero from "./Hero";
-import profile_photo1 from "../../assets/profile_photo1.png";
-import profile_photo2 from "../../assets/profile_photo2.png";
-import profile_photo3 from "../../assets/profile_photo3.png";
-import profile_photo4 from "../../assets/profile_photo4.png";
+// import profile_photo1 from "../../assets/profile_photo1.png";
+// import profile_photo2 from "../../assets/profile_photo2.png";
+// import profile_photo3 from "../../assets/profile_photo3.png";
+// import profile_photo4 from "../../assets/profile_photo4.png";
 import about_photo1 from "../../assets/about_photo1.jpg";
 import about_photo2 from "../../assets/about_photo2.jpg";
 
 import Specials from "./Specials";
+import Testimonials from "./Testimonials";
 
 const Sections = () => {
     return (
@@ -26,7 +27,9 @@ const Sections = () => {
 
             { /* testimonials section */ }
             <section aria-label="Testimonials Section">
-                <div>
+                <Testimonials />
+
+                {/* <div>
                     <h1>Testimonials</h1>
                     <div className="reviewsContainer">
                         <article>
@@ -74,7 +77,7 @@ const Sections = () => {
                             <p aria-label="Review Description">"Such a chilled out atmosphere - love it!"</p>
                         </article>
                     </div>
-                </div>
+                </div> */}
             </section>
 
             { /* about section */ }

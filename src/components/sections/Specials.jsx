@@ -4,7 +4,7 @@ import Card from "./Card";
 import "./Specials.css";
 
 const Specials = () => {
-    console.log(foods);
+    // console.log(foods);
     return (
         <>
             <span>
