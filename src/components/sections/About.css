@@ -1,0 +1,72 @@
+.about-section > div:first-child {
+    grid-column-start: 3;
+    grid-column-end: 8;
+    margin-right: 40px;
+}
+
+.about-section > div:first-child > .title-container > h1 {
+    font-size: 64px;
+    color: #495e57;
+}
+
+.about-section > div:first-child > .title-container > h3 {
+    font-size: 40px;
+    color: #F4CE14;
+}
+
+.about-section > div:first-child > .title-container > p {
+    font-size: 16px;
+    color: #000;
+    opacity: 0.9;
+    
+}
+
+.about-section > div:last-child {
+    grid-column-start: 8;
+    grid-column-end: 12;
+    display: flex;
+    height: 440px;
+    justify-content: center;
+}
+
+.about-section > div:last-child > .image-container {
+    width: 250px;
+    height: 336px;
+}
+
+.about-section > div:last-child > .image-container:first-child {
+    position: relative;
+    /* Figma design offset is 55px */
+    top: 55px;
+    /* transition: 0.5s ease-out; */
+}
+
+.about-section > div:last-child .image-container:last-child {
+    position: relative;
+    right: 141px;
+}
+
+/* media query */
+@media screen and (max-width: 1620px) {
+    .about-section > div:first-child {
+        grid-column-start: 2;
+        grid-column-end: 7;
+    }
+
+    .about-section > div:last-child {
+        grid-column-start: 7;
+        grid-column-end: 13;
+    }
+}
+
+
+@media screen and (max-width: 1024px) {
+    .about-section > div:first-child {
+        grid-column: span 12;
+        margin-bottom: 3rem;
+    }
+
+    .about-section > div:last-child {
+        grid-column: span 12;
+    }
+}
