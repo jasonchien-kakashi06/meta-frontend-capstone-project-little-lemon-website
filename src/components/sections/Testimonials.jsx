@@ -1,6 +1,6 @@
 import Review from "./Review";
 import users from "../../utils/mockDataUserReview.js"
-import "./Testimonials.css"
+import "./testimonials.css"
 
 const Testimonials = () => {
     // console.log(users);

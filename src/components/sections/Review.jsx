@@ -1,4 +1,4 @@
-import "./Review.css";
+import "./review.css";
 import Stars from "./Stars.jsx";
 
 const Review = ({ image, full_name, username, review }) => {

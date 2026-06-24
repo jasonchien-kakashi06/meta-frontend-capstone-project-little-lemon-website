@@ -16,7 +16,8 @@ function App() {
                 <Footer />
             </>
         )
-    }
+    };
+
     return (
         <>  
 

@@ -10,9 +10,11 @@ const Header = () => {
     return (
             <header aria-label="Header" className="twelveColGrid">
                 <img src={littleLemonLogo} alt="Little Lemon Logo" onClick={() => navigate("/")}/>
-                <Navigation>
+                <Navigation />
 
-                </Navigation>
+                
+
+                
             </header>
     );
 }

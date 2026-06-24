@@ -1,4 +1,4 @@
-import "./Card.css"
+import "./card.css"
 import orderIcon from "../../assets/order_icon.png"
 const Card = (props) => {
     return (

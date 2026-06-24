@@ -1,6 +1,6 @@
 import about_photo1 from "../../assets/about_photo1.jpg";
 import about_photo2 from "../../assets/about_photo2.jpg";
-import "./About.css";
+import "./about.css";
 
 const About = () => {
     return (

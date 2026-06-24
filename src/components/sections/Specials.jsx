@@ -1,7 +1,7 @@
 import Button from "../button/Button";
 import foods from "../../utils/mockDataFood";
 import Card from "./Card";
-import "./Specials.css";
+import "./specials.css";
 
 const Specials = () => {
     // console.log(foods);
