@@ -8,7 +8,7 @@ const About = () => {
             <div>
                 <div className="title-container">
                     <h1>Little Lemon</h1>
-                    <h3 class="sub-heading">Chicago</h3>
+                    <h3 className="sub-heading">Chicago</h3>
                     <p>
                         The restaurant is run by brothers Mario and Adrian, who have always had a passion for cooking and serving delicious food. 
                         Growing up in a Mediterranean household, the brothers were exposed to traditional recipes from an early age, 

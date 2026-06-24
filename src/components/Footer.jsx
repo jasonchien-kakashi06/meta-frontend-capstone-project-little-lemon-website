@@ -1,22 +1,26 @@
 import "./footer.css"
 import footer_logo from "../assets/footer_logo.png";
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Footer = () => {
+    console.log("footer component");
+    const navigate = useNavigate();
     return (
             <footer aria-label="Footer" className="twelveColGrid">
-                <img src={footer_logo} alt="Little Lemon Footer Logo" className="footerLogo" height="361" />
+                <img onClick={() => navigate("/")} src={footer_logo} alt="Little Lemon Footer Logo" className="footerLogo" />
                 
                 <div className="footer-nav-content-container">
                     <div className="footer-nav-content">
                         <div aira-label="Footer Navigation">
                             <h4>Navigation</h4>
                             <ul>
-                                <li><a href="/#">Home</a></li>
-                                <li><a href="/#">About</a></li>
-                                <li><a href="/#">Menu</a></li>
-                                <li><a href="/#">Reservation</a></li>
-                                <li><a href="/#">Order Online</a></li>
-                                <li><a href="/#">Login</a></li>
+                                <li><Link to="/">Home</Link></li>
+                                <li><Link to="/">About</Link></li>
+                                <li><Link to="/">Menu</Link></li>
+                                <li><Link to="/booking">Reservation</Link></li>
+                                <li><Link to="/">Order Online</Link></li>
+                                <li><Link to="/">Login</Link></li>
                             </ul>
                         </div>
                         <div aria-label="Hours & Contacts">
@@ -37,8 +41,8 @@ const Footer = () => {
                         <div aria-label="Social Media Links">
                             <h4>Social Links</h4>
                             <ul>
-                                <li><a href="/#">Facebook</a></li>
-                                <li><a href="/#">Instagram</a></li>
+                                <li><Link to="/">Facebook</Link></li>
+                                <li><Link to="/">Instagram</Link></li>
                             </ul>
                         </div>
                     </div>

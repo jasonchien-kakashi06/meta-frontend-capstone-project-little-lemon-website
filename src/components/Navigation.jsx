@@ -1,4 +1,5 @@
 import "./header.css";
+import { Link } from "react-router-dom";
 
 const Navigation = () => {
 
@@ -6,12 +7,12 @@ const Navigation = () => {
         <>
             <nav>
                 <ul>
-                    <li><a href="/#">Home</a></li>
-                    <li><a href="/#">About</a></li>
-                    <li><a href="/#">Menu</a></li>
-                    <li><a href="/#">Reservation</a></li>
-                    <li><a href="/#">Order Online</a></li>
-                    <li><a href="/#">Login</a></li>
+                    <li><Link to="/">Home</Link></li>
+                    <li><Link to="/">About</Link></li>
+                    <li><Link to="/">Menu</Link></li>
+                    <li><Link to="/booking">Reservation</Link></li>
+                    <li><Link to="/">Order Online</Link></li>
+                    <li><Link to="/">Login</Link></li>
                 </ul>
             </nav>
         </>
