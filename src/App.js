@@ -1,14 +1,19 @@
 import './index.css';
 
 import Header from "./components/Header";
-import Sections from "./components/sections/Sections"
+import Home from "./components/Home";
 import Footer from "./components/Footer";
-import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, useLocation } from "react-router-dom";
 import Booking from "./components/Booking";
+import PageNotFound from "./components/PageNotFound";
+
+// import Sections from "./components/sections/Sections"
 
 function App() {
-
     const ShowTemplates = () => {
+        // const location = useLocation();
+        // console.log("location");
+        // console.log(location);
         return (
             <>
                 <Header />
@@ -17,28 +22,21 @@ function App() {
             </>
         )
     };
-
     return (
         <>  
-
             <BrowserRouter>
                 <Routes>
                     { /* sections */ }
                     <Route element={<ShowTemplates />}> 
-                        <Route path="/" element={<Sections />} />        
+                        <Route path="/" element={<Home />} />
                         <Route path="/booking" element={<Booking />} />
+
+                        {/* <Route path="/" element={<Sections />} />         */}
+                        <Route path="/*"  element={<PageNotFound />} />
                     </Route>
                     
                 </Routes>
             </BrowserRouter>
-
-
-            
-
-
-            
-
-     
         </>
     );
 }

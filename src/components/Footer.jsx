@@ -2,10 +2,17 @@ import "./footer.css"
 import footer_logo from "../assets/footer_logo.png";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 
 const Footer = () => {
-    console.log("footer component");
+    // console.log("footer component rendered");
     const navigate = useNavigate();
+
+    useEffect(() => {
+        console.log("footer component reloaded");
+    }, []);
+    
+
     return (
             <footer aria-label="Footer" className="twelveColGrid">
                 <img onClick={() => navigate("/")} src={footer_logo} alt="Little Lemon Footer Logo" className="footerLogo" />

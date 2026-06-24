@@ -1,0 +1,7 @@
+.page-not-found-404-error {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    text-align: center;
+    align-items: center;
+}
