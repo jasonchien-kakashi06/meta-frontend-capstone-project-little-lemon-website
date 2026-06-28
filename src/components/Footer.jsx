@@ -19,7 +19,7 @@ const Footer = () => {
                 
                 <div className="footer-nav-content-container">
                     <div className="footer-nav-content">
-                        <div aira-label="Footer Navigation">
+                        <div aira-label="Footer Navigation" className="footer-nav">
                             <h4>Navigation</h4>
                             <ul>
                                 <li><Link to="/">Home</Link></li>
@@ -30,7 +30,7 @@ const Footer = () => {
                                 <li><Link to="/">Login</Link></li>
                             </ul>
                         </div>
-                        <div aria-label="Hours & Contacts">
+                        <div aria-label="Hours & Contacts" className="footer-nav">
                             <h4>Hours & Contacts</h4>
                             { /* consider using p tag within <li></li> */ }
                             <ul>
@@ -42,10 +42,10 @@ const Footer = () => {
                                 <br />
                                 <li>709-709-7709</li>
                                 <br />
-                                <li><a href="/#" >Email Us</a></li>
+                                <li><a href="/" >Email Us</a></li>
                             </ul>
                         </div>
-                        <div aria-label="Social Media Links">
+                        <div aria-label="Social Media Links" className="footer-nav">
                             <h4>Social Links</h4>
                             <ul>
                                 <li><Link to="/">Facebook</Link></li>

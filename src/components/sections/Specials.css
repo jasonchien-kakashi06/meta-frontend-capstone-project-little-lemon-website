@@ -32,7 +32,7 @@
         grid-column: 2 / span 8;
     }
     .specials-section > span:last-of-type {
-        grid-column: 10 / span 2;
+        grid-column: 11 / span 1;
     }
 
     .specials-section > div {
@@ -45,7 +45,7 @@
         grid-column: 1 / span 10;
     }
     .specials-section > span:last-of-type {
-        grid-column: 11 / span 2;
+        grid-column: 11 / span 1;
     }
 
     .specials-section > div {
@@ -53,6 +53,21 @@
     }
 }
 
+/* mobile design */
+@media screen and (max-width: 850px) {
+    .specials-section > .specials-card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .specials-section > span:first-of-type {
+        grid-column: span 12;
+        margin-bottom: 1rem;
+    }
+    .specials-section > span:last-of-type {
+        grid-column: span 12;
+    }
+}
 .about-section {
     position: relative;
     padding-top: 80px;

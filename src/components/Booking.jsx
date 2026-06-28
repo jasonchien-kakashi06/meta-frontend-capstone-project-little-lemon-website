@@ -1,6 +1,6 @@
 const Booking = () => {
     return (
-        <h1>Booking Page</h1>
+        <h1 style={{ textAlign: "center"}}>Booking Page</h1>
     );
 }
 

@@ -69,4 +69,18 @@
     .about-section > div:last-child {
         grid-column: span 12;
     }
+    /* .about-section > div:last-child {
+        justify-content: stretch;
+    } */
+}
+
+/* mobile design */
+@media screen and (max-width: 850px) {
+    .about-section > div:first-child {
+        margin-right: 0;
+    }
+
+    .about-section > div:last-child {
+        justify-content: stretch;
+    }
 }

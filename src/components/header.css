@@ -34,3 +34,26 @@ header nav ul a {
     font-size: 1rem;
 }
 
+/* mobile design for the header navigation */
+/* hamburger icon */
+
+/* .dropdown-container {
+    grid-column: 1 / 11;
+    justify-self: center;
+} */
+
+
+/* when screen's width >= 850 px */
+/* @media screen and (min-wdith: 850px) {
+    header > .dropdown-container {
+        display: none;
+    }
+} */
+
+
+/* when screen's width <= 850 px */
+@media screen and (max-width: 850px) {
+    header > nav { 
+        display: none;
+    }
+}

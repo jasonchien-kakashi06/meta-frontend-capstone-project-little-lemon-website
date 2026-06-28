@@ -64,3 +64,15 @@
     }
 
 }
+
+/* mobile design when screen width <= 800 px */ 
+@media screen and (max-width: 850px) {
+    .hero-section > .hero-content-container {
+        grid-column: span 12;
+        align-items: stretch;
+    }
+
+    .hero-section > .img-container {
+        display: none;
+    }
+}

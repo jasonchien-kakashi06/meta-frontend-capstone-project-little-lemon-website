@@ -14,7 +14,7 @@ const Specials = () => {
                 <Button text="Online Menu"></Button>
             </span>
 
-            <div>
+            <div className="specials-card-container">
                 {foods.map((food, i) => (
                     <Card key={i} 
                         title={food.title}
