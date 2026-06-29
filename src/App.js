@@ -4,7 +4,7 @@ import Header from "./components/Header";
 import Home from "./components/Home";
 import Footer from "./components/Footer";
 import { BrowserRouter, Routes, Route, Outlet, useLocation } from "react-router-dom";
-import Booking from "./components/Booking";
+import BookingPage from "./components/BookingPage";
 import PageNotFound from "./components/PageNotFound";
 
 // import Sections from "./components/sections/Sections"
@@ -31,7 +31,7 @@ function App() {
                     { /* sections */ }
                     <Route element={<ShowTemplates />}> 
                         <Route path="/" element={<Home />} />
-                        <Route path="/booking" element={<Booking />} />
+                        <Route path="/booking" element={<BookingPage />} />
 
                         {/* <Route path="/" element={<Sections />} />         */}
                         <Route path="/*"  element={<PageNotFound />} />

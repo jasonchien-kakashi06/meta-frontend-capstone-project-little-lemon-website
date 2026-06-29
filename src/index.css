@@ -9,6 +9,12 @@ body {
   box-sizing: border-box;
 }
 
+
+.main {
+  display: grid;
+  min-height: 100vh;
+}
+
 .twelveColGrid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
