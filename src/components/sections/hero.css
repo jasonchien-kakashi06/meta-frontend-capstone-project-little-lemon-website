@@ -9,7 +9,7 @@
     /* col2 gl to col7 gl span 5 col tracks */
     display:flex;
     margin-top: 30px;
-    align-items: center;
+    /* align-items: center; */
     flex-direction: column;
 }
 
@@ -36,8 +36,8 @@
 }
 
 .hero-section > .img-container {
-    grid-column: 7 / span 5;
-    /* col7 gl to col12 gl ; span 5 col tracks */
+    grid-column: 8 / span 5;
+    /* col8 gl to col13 gl ; span 5 col tracks */
     justify-self: center;
     position: absolute;
     top: 20px;
@@ -49,8 +49,8 @@
     border-radius: 20px;
 }
 
-/* if the device is `screen` and the viewport's width <= 1024 */
-@media screen and (max-width: 1024px) {
+/* if the device is `screen` and the viewport's width <= 1296 */
+@media screen and (max-width: 1296px) {
     .hero-section > .hero-content-container {
         /* grid-column: 1 / span 6; */
         grid-column-start: 1;

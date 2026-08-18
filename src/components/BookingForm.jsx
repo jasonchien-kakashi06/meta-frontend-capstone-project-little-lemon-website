@@ -17,10 +17,9 @@ const BookingForm = () => {
               </span>
             </label>
             <input
-
+              type="text"
               name="fullName"
               id="fullName"
-              autoComplete="off"
             />
 
           </div>
@@ -115,10 +114,10 @@ const BookingForm = () => {
            name="occasion"
             id="occasion"
           >
-            <option>None</option>
-            <option>Birthday</option>
-            <option>Engagement</option>
-            <option>Anniversary</option>
+            <option selected value="none">None</option>
+            <option value="birthday">Birthday</option >
+            <option value="engagement">Engagement</option>
+            <option value="anniversary">Anniversary</option>
           </select>
         </div>
 

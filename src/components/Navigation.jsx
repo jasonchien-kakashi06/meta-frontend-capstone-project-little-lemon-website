@@ -4,6 +4,7 @@ import { useState } from "react";
 
 const Navigation = () => {
     const [dropDown, toggleDropdown] = useState(false);
+    const ANIMATION_DURATION = 500;
     return (
         <>
             <nav>
@@ -17,16 +18,17 @@ const Navigation = () => {
                 </ul>
             </nav>
 
-            {/* <div className="dropdown-container">
-                <div classNmae={dropDown ? "hamburgerMenu active" : "hamburgerMenu"}
+            <div className="dropdown-container">
+                <div className={dropDown ? "hamburgerMenu active" : "hamburgerMenu"}
                     onClick={() => dropDown 
-                                    ? setTimeout(() => toggleDropdown(!dropDown), 500)
+                                    ? setTimeout(() => toggleDropdown(!dropDown), ANIMATION_DURATION)
                                     : toggleDropdown(!dropDown)
                             }
-                >
-                <div></div>
-                <div></div>
-                <div></div>
+                >   
+
+                    <div></div>
+                    <div></div>
+                    <div></div>
                 </div>
                 <nav className="dropdown">
                     <li><Link to="/">Home</Link></li>
@@ -36,7 +38,7 @@ const Navigation = () => {
                     <li><Link to="/">Order Online</Link></li>
                     <li><Link to="/">Login</Link></li>
                 </nav>
-            </div> */}
+            </div>
 
         </>
     );

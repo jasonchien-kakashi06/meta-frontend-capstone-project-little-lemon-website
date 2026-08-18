@@ -2,6 +2,7 @@ header {
     min-height: 125px;
 }
 
+/* design for desktop navigation */
 header img {
     width: 150px;
     grid-column: 2 / span 3;
@@ -30,25 +31,17 @@ header nav ul {
 }
 
 header nav ul a {
-    font-family: var(--headerFont);
+    font-family: "Markazi Text", serif;
     font-size: 1rem;
 }
 
-/* mobile design for the header navigation */
-/* hamburger icon */
-
-/* .dropdown-container {
-    grid-column: 1 / 11;
-    justify-self: center;
-} */
-
-
+/* Stage 1 Hiding the desktop nav & showing the hamburger icon at 850 px */
 /* when screen's width >= 850 px */
-/* @media screen and (min-wdith: 850px) {
-    header > .dropdown-container {
+@media screen and (min-width: 850px) {
+    .dropdown-container {
         display: none;
     }
-} */
+}
 
 
 /* when screen's width <= 850 px */
@@ -57,3 +50,50 @@ header nav ul a {
         display: none;
     }
 }
+
+/* Stage 1 Hiding the desktop nav & showing the hamburger icon at 850 px */
+/* mobile design for the header navigation */
+/* hamburger icon */
+
+.dropdown-container {
+    grid-column: 11;
+    justify-self: center;
+    position: relative;
+}
+
+/* Stage 2 The hamburger icon design (three bars) */
+
+/* stack horizontal bars into a column */
+.dropdown-container .hamburgerMenu {
+    cursor: pointer;
+    width: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dropdown-container .hamburgerMenu div {
+    height: 6px; /* give height to the horizontal bar */
+    background-color: #495E57;
+    border-radius: 16px;
+    /* setup the rotation pivot to the left edge instead of center */
+    transform-origin: left;
+    transition: all 0.5s; /* matches the TRANSITION_DELAY value in the Navigation.jsx */
+
+} 
+
+
+/* Stage 3 hamburger icon animation */
+/* display hamburger icoon's cross mark animation when it is clicked by the user */
+.dropdown-container .hamburgerMenu.active div:nth-child(1) {
+    transform: rotate(30deg);
+}
+
+.dropdown-container .hamburgerMenu.active div:nth-child(2) {
+    opacity: 0;
+}
+
+.dropdown-container .hamburgerMenu.active div:nth-child(3) {
+    transform: rotate(-30deg);
+}
+ 
