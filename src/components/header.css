@@ -58,6 +58,7 @@ header nav ul a {
 .dropdown-container {
     grid-column: 11;
     justify-self: center;
+    align-self: center;
     position: relative;
 }
 
@@ -73,7 +74,7 @@ header nav ul a {
 }
 
 .dropdown-container .hamburgerMenu div {
-    height: 6px; /* give height to the horizontal bar */
+    height: 5px; /* give height to the horizontal bar */
     background-color: #495E57;
     border-radius: 16px;
     /* setup the rotation pivot to the left edge instead of center */
@@ -82,11 +83,10 @@ header nav ul a {
 
 } 
 
-
 /* Stage 3 hamburger icon animation */
 /* display hamburger icoon's cross mark animation when it is clicked by the user */
 .dropdown-container .hamburgerMenu.active div:nth-child(1) {
-    transform: rotate(30deg);
+    transform: rotate(28deg);
 }
 
 .dropdown-container .hamburgerMenu.active div:nth-child(2) {
@@ -94,6 +94,101 @@ header nav ul a {
 }
 
 .dropdown-container .hamburgerMenu.active div:nth-child(3) {
-    transform: rotate(-30deg);
+    transform: rotate(-28deg);
 }
- 
+
+/* 3c Dropdown menu appearing and disappearing */ 
+.dropdown-container .dropdown {
+    display: flex;
+    flex-direction: column;
+    /* parent container = <div className="dropdown-container"> */
+    position: absolute;
+    /* 600% of parent container's height */
+    top: 600%;
+    /* 50% of parent container's width */
+    left: 50%;
+    min-width: 190px;
+    background-color: #EDEFEE;
+    border-radius: 16px;
+
+    /* animation: fadeDown 0.5s ease-in both; */
+    animation-name: fadeDown;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-in;
+}
+
+/* animate the hamburger when it is clicked by the user => hamburgerMenu.active */
+.dropdown-container .hamburgerMenu.active + .dropdown {
+    /* animation: fadeUp 0.5s ease-out both; */
+    animation-name: fadeUp;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+/* goal: ease of animation calculation */
+/* assume the mobile screen size is 700px x 900px */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        /* translate (-95px, -55.5 px) */
+        transform: translate(-50%, -50%);
+        z-index: 100;
+    }
+
+    from {
+        opacity: 0;
+        /* translate (-95px, -11.1 px) */
+        transform: translate(-50%, -10%);
+        z-index: 100;
+    }
+}
+
+@keyframes fadeDown {
+    to {
+        opacity: 0;
+        /* translate (-95px, -11.1 px) */
+        transform: translate(-50%, -10%);
+        /* left: 50%; */
+        z-index: -1; /* hide in the back since overlapped by the Hero section */
+    }
+    from {
+        opacity: 1;
+        /* translate (-95px, -55.5 px) */
+        transform: translate(-50%, -50%);
+        /* left: 50%; */
+        z-index: 100;
+    }
+}
+
+.dropdown-container .dropdown a {
+    display: block;
+    width: 100%;
+    padding: 0.8rem;
+    text-align: center;
+    font-family: "Markazi Text", serif;
+    font-size: 1rem;
+    color: #495E57;
+    transition: ease-in-out all 0.5s;
+}
+
+.dropdown-container .dropdown a:first-child {
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+}
+
+.dropdown-container .dropdown a:last-child {
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    
+}
+
+.dropdown-container .dropdown a:not(:last-child) {
+    border-bottom: 1px dashed #9E9E9E;
+}
+
+.dropdown-container .dropdown a:hover {
+    background-color: #EE9972;
+    color: #FFF;
+    text-decoration: none;
+}
