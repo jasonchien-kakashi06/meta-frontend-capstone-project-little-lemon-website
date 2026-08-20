@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const Navigation = () => {
     const [dropDown, toggleDropdown] = useState(false);
-    const ANIMATION_DURATION = 0.5;
+    const ANIMATION_DURATION = 500;
     return (
         <>
             <nav>

@@ -36,22 +36,6 @@ header nav ul a {
 }
 
 /* Stage 1 Hiding the desktop nav & showing the hamburger icon at 850 px */
-/* when screen's width >= 850 px */
-@media screen and (min-width: 850px) {
-    .dropdown-container {
-        display: none;
-    }
-}
-
-
-/* when screen's width <= 850 px */
-@media screen and (max-width: 850px) {
-    header > nav { 
-        display: none;
-    }
-}
-
-/* Stage 1 Hiding the desktop nav & showing the hamburger icon at 850 px */
 /* mobile design for the header navigation */
 /* hamburger icon */
 
@@ -63,7 +47,6 @@ header nav ul a {
 }
 
 /* Stage 2 The hamburger icon design (three bars) */
-
 /* stack horizontal bars into a column */
 .dropdown-container .hamburgerMenu {
     cursor: pointer;
@@ -77,10 +60,12 @@ header nav ul a {
     height: 5px; /* give height to the horizontal bar */
     background-color: #495E57;
     border-radius: 16px;
-    /* setup the rotation pivot to the left edge instead of center */
-    transform-origin: left;
-    transition: all 0.5s; /* matches the TRANSITION_DELAY value in the Navigation.jsx */
-
+    /* pivot point for rotation animation in stage 3 */
+    transform-origin: left; 
+    /* animates any transform/opacity change smoothly */
+    /* setup for cross mark "x" transition */
+    /* 0.5s matches the ANIMATION_DURATION value in the Navigation.jsx */
+    transition: all 0.5s; 
 } 
 
 /* Stage 3 hamburger icon animation */
@@ -99,6 +84,7 @@ header nav ul a {
 
 /* 3c Dropdown menu appearing and disappearing */ 
 .dropdown-container .dropdown {
+    /* original design */
     display: flex;
     flex-direction: column;
     /* parent container = <div className="dropdown-container"> */
@@ -114,7 +100,10 @@ header nav ul a {
     /* animation: fadeDown 0.5s ease-in both; */
     animation-name: fadeDown;
     animation-duration: 0.5s;
-    animation-timing-function: ease-in;
+    animation-timing-function: ease;
+    /* original design */
+    /* hide the back since overlapped by the Hero section */
+    animation-fill-mode: forwards;
 }
 
 /* animate the hamburger when it is clicked by the user => hamburgerMenu.active */
@@ -122,8 +111,8 @@ header nav ul a {
     /* animation: fadeUp 0.5s ease-out both; */
     animation-name: fadeUp;
     animation-duration: 0.5s;
-    animation-timing-function: ease-out;
-    animation-fill-mode: both;
+    animation-timing-function: ease;
+    animation-fill-mode: forwards;
 }
 
 /* goal: ease of animation calculation */
@@ -150,7 +139,8 @@ header nav ul a {
         /* translate (-95px, -11.1 px) */
         transform: translate(-50%, -10%);
         /* left: 50%; */
-        z-index: -1; /* hide in the back since overlapped by the Hero section */
+        /* hide the back since overlapped by the Hero section */
+        z-index: -1;
     }
     from {
         opacity: 1;
@@ -191,4 +181,44 @@ header nav ul a {
     background-color: #EE9972;
     color: #FFF;
     text-decoration: none;
+}
+
+
+/* Stage 1 Hiding the desktop nav & showing the hamburger icon at 850 px */
+/* when screen's width >= 850 px */
+@media screen and (min-width: 850px) {
+    .dropdown-container {
+        display: none;
+    }
+}
+
+
+/* when screen's width <= 850 px */
+/* hide the desktop navigation and display the hamburger dropdown */
+@media screen and (max-width: 850px) {
+    header > nav { 
+        display: none;
+    }
+}
+
+/* Stage 1 media screen rules end */
+/* ------------------------------------------------ */
+
+
+
+@media screen and (max-width: 700px) {
+    .dropdown-container .dropdown {
+        min-width: 150px;
+    }
+}
+
+/* 440px = width of the iphone 16 pro max screen */
+@media screen and (max-width: 440px) {
+    .dropdown-container .dropdown {
+        min-width: 100px;
+    }
+
+    .dropdown-container .dropdown a {
+        padding: 0.5rem;
+    }
 }
