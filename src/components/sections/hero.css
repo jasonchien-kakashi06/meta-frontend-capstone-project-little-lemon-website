@@ -1,6 +1,6 @@
 .hero-section {
     position: relative;
-    background-color: var(--pGreen);
+    background-color: #495E57;
     height: 400px;
 }
 
@@ -24,13 +24,13 @@
 }
 
 .hero-section > .hero-content-container > .hero-content > .title-container > .sub-heading {
-    color: var(--wPH);
+    color: #F4F4F4;
 }
 
 
 .hero-section > .hero-content-container > .hero-content > p {
     font-size: var(--pMd);
-    color: var(--wPH);
+    color: #F4F4F4;
     opacity: 0.8;
     margin-bottom: 2rem;
 }

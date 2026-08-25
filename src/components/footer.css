@@ -1,7 +1,7 @@
 footer {
     position: relative;
     min-height: 420px;
-    background-color: var(--highlight);
+    background-color: #EDEFEE;
     
 }
 
@@ -15,10 +15,10 @@ footer .footerLogo {
 }
 
 footer h4 {
-    font-family: var(--paragraphFont);
+    font-family: "Karla, sans-serif";
     font-weight: 500;
     font-size: 25px;
-    color: var(--pGreen);
+    color: #495E57;
     margin-bottom: 1rem;
 }
 
@@ -27,10 +27,10 @@ footer > .footer-nav-content-container > .footer-nav-content ul li {
 }
 
 footer a, footer li {
-    font-family: var(--paragraphFont);
+    font-family: "Karla, sans-serif";
     font-weight: 400;
     font-size: 18px;
-    color: var(--bodyParagraph);
+    color: #333333;
 }
 
 footer > .footer-nav-content-container {

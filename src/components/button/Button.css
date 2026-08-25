@@ -1,6 +1,6 @@
 .primary-btn {
-    color: var(--bH);
-    font-family: var(--paragraphFont);
+    color: #212121;
+    font-family: "Karla, sans-serif";
     font-size: var(--pMd);
     font-weight: 700;
     background-color: #F4CE14;

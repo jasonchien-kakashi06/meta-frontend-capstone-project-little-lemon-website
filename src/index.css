@@ -38,29 +38,6 @@ a:hover {
 }
 
 
-:root {
-  /* Fonts & Sizes */
-  --headerFont: "Markazi Text", serif;
-  --paragraphFont: "Karla, sans-serif";
-  --mainH: 64px;
-  --pMd: 18px;
-
-  /* Primary Colors */
-  --pGreen: #495e57;
-  --pYellow: #f4ce14;
-  --pYellowHover: #f7dc57;
-
-  /* Secondary Colors */
-  --highlight: #edefee;
-
-  /* Words Colors */
-  --bH: #212121;
-  --bodyParagraph: #333333;
-  --wPH: #f4f4f4;
-
-  
-}
-
 @media screen and (max-width: 1024px) {
   .twelveColGrid {
     padding-inline: 30px;

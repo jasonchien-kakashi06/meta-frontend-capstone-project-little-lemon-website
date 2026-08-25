@@ -5,8 +5,8 @@ import { useState } from "react";
 const Navigation = () => {
     // state for enabling the display of hamburger dropdown for mobile navigation 
     const [dropDown, toggleDropdown] = useState(false);
-    const ANIMATION_DURATION = 500;
-    // const ANIMATION_DURATION = 2000;
+    // const ANIMATION_DURATION = 500;
+    const ANIMATION_DURATION = 2000;
     return (
         <>
             <nav>
