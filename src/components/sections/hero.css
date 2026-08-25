@@ -5,7 +5,7 @@
 }
 
 .hero-section > .hero-content-container {
-    grid-column: 2 / span 5;
+    grid-column: 3 / span 4;
     /* col2 gl to col7 gl span 5 col tracks */
     display:flex;
     margin-top: 30px;
@@ -20,7 +20,7 @@
 .hero-section > .hero-content-container > .hero-content > .title-container > h1 {
     /* font-size:  var(--mainH); */
     font-size: 50px;
-    color: var(--pYellow);
+    color: #F4CE14;
 }
 
 .hero-section > .hero-content-container > .hero-content > .title-container > .sub-heading {
@@ -36,7 +36,7 @@
 }
 
 .hero-section > .img-container {
-    grid-column: 8 / span 5;
+    grid-column: 8 / span 4;
     /* col8 gl to col13 gl ; span 5 col tracks */
     justify-self: center;
     position: absolute;
@@ -49,11 +49,12 @@
     border-radius: 20px;
 }
 
+
 /* if the device is `screen` and the viewport's width <= 1296 */
-@media screen and (max-width: 1296px) {
+@media screen and (max-width: 1620px) {
     .hero-section > .hero-content-container {
         /* grid-column: 1 / span 6; */
-        grid-column-start: 1;
+        grid-column-start: 2;
         grid-column-end: 7;
     }
 
@@ -65,7 +66,7 @@
 
 }
 
-/* mobile design when screen width <= 800 px */ 
+/* mobile design when screen width <= 850 px */ 
 @media screen and (max-width: 850px) {
     .hero-section > .hero-content-container {
         grid-column: span 12;
