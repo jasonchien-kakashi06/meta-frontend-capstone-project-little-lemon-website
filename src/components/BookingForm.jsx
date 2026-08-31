@@ -7,9 +7,7 @@ const BookingForm = () => {
         className="bookingForm"
       >
         <div>
-          <div
-            className="container fullNameContainer"
-          >
+          <div className="container fullNameContainer">
             <label htmlFor="fullName">
               Full Name
               <span aria-label="Required" className="required">
@@ -65,7 +63,8 @@ const BookingForm = () => {
             name="time"
             id="time"
           >
-
+            <option value="12PM">12:00 PM</option>
+            <option value="1PM">1:00 PM</option >
           </select>
 
         </div>
@@ -81,40 +80,32 @@ const BookingForm = () => {
             name="guests"
             id="guests"
             type="number"
-            min="0"
+            min="1"
+            max="10"
             placeholder="1"
           />
 
         </div>
 
-        <div className="container seatingOptionsContainer">
-          {/* <label htmlFor="seatingOptions">
-            Seating Options
-            <span aria-label="Required" className="required">
-              *
-            </span>
-          </label> */}
-            <fieldset>
-                <label >Seating options</label>
-                <div>
-                    <input type="radio" id="seatingOption1" name="seatingOptions" value="indoor" />
-                    <label htmlFor="seatingOption1">Indoor</label>
-                    <br />
-                    <input type="radio" id="seatingOption2" name="seatingOptions" value="outdoor" />
-                    <label htmlFor="seatingOption2">Outdoor</label>
-                </div>
-            </fieldset>
+        <div className="container seatingOptionsContainer">            
+            <label htmlFor="seatingOptions">Seating Options<span aria-label="Required" className="required">*</span></label>
+            <div>
+                <input checked type="radio" id="seatingOption1" name="seatingOptions" value="indoor" />
+                <label htmlFor="seatingOption1">Indoor</label>
+            </div>
+            <div>
+                <input type="radio" id="seatingOption2" name="seatingOptions" value="outdoor" />
+                <label htmlFor="seatingOption2">Outdoor</label>
+            </div>
         </div>
 
-        <div
-          className="container occasionContainer"
-        >
+        <div className="container occasionContainer">
           <label htmlFor="occasion">Occasion</label>
           <select            
-           name="occasion"
+            name="occasion"
             id="occasion"
           >
-            <option selected value="none">None</option>
+            <option value="none">None</option>
             <option value="birthday">Birthday</option >
             <option value="engagement">Engagement</option>
             <option value="anniversary">Anniversary</option>
