@@ -1,0 +1,37 @@
+.bookingHeroSection {
+    height: 580px;
+}
+
+/* Stage 2 – Section level (already mostly correct) */
+.bookingHeroSection .imageContainer {
+    grid-column: 1 / -1; /* full width - equivalent to span 12, but reads as "edge to edge" */
+    height: 300px;
+}
+
+.bookingHeroSection .imageContainer > img {
+    width: 90%;
+    height: 243px;
+}
+
+.bookingHeroSection .bookingHeroContentContainer {
+    grid-column: 1/ -1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;  /* space between the two rows */
+}
+
+/* Stage 3 – Row 1: address + directions , pushed apart */
+.infoRow {
+    display: flex;
+    justify-content: space-between;
+    /* address text can wrap up to 2 lines; keep "Get Directions pinned to the top */
+    align-items: flex-start; 
+}
+
+.addressContainer,
+.directionsContainer,
+.businessHoursContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

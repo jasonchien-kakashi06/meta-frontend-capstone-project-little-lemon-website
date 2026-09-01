@@ -5,16 +5,18 @@ import "./bookingHero.css";
 const BookingHero = () => {
     return (
         <>
-            <section className="bookingHeroSection">
+            <section className="twelveColGrid bookingHeroSection">
                 <div className="imageContainer">
-                    <img src={bookingHeroImage} alt="Booking Hero" width="350px" height="250px"/>
+                    <img src={bookingHeroImage} alt="Booking Hero" />
                 </div>
-                <div className="bookingHeroContainer">
-                    <div className="addressContainer">
-                        <LocationIcon />1500 West Taylor Street, Chicago, Illinois 60607
-                    </div>
-                    <div className="directionsContainer">
-                        <ArrowRightIcon />Get Directions
+                <div className="bookingHeroContentContainer">
+                    <div className="infoRow">
+                        <div className="addressContainer">
+                            <LocationIcon />1500 West Taylor Street, Chicago, Illinois 60607
+                        </div>
+                        <a className="directionsContainer" href="https://maps.google.com/?q=1500+West+Taylor+Street+Chicago+IL+60607" target="_blank" rel="noopener noreferrer"> 
+                            <ArrowRightIcon />Get Directions
+                        </a>
                     </div>
                     <div className="businessHoursContainer">
                         <ClockIcon/>Tuesday - Sunday 10:30 AM - 11:00 PM
