@@ -13,25 +13,50 @@
     height: 243px;
 }
 
-.bookingHeroSection .bookingHeroContentContainer {
-    grid-column: 1/ -1;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;  /* space between the two rows */
+.bookingHeroSection > .bookingHeroContentContainer {
+    /* grid-column: 1 / -1; */
+    grid-column: span 12;
+    display: grid;
+    /* width: 100%; */
+    /* width: 800px; */
 }
+
+.bookingHeroSection > .bookingHeroContentContainer > .addressContainer {
+    grid-column-start: 3;
+    grid-column-end: 7;
+    /* this line wins - it comes after, and overrides the two above */
+}
+
+.bookingHeroSection > .bookingHeroContentContainer > .directionsContainer {
+    grid-column-start: 8;
+    grid-column-end: 10;
+}
+
+.bookingHeroSection > .bookingHeroContentContainer > .businessHoursContainer {
+    grid-column-start: 3;
+    grid-column-end: 7;
+}
+
+/* .bookingHeroSection .bookingHeroContentContainer { */
+    /* grid-column: 1/ -1; */
+    /* display: flex; */
+    /* flex-direction: column; */
+    /* space between the two rows */
+    /* gap: 24px;   */
+/* } */
 
 /* Stage 3 – Row 1: address + directions , pushed apart */
-.infoRow {
-    display: flex;
-    justify-content: space-between;
+/* .infoRow { */
+    /* display: flex; */
+    /* justify-content: space-between; */
     /* address text can wrap up to 2 lines; keep "Get Directions pinned to the top */
-    align-items: flex-start; 
-}
+    /* align-items: flex-start;  */
+/* } */
 
-.addressContainer,
+/* .addressContainer,
 .directionsContainer,
 .businessHoursContainer {
     display: flex;
     align-items: center;
     gap: 8px;
-}
+} */
