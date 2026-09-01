@@ -4,8 +4,18 @@
 
 /* Stage 2 – Section level (already mostly correct) */
 .bookingHeroSection .imageContainer {
-    grid-column: 1 / -1; /* full width - equivalent to span 12, but reads as "edge to edge" */
+    /* full width and equivalent to span 12 */
+    grid-column: 1 / -1; 
     height: 300px;
+}
+
+.bookingHeroSection .bookingHeroContentContainer {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    /* space between the two rows */
+    gap: 24px;
+    padding-top: 30px;
 }
 
 .bookingHeroSection .imageContainer > img {
@@ -13,50 +23,50 @@
     height: 243px;
 }
 
-.bookingHeroSection > .bookingHeroContentContainer {
-    /* grid-column: 1 / -1; */
-    grid-column: span 12;
-    display: grid;
-    /* width: 100%; */
-    /* width: 800px; */
-}
-
-.bookingHeroSection > .bookingHeroContentContainer > .addressContainer {
-    grid-column-start: 3;
-    grid-column-end: 7;
-    /* this line wins - it comes after, and overrides the two above */
-}
-
-.bookingHeroSection > .bookingHeroContentContainer > .directionsContainer {
-    grid-column-start: 8;
-    grid-column-end: 10;
-}
-
-.bookingHeroSection > .bookingHeroContentContainer > .businessHoursContainer {
-    grid-column-start: 3;
-    grid-column-end: 7;
-}
-
-/* .bookingHeroSection .bookingHeroContentContainer { */
-    /* grid-column: 1/ -1; */
-    /* display: flex; */
-    /* flex-direction: column; */
-    /* space between the two rows */
-    /* gap: 24px;   */
-/* } */
-
 /* Stage 3 – Row 1: address + directions , pushed apart */
-/* .infoRow { */
-    /* display: flex; */
-    /* justify-content: space-between; */
-    /* address text can wrap up to 2 lines; keep "Get Directions pinned to the top */
-    /* align-items: flex-start;  */
-/* } */
+.infoRow {
+    display: flex;
+    justify-content: space-between;
+    /* address text can wrap to 2 lines */
+    align-items: flex-start;
+}
 
-/* .addressContainer,
-.directionsContainer,
+/* Stage 4 – Icon + text alignment (applies to all three rows) */
+.addressContainer,
+.directionContainer,
 .businessHoursContainer {
     display: flex;
     align-items: center;
     gap: 8px;
+}
+
+@media screen and (max-width: 850px) {
+    .infoRow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12p;
+    }
+}
+
+/* previous grid layout setup */
+/* .bookingHeroSection > .bookingHeroContentContainer {
+    grid-column: 1 / -1;
+    display: grid;
 } */
+
+/* .bookingHeroSection > .bookingHeroContentContainer > .addressContainer {
+    grid-column-start: 3;
+    grid-column-end: 7;
+} */
+
+/* .bookingHeroSection > .bookingHeroContentContainer > .directionsContainer {
+    grid-column-start: 8;
+    grid-column-end: 10;
+} */
+
+/* .bookingHeroSection > .bookingHeroContentContainer > .businessHoursContainer {
+    grid-column-start: 3;
+    grid-column-end: 7;
+} */
+
+/* ending previous grid layout setup */
