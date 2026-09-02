@@ -1,38 +1,123 @@
+/* new grid + flexbox approach */
+/* Stage 2 Build the grid setup */
 .bookingHeroSection {
     height: 580px;
+    /* row1: image height, row2 & row3: height is set to 70 px based on Figma design */
+    grid-template-rows: 243px 70px 70px;
+    row-gap: 24px;
 }
 
-/* Stage 2 – Section level (already mostly correct) */
 .bookingHeroSection .imageContainer {
-    /* full width and equivalent to span 12 */
-    grid-column: 1 / -1; 
-    height: 300px;
+    grid-row: 1;
+    grid-column-start: 2;
+    grid-column-end: 12;
 }
 
-.bookingHeroSection .bookingHeroContentContainer {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    /* space between the two rows */
-    gap: 24px;
-    padding-top: 30px;
-}
-
-.bookingHeroSection .imageContainer > img {
+.imageContainer > img {
     width: 90%;
     height: 243px;
 }
 
-/* Stage 3 – Row 1: address + directions , pushed apart */
-.infoRow {
-    display: flex;
-    justify-content: space-between;
-    /* address text can wrap to 2 lines */
-    align-items: flex-start;
+.bookingHeroSection .addressContainer {
+    grid-row: 2;
+    grid-column-start: 3;
+    grid-column-end: 7;
 }
 
-/* Stage 4 – Icon + text alignment (applies to all three rows) */
+.bookingHeroSection .directionsContainer {
+    grid-row: 2;
+    grid-column-start: 8;
+    grid-column-end: 11;
+}
+
+.bookingHeroSection .businessHoursContainer {
+    grid-row: 3;
+    grid-column-start: 3;
+    grid-column-end: 9;
+}
+
+/* Stage 3 Layer flexbox inside each item (icon + text alignment) */
 .addressContainer,
+.directionsContainer,
+.businessHoursContainer {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 24px;
+    height: 70px;
+}
+
+.bookingHeroSection .octicon {
+    position: relative;
+    top: 3px;
+}
+
+/* Stage 4 - Responsive collapse */
+@media screen and (max-width: 850px) {
+    
+    .bookingHeroSection .imageContainer,
+    .bookingHeroSection .addressContainer,
+    .bookingHeroSection .directionsContainer,
+    .bookingHeroSection .businessHoursContainer {
+        grid-column: span 12;
+    }
+    
+    .imageContainer > img {
+        width: 100%;
+        height: 243px;
+    }
+
+    .bookingHeroSection .imageContainer {
+        grid-row: 1;
+    }
+
+    .bookingHeroSection .addressContainer {
+        grid-row: 2;
+    }
+
+    .bookingHeroSection .directionsContainer {
+        grid-row: 3;
+    }
+
+    .bookingHeroSection .businessHoursContainer {
+        grid-row: 4;
+    }
+}
+
+
+/* previous flexbox approach */
+/* .bookingHeroSection {
+    height: 580px;
+} */
+
+/* Stage 2 – Section level (already mostly correct) */
+/* .bookingHeroSection .imageContainer {
+    grid-column: 1 / -1; 
+    height: 300px;
+} */
+
+/* .bookingHeroSection .bookingHeroContentContainer {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 30px;
+} */
+
+/* .bookingHeroSection .imageContainer > img {
+    width: 90%;
+    height: 243px;
+} */
+
+/* Stage 3 – Row 1: address + directions , pushed apart */
+/* .infoRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+} */
+
+/* Stage 4 – Icon + text alignment (applies to all three rows) */
+/* .addressContainer,
 .directionContainer,
 .businessHoursContainer {
     display: flex;
@@ -46,7 +131,7 @@
         align-items: flex-start;
         gap: 12p;
     }
-}
+} */
 
 /* previous grid layout setup */
 /* .bookingHeroSection > .bookingHeroContentContainer {
