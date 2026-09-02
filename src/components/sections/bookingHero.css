@@ -2,7 +2,7 @@
 /* Stage 2 Build the grid setup */
 .bookingHeroSection {
     height: 580px;
-    /* row1: image height, row2 & row3: height is set to 70 px based on Figma design */
+    /* row1: specific image height, row2 & row3: height is set to 70 px based on the Figma design */
     grid-template-rows: 243px 70px 70px;
     row-gap: 24px;
 }
@@ -52,14 +52,27 @@
     top: 3px;
 }
 
+/* mobile setup */
 /* Stage 4 - Responsive collapse */
 @media screen and (max-width: 850px) {
-    
+
+    .bookingHeroSection {
+        grid-template-rows: 243px 35px 35px;
+        row-gap: 6px;
+    }
+
     .bookingHeroSection .imageContainer,
     .bookingHeroSection .addressContainer,
     .bookingHeroSection .directionsContainer,
     .bookingHeroSection .businessHoursContainer {
         grid-column: span 12;
+    }
+
+
+    .addressContainer,
+    .directionsContainer,
+    .businessHoursContainer {
+        font-size: 18px;
     }
     
     .imageContainer > img {
