@@ -89,11 +89,11 @@ const BookingForm = () => {
           { /* incremental design approach */ } 
           <div className="formFieldContainer seatingOptionsContainer">            
               <label htmlFor="seatingOptions">Seating options<span aria-label="Required" className="required">*</span></label>
-              <div>
+              <div className="seatingOptionsContainerRadioButtons">
                   <input checked type="radio" id="seatingOption1" name="seatingOptions" value="indoor" />
                   <label htmlFor="seatingOption1">Indoor</label>
               </div>
-              <div>
+              <div className="seatingOptionsContainerRadioButtons">
                   <input type="radio" id="seatingOption2" name="seatingOptions" value="outdoor" />
                   <label htmlFor="seatingOption2">Outdoor</label>
               </div>

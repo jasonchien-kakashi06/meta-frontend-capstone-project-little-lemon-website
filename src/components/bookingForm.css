@@ -3,12 +3,17 @@
     grid-column-start: 5;
     grid-column-end: 10;
     font-size: 2rem;
+    margin-top: 6rem;
     margin-bottom: 3rem;
 }
 
 form {
     grid-row: 2;
     grid-column: 1 / -1;
+}
+
+form * {
+    font-family: "Karla", sans-serif;
 }
 
 .bookingFormGrid {
@@ -26,7 +31,21 @@ form {
     /* flex design for each field */
     display: flex;
     flex-flow: column nowrap;
-    gap: .5rem;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.formFieldContainer label {
+    font-size: 30px;
+    font-weight: 500;
+    font-family: "Markazi Text", serif;
+}
+
+.seatingOptionsContainer .seatingOptionsContainerRadioButtons > label {
+    font-weight: normal;
+    font-family: "Karla", sans-serif;
+    font-size: 20px;
+    margin-left: .5rem;
 }
 
 .formFieldContainer input {
@@ -35,6 +54,38 @@ form {
     border-radius: 6px;
 }
 
+.formFieldContainer #date, #guests {
+    font-size: 20px;
+}
+
+.formFieldContainer select {
+    padding: 0.5rem;
+    border: 1px solid #999;
+    border-radius: 6px;
+    font-size: 20px;
+}
+
+.formFieldContainer textarea {
+    border: 1px solid #999 !important; 
+    border-radius: 6px;
+}
+
+.formFieldContainer .required {
+    color: red;
+}
+
+/* #time {
+    padding: 0.5rem;
+    border: 1px solid #999;
+    border-radius: 6px;
+}
+
+#occasion {
+    padding: 0.5rem;
+    border: 1px solid #999;
+    border-radius: 6px;
+} */
+
 #reserve_button {
     margin-top: 3rem;
     margin-bottom: 3rem;
@@ -42,5 +93,5 @@ form {
     grid-column: 2 / 11;
     height: 60px;
     font-size: 20px;
-    font-family: "Karla, sans-serif";
+    font-family: "Karla", sans-serif;
 }

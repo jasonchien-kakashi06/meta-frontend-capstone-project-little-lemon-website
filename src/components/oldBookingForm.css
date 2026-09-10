@@ -1,4 +1,4 @@
-.booking-section {
+/* .booking-section {
     margin: 0 auto 5rem auto;
     padding-left: 1rem;
     padding-right: 1rem;
@@ -15,7 +15,6 @@
   flex-direction: column;
   gap: 1.5rem;
   max-width: 500px;
-  /* padding: 1.5rem 1rem 1.5rem 1rem; */
   padding: 1.5rem;
   background-color: transparent;
   border: 1px solid #495E57;
@@ -77,7 +76,7 @@
     no-repeat;
   background-position: calc(100% - 7.3px) center;
   background-color: #EDEFEE;
-}
+} */
 
 /* To get rid of the default number input arrows */
 /* Firefox */
@@ -93,7 +92,7 @@
   margin: 0;
 } */
 
-.bookingForm .required,
+/* .bookingForm .required,
 .bookingForm small {
   color: red;
 }
@@ -105,4 +104,4 @@
 
 #comment {
     border: 1px solid black;
-}
+} */
