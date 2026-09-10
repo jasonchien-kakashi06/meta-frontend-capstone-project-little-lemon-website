@@ -1,31 +1,28 @@
-import "./bookingForm.css"
 import Button from "./button/Button";
+import "./bookingForm.css";
 
 const BookingForm = () => {
     return (
-      <section className="booking-section">
-        <h2>Book Your Reservation</h2>
-        <form
-          className="bookingForm"
-        >
-          <div>
-            <div className="container fullNameContainer">
-              <label htmlFor="fullName">
-                Full Name
-                <span aria-label="Required" className="required">
-                  *
-                </span>
-              </label>
-              <input
-                type="text"
-                name="fullName"
-                id="fullName"
-              />
+      <section className="twelveColGrid bookingReservationSection">
 
-            </div>
-          
+        <h2 id="bookingFormTitle">Book Your Reservation</h2>
+        <form className="bookingFormGrid">  
+          <div className="formFieldContainer fullNameContainer">
+            <label htmlFor="fullName">
+              Full Name
+              <span aria-label="Required" className="required">
+                *
+              </span>
+            </label>
+            <input
+              type="text"
+              name="fullName"
+              id="fullName"
+            />
+
           </div>
-          <div className="container emailContainer">
+          
+          <div className="formFieldContainer emailContainer">
             <label htmlFor="email">
               Email
               <span aria-label="Required" className="required">
@@ -39,9 +36,9 @@ const BookingForm = () => {
             />
 
           </div>
-          <div className="container dateContainer">
+          <div className="formFieldContainer dateContainer">
             <label htmlFor="date">
-              Choose Reservation Date
+              Choose reservation date
               <span aria-label="Required" className="required">
                 *
               </span>
@@ -54,9 +51,9 @@ const BookingForm = () => {
 
           </div>
 
-          <div className="container timeContainer">
+          <div className="formFieldContainer timeContainer">
             <label htmlFor="time">
-              Choose Time
+              Choose reservation time
               <span aria-label="Required" className="required">
                 *
               </span>
@@ -71,7 +68,7 @@ const BookingForm = () => {
 
           </div>
 
-          <div className="container guestsContainer">
+          <div className="formFieldContainer guestsContainer">
             <label htmlFor="guests">
               Number of People
               <span aria-label="Required" className="required">
@@ -89,8 +86,9 @@ const BookingForm = () => {
 
           </div>
 
-          <div className="container seatingOptionsContainer">            
-              <label htmlFor="seatingOptions">Seating Options<span aria-label="Required" className="required">*</span></label>
+          { /* incremental design approach */ } 
+          <div className="formFieldContainer seatingOptionsContainer">            
+              <label htmlFor="seatingOptions">Seating options<span aria-label="Required" className="required">*</span></label>
               <div>
                   <input checked type="radio" id="seatingOption1" name="seatingOptions" value="indoor" />
                   <label htmlFor="seatingOption1">Indoor</label>
@@ -101,7 +99,7 @@ const BookingForm = () => {
               </div>
           </div>
 
-          <div className="container occasionContainer">
+          <div className="formFieldContainer occasionContainer">
             <label htmlFor="occasion">Occasion</label>
             <select            
               name="occasion"
@@ -114,7 +112,7 @@ const BookingForm = () => {
             </select>
           </div>
 
-          <div className="container commentContainer">
+          <div className="formFieldContainer commentContainer">
               <label htmlFor="comment">Your comment</label>
               <textarea id="comment" name="comment" rows="10" cols="50">
 
@@ -122,8 +120,9 @@ const BookingForm = () => {
           </div>
 
           <Button
-            text="Create Reservation"
+            text="Reserve Now"
             type="submit"
+            id="reserve_button"
           />
         </form>
       </section>

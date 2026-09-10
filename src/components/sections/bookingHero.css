@@ -1,7 +1,8 @@
 /* new grid + flexbox approach */
 /* Stage 2 Build the grid setup */
 .bookingHeroSection {
-    height: 580px;
+    /* height: 580px; */
+    height: auto;
     /* row1: specific image height, row2 & row3: height is set to 70 px based on the Figma design */
     grid-template-rows: 243px 70px 70px;
     row-gap: 24px;
