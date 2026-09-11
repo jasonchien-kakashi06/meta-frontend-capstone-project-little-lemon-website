@@ -1,12 +1,13 @@
 import BookingForm from "./BookingForm";
-import "./bookingPage.css"
+import BookingHero from "./sections/BookingHero";
 
 const BookingPage = () => {
     return (
-        <section className="booking-section">
-            <h2>Book Your Reservation</h2>
+        <>
+            <BookingHero />
             <BookingForm />
-        </section>
+        </>
+        
     );
 }
 

@@ -1,0 +1,99 @@
+/* new grid + flexbox approach */
+/* Stage 2 Build the grid setup */
+.bookingHeroSection {
+    /* height: 580px; */
+    height: auto;
+    /* row1: specific image height, row2 & row3: height is set to 70 px based on the Figma design */
+    grid-template-rows: 243px 70px 70px;
+    row-gap: 24px;
+}
+
+.bookingHeroSection .imageContainer {
+    grid-row: 1;
+    grid-column-start: 2;
+    grid-column-end: 12;
+}
+
+.imageContainer > img {
+    width: 90%;
+    height: 243px;
+}
+
+.bookingHeroSection .addressContainer {
+    grid-row: 2;
+    grid-column-start: 3;
+    grid-column-end: 7;
+}
+
+.bookingHeroSection .directionsContainer {
+    grid-row: 2;
+    grid-column-start: 8;
+    grid-column-end: 11;
+}
+
+.bookingHeroSection .businessHoursContainer {
+    grid-row: 3;
+    grid-column-start: 3;
+    grid-column-end: 9;
+}
+
+/* Stage 3 Layer flexbox inside each item (icon + text alignment) */
+.addressContainer,
+.directionsContainer,
+.businessHoursContainer {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 24px;
+    height: 70px;
+}
+
+.bookingHeroSection .octicon {
+    position: relative;
+    top: 3px;
+}
+
+/* mobile setup */
+/* Stage 4 - Responsive collapse */
+@media screen and (max-width: 850px) {
+
+    .bookingHeroSection {
+        grid-template-rows: 243px 35px 35px;
+        row-gap: 6px;
+    }
+
+    .bookingHeroSection .imageContainer,
+    .bookingHeroSection .addressContainer,
+    .bookingHeroSection .directionsContainer,
+    .bookingHeroSection .businessHoursContainer {
+        grid-column: span 12;
+    }
+
+
+    .addressContainer,
+    .directionsContainer,
+    .businessHoursContainer {
+        font-size: 18px;
+    }
+    
+    .imageContainer > img {
+        width: 100%;
+        height: 243px;
+    }
+
+    .bookingHeroSection .imageContainer {
+        grid-row: 1;
+    }
+
+    .bookingHeroSection .addressContainer {
+        grid-row: 2;
+    }
+
+    .bookingHeroSection .directionsContainer {
+        grid-row: 3;
+    }
+
+    .bookingHeroSection .businessHoursContainer {
+        grid-row: 4;
+    }
+}
