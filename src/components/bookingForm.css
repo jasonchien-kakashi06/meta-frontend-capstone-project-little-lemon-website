@@ -1,10 +1,11 @@
 #bookingFormTitle {
     grid-row: 1;
     grid-column-start: 5;
-    grid-column-end: 10;
+    grid-column-end: 13;
     font-size: 2rem;
     margin-top: 5rem;
     margin-bottom: 3rem;
+    font-size: 50px
 }
 
 form {
@@ -32,7 +33,7 @@ form * {
     display: flex;
     flex-flow: column nowrap;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .formFieldContainer label {
@@ -45,7 +46,7 @@ form * {
 .seatingOptionsContainer .seatingOptionsContainerRadioButtons > label {
     font-weight: normal;
     font-family: "Karla", sans-serif;
-    font-size: 25px;
+    font-size: 20px;
     margin-left: .5rem;
 }
 
@@ -53,10 +54,11 @@ form * {
     padding: 0.5rem;
     border: 1px solid #999;
     border-radius: 6px;
+    font-size: 20px;
 }
 
 .formFieldContainer #date, #guests {
-    font-size: 25px;
+    font-size: 20px;
 }
 
 .formFieldContainer select {
@@ -68,7 +70,7 @@ form * {
 
 .formFieldContainer textarea {
     border: 1px solid #999 !important; 
-    font-size: 25px;
+    font-size: 20px;
     border-radius: 6px;
     padding: 1rem;
 }
@@ -98,3 +100,31 @@ form * {
     font-size: 25px;
     font-family: "Karla", sans-serif;
 }
+
+/* desktop design */
+@media screen and (max-width: 1024px) {
+    #bookingFormTitle {
+        grid-column: 1 / 12;
+        font-size: 40px;
+        justify-self: center;
+    }  
+
+    .formFieldContainer label {
+        font-size: 20px;
+    }
+
+    .formFieldContainer #date, #guests {
+        font-size: 16px;
+    }
+
+    .formFieldContainer select {
+        font-size: 16px;
+    }
+
+    .formFieldContainer textarea {
+        font-size: 16px;
+    }
+    
+}
+
+

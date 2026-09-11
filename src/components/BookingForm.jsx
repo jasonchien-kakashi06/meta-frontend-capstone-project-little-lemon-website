@@ -18,6 +18,7 @@ const BookingForm = () => {
               type="text"
               name="fullName"
               id="fullName"
+              required
             />
 
           </div>
@@ -33,6 +34,7 @@ const BookingForm = () => {
               name="email"
               id="email"
               type="email"
+              required
             />
 
           </div>
@@ -47,6 +49,7 @@ const BookingForm = () => {
               name="date"
               id="date"
               type="date"
+              required
             />
 
           </div>
@@ -61,6 +64,7 @@ const BookingForm = () => {
             <select
               name="time"
               id="time"
+              required
             >
               <option value="12PM">12:00 PM</option>
               <option value="1PM">1:00 PM</option >
@@ -81,7 +85,7 @@ const BookingForm = () => {
               type="number"
               min="1"
               max="10"
-              placeholder="1"
+              required
             />
 
           </div>
