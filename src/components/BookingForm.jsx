@@ -113,6 +113,7 @@ const BookingForm = () => {
               value={reservationTime}
               onChange={handleReservationTime}
             >
+              <option value="" disabled>Please choose a time</option>
               <option value="12pm">12:00 pm</option>
               <option value="1pm">1:00 pm</option >
               <option value="2pm">2:00 pm</option >
@@ -145,13 +146,29 @@ const BookingForm = () => {
 
           { /* incremental design approach */ } 
           <fieldset className="formFieldContainer seatingOptionsContainer">            
-              <legend htmlFor="seatingOptions">Seating options<span aria-label="Required" className="required">*</span></legend>
+              <legend>Seating options<span aria-label="Required" className="required">*</span></legend>
               <div className="seatingOptionsContainerRadioButtons">
-                  <input type="radio" id="seatingOption1" name="seatingOptions" value="indoor" onChange={handleSeatingOptions}/>
+                  <input 
+                    type="radio" 
+                    id="seatingOption1" 
+                    name="seatingOptions" 
+                    value="indoor" 
+                    checked={seatingOption === "indoor"}
+                    onChange={handleSeatingOptions}
+                    required
+                  />
                   <label htmlFor="seatingOption1">Indoor</label>
               </div>
               <div className="seatingOptionsContainerRadioButtons">
-                  <input type="radio" id="seatingOption2" name="seatingOptions" value="outdoor" onChange={handleSeatingOptions}/>
+                  <input 
+                    type="radio" 
+                    id="seatingOption2" 
+                    name="seatingOptions" 
+                    value="outdoor" 
+                    checked={seatingOption === "outdoor"}
+                    onChange={handleSeatingOptions}
+                    required
+                  />
                   <label htmlFor="seatingOption2">Outdoor</label>
               </div>
           </fieldset>
@@ -173,7 +190,14 @@ const BookingForm = () => {
 
           <div className="formFieldContainer commentContainer">
               <label htmlFor="comment">Your comment</label>
-              <textarea id="comment" name="comment" rows="10" cols="50" value={comment} onChange={handleComment}>
+              <textarea 
+                id="comment" 
+                name="comment" 
+                rows="10" 
+                cols="50" 
+                value={comment} 
+                onChange={handleComment}
+              >
 
               </textarea>
           </div>
