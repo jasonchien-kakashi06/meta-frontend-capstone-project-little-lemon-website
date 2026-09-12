@@ -1,12 +1,51 @@
+import { useState } from "react";
 import Button from "./button/Button";
 import "./bookingForm.css";
 
 const BookingForm = () => {
+    const [fullName, setFullName] = useState("");
+    const [email, setEmail] = useState("");
+    const [date, setDate] = useState("");
+    const [reservationTime, setReservationTime] = useState("");
+    const [guests, setGuests] = useState("1");
+    const [seatingOption, setSeatingOption] = useState("");
+    const [occasion, setOccasion] = useState("none");
+    const [comment, setComment] = useState("");
+
+    const handleFullName = (e) => {
+      setFullName(e.target.value);
+    }
+    const handleEmail = (e) => {
+      setEmail(e.target.value);
+    }
+    const handleDate = (e) => {
+      setDate(e.target.value);
+    }
+    const handleReservationTime = (e) => {
+      setReservationTime(e.target.value);
+    }
+    const handleGuests = (e) => {
+      setGuests(e.target.value);
+    }
+    const handleSeatingOptions = (e) => {
+      setSeatingOption(e.target.value);
+    }
+    const handleOccasion = (e) => {
+      setOccasion(e.target.value);
+    }
+    const handleComment = (e) => {
+      setComment(e.target.value);
+    }
+
+    const handleSubmit = (e) => {
+      e.preventDefault();
+      console.log("form submitted!");
+    }
     return (
       <section className="twelveColGrid bookingReservationSection">
 
         <h2 id="bookingFormTitle">Book Your Reservation</h2>
-        <form className="bookingFormGrid">  
+        <form className="bookingFormGrid" onSubmit={handleSubmit}>  
           <div className="formFieldContainer fullNameContainer">
             <label htmlFor="fullName">
               Full Name
@@ -19,6 +58,8 @@ const BookingForm = () => {
               name="fullName"
               id="fullName"
               required
+              value={fullName}
+              onChange={handleFullName}
             />
 
           </div>
@@ -35,6 +76,8 @@ const BookingForm = () => {
               id="email"
               type="email"
               required
+              value={email}
+              onChange = {handleEmail}
             />
 
           </div>
@@ -50,6 +93,8 @@ const BookingForm = () => {
               id="date"
               type="date"
               required
+              value= {date}
+              onChange = {handleDate}
             />
 
           </div>
@@ -65,9 +110,15 @@ const BookingForm = () => {
               name="time"
               id="time"
               required
+              value={reservationTime}
+              onChange={handleReservationTime}
             >
-              <option value="12PM">12:00 PM</option>
-              <option value="1PM">1:00 PM</option >
+              <option value="12pm">12:00 pm</option>
+              <option value="1pm">1:00 pm</option >
+              <option value="2pm">2:00 pm</option >
+              <option value="3pm">3:00 pm</option >
+              <option value="4pm">4:00 pm</option >
+              <option value="5pm">5:00 pm</option >
             </select>
 
           </div>
@@ -86,6 +137,8 @@ const BookingForm = () => {
               min="1"
               max="10"
               required
+              value={guests}
+              onChange={handleGuests}
             />
 
           </div>
@@ -94,11 +147,11 @@ const BookingForm = () => {
           <fieldset className="formFieldContainer seatingOptionsContainer">            
               <legend htmlFor="seatingOptions">Seating options<span aria-label="Required" className="required">*</span></legend>
               <div className="seatingOptionsContainerRadioButtons">
-                  <input type="radio" id="seatingOption1" name="seatingOptions" value="indoor" />
+                  <input type="radio" id="seatingOption1" name="seatingOptions" value="indoor" onChange={handleSeatingOptions}/>
                   <label htmlFor="seatingOption1">Indoor</label>
               </div>
               <div className="seatingOptionsContainerRadioButtons">
-                  <input type="radio" id="seatingOption2" name="seatingOptions" value="outdoor" />
+                  <input type="radio" id="seatingOption2" name="seatingOptions" value="outdoor" onChange={handleSeatingOptions}/>
                   <label htmlFor="seatingOption2">Outdoor</label>
               </div>
           </fieldset>
@@ -108,6 +161,8 @@ const BookingForm = () => {
             <select            
               name="occasion"
               id="occasion"
+              value={occasion}
+              onChange={handleOccasion}
             >
               <option value="none">None</option>
               <option value="birthday">Birthday</option >
@@ -118,7 +173,7 @@ const BookingForm = () => {
 
           <div className="formFieldContainer commentContainer">
               <label htmlFor="comment">Your comment</label>
-              <textarea id="comment" name="comment" rows="10" cols="50">
+              <textarea id="comment" name="comment" rows="10" cols="50" value={comment} onChange={handleComment}>
 
               </textarea>
           </div>
