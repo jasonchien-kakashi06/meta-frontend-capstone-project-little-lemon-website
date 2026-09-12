@@ -1,6 +1,6 @@
 #bookingFormTitle {
     grid-row: 1;
-    grid-column-start: 5;
+    grid-column-start: 4;
     grid-column-end: 13;
     font-size: 2rem;
     margin-top: 5rem;
@@ -20,7 +20,12 @@ form * {
 .bookingFormGrid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    /* grid-template-rows: repeat(9, auto); */
+    /* implicit row creation; utilizing browser's grid auto-placement algorithm
+    * can't fit two of element on the same row, 
+    * so each automatically drops to the next row
+    * this works because each field occupy the same column tracks `grid-column 3 / 10;`
+    */
+    grid-auto-flow: row;
     column-gap: 20px;
 }
 
@@ -36,7 +41,8 @@ form * {
     margin-bottom: 1.5rem;
 }
 
-.formFieldContainer label {
+.formFieldContainer label,
+.formFieldContainer legend {
     font-size: 30px;
     font-weight: 500;
     /* font-family: "Markazi Text", serif; */
@@ -57,7 +63,16 @@ form * {
     font-size: 20px;
 }
 
-.formFieldContainer #date, #guests {
+/* the #guest will match `#guest` selector anywhere on the document 
+* more specific scoping is `.formFieldContainer #guests
+* same fix for the media query version 
+*/
+/* .formFieldContainer #date, #guests {
+    font-size: 20px;
+} */
+
+.formFieldContainer #date, 
+.formFieldContainer #guests {
     font-size: 20px;
 }
 
@@ -69,7 +84,7 @@ form * {
 }
 
 .formFieldContainer textarea {
-    border: 1px solid #999 !important; 
+    border: 1px solid #999 ; 
     font-size: 20px;
     border-radius: 6px;
     padding: 1rem;
@@ -109,11 +124,13 @@ form * {
         justify-self: center;
     }  
 
-    .formFieldContainer label {
+    .formFieldContainer label,
+    .formFieldContainer legend {
         font-size: 20px;
     }
 
-    .formFieldContainer #date, #guests {
+    .formFieldContainer #date, 
+    .formFieldContainer #guests {
         font-size: 16px;
     }
 
@@ -125,6 +142,13 @@ form * {
         font-size: 16px;
     }
     
+}
+
+
+@media screen and (max-width: 600px) {
+    #bookingFormTitle {
+        font-size: 35px;
+    }  
 }
 
 

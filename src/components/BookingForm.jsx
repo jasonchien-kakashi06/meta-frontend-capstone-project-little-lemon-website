@@ -91,8 +91,8 @@ const BookingForm = () => {
           </div>
 
           { /* incremental design approach */ } 
-          <div className="formFieldContainer seatingOptionsContainer">            
-              <label htmlFor="seatingOptions">Seating options<span aria-label="Required" className="required">*</span></label>
+          <fieldset className="formFieldContainer seatingOptionsContainer">            
+              <legend htmlFor="seatingOptions">Seating options<span aria-label="Required" className="required">*</span></legend>
               <div className="seatingOptionsContainerRadioButtons">
                   <input type="radio" id="seatingOption1" name="seatingOptions" value="indoor" />
                   <label htmlFor="seatingOption1">Indoor</label>
@@ -101,7 +101,7 @@ const BookingForm = () => {
                   <input type="radio" id="seatingOption2" name="seatingOptions" value="outdoor" />
                   <label htmlFor="seatingOption2">Outdoor</label>
               </div>
-          </div>
+          </fieldset>
 
           <div className="formFieldContainer occasionContainer">
             <label htmlFor="occasion">Occasion</label>
