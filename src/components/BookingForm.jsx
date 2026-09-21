@@ -2,10 +2,14 @@ import { useState } from "react";
 import Button from "./button/Button";
 import "./bookingForm.css";
 
-const BookingForm = () => {
+const BookingForm = ({
+    availableTimes, 
+    updateTimes
+}) => {
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [date, setDate] = useState("");
+    // reservationTime state may be removed down the road due to the `availableTimeReducer in the `BookingPage` 
     const [reservationTime, setReservationTime] = useState("");
     const [guests, setGuests] = useState("1");
     const [seatingOption, setSeatingOption] = useState("");
@@ -19,11 +23,22 @@ const BookingForm = () => {
       setEmail(e.target.value);
     }
     const handleDate = (e) => {
+      // pass the selectedDate to updateTimes() (callback function from the parent)
+      updateTimes(e.target.value);
       setDate(e.target.value);
     }
+
     const handleReservationTime = (e) => {
       setReservationTime(e.target.value);
     }
+
+    // const handleSetAvailableTimes = (e) => {
+    //   // call the updateTimes function
+    //   // which is a callback function passed down by the parent component BookingPage 
+    //   console.log("handleSetAvailableTimes() is called");
+    //   updateTimes(e.target.value);
+    // }
+
     const handleGuests = (e) => {
       setGuests(e.target.value);
     }
@@ -94,6 +109,7 @@ const BookingForm = () => {
               type="date"
               required
               value= {date}
+              // onChange = {updateTimes}
               onChange = {handleDate}
             />
 
@@ -111,15 +127,29 @@ const BookingForm = () => {
               id="time"
               required
               value={reservationTime}
+              // value={availableTimes}
               onChange={handleReservationTime}
+              // onChange={updateTimes}
+
+              // the `options` parameter is not supported in HTML5 
+              // has to use other approach such as `FormikSelect`
+              // options={availableTimes}
             >
               <option value="" disabled>Please choose a time</option>
+              <option value="10am">10:00 am</option>
+              <option value="11am">11:00 am</option>
               <option value="12pm">12:00 pm</option>
-              <option value="1pm">1:00 pm</option >
-              <option value="2pm">2:00 pm</option >
-              <option value="3pm">3:00 pm</option >
-              <option value="4pm">4:00 pm</option >
-              <option value="5pm">5:00 pm</option >
+              <option value="1pm">1:00 pm</option>
+              <option value="2pm">2:00 pm</option>
+              <option value="3pm">3:00 pm</option>
+              <option value="4pm">4:00 pm</option>
+              <option value="5pm">5:00 pm</option>
+              <option value="6pm">6:00 pm</option>
+              <option value="7pm">7:00 pm</option>
+              <option value="8pm">8:00 pm</option>
+              <option value="9pm">9:00 pm</option>
+              <option value="10pm">10:00 pm</option>
+              
             </select>
 
           </div>

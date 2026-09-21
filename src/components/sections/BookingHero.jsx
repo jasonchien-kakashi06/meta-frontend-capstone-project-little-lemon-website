@@ -22,7 +22,7 @@ const BookingHero = () => {
 
                 { /* row 3 */ }
                 <div className="businessHoursContainer">
-                    <ClockIcon size={20} style={{color: "#F49B33"}} />Tuesday - Sunday 10:30 AM - 11:00 PM
+                    <ClockIcon size={20} style={{color: "#F49B33"}} />Tuesday - Sunday 10:00 AM - 11:00 PM
                 </div>
             </section>
         </>
