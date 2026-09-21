@@ -4,7 +4,7 @@ import "./bookingForm.css";
 
 const BookingForm = ({
     availableTimes, 
-    updateTimes
+    dispatch
 }) => {
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
@@ -24,8 +24,8 @@ const BookingForm = ({
     }
     const handleDate = (e) => {
       // pass the selectedDate to updateTimes() (callback function from the parent)
-      updateTimes(e.target.value);
       setDate(e.target.value);
+      dispatch({ type: "UPDATE_TIMES", payload: e.target.value }); // date included
     }
 
     const handleReservationTime = (e) => {

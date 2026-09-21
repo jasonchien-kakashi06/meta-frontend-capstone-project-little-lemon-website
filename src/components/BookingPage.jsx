@@ -3,10 +3,8 @@ import BookingForm from "./BookingForm";
 import BookingHero from "./sections/BookingHero";
 
 const BookingPage = () => {
-
-    // initialize the state values for `availableTimes` prop in the reducer's state
-    const initialState = {
-        availableTimes: [
+    function initializeTimes() {
+        return [
             "10:00",
             "11:00",
             "12:00",
@@ -19,44 +17,34 @@ const BookingPage = () => {
             "19:00",
             "20:00",
             "21:00",
-            "22:00"
+            "22:00",
         ]
-    };
-    
-    const availableTimeReducer = (state, action) => {
-        switch (action.type) {
+    }
+
+    // updateTime is the reducer
+    const updateTimes = (state, action) => {
+        switch(action.type) {
             case "UPDATE_TIMES":
-                return { ...state, availableTimes: action.payload };
+                // "for now" just return the same times regardless of date
+                console.log("updateTimes reducer state: ", state)
+                return state;
             default:
                 return state;
         }
-    };
-
-    const [state, dispatch] = useReducer(availableTimeReducer, initialState);
-
-    // handle the state change
-    // value is coming from BookingForm's date field
-    const updateTimes = (date) => {
-        // change the availableTimes based on the selected date
-        // for now, the function can return the same available times regardless of the date
-        
-        try {
-            const availableTimes = state.availableTimes;
-            // console.log("BookingPage.jsx", { availableTimes });
-            dispatch({ type: "UPDATE_TIMES", payload: availableTimes });
-        } catch(error) {
-            console.error("Error updating available times:", error);
-        }
     }
+
+    // state default value is `[]` which is an empty array
+    // the state will be initialized by the returned value of `initializeTimes` function
+    const [availableTimes, dispatch] = useReducer(updateTimes, [], initializeTimes);
+
     return (
         <>
             <BookingHero />
-            <BookingForm 
-                availableTimes = {state.availableTimes}
-                updateTimes = {updateTimes}
+            <BookingForm
+                availableTimes = { availableTimes }
+                dispatch = { dispatch }
             />
         </>
-        
     );
 } 
 
