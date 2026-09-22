@@ -40,6 +40,10 @@ const BookingPage = () => {
     return (
         <>
             <BookingHero />
+            {/* <BookingForm 
+                availableTimes = {state.availableTimes}
+                updateTimes = {updateTimes}
+            /> */}
             <BookingForm
                 availableTimes = { availableTimes }
                 dispatch = { dispatch }

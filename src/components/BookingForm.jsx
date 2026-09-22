@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Button from "./button/Button";
 import "./bookingForm.css";
+import { formatTime12Hour } from "../utils/formatTime.js"
 
 const BookingForm = ({
     availableTimes, 
@@ -56,6 +57,12 @@ const BookingForm = ({
       e.preventDefault();
       console.log("form submitted!");
     }
+
+
+    useEffect(() => {
+      console.log("useEffect hook BookingForm.jsx");
+      console.log("availableTimes: ", availableTimes);
+    }, [])
     return (
       <section className="twelveColGrid bookingReservationSection">
 
@@ -136,7 +143,8 @@ const BookingForm = ({
               // options={availableTimes}
             >
               <option value="" disabled>Please choose a time</option>
-              <option value="10am">10:00 am</option>
+
+              {/* <option value="10am">10:00 am</option>
               <option value="11am">11:00 am</option>
               <option value="12pm">12:00 pm</option>
               <option value="1pm">1:00 pm</option>
@@ -148,7 +156,32 @@ const BookingForm = ({
               <option value="7pm">7:00 pm</option>
               <option value="8pm">8:00 pm</option>
               <option value="9pm">9:00 pm</option>
-              <option value="10pm">10:00 pm</option>
+              <option value="10pm">10:00 pm</option> */}
+              {
+                // need an algorithm for converting time into 1pm, 2pm ... 10pm format
+                // convert into friendly readable message
+                availableTimes.map((time, index) => {
+                  // let divisor = 12;
+                  // let dividend = Number(time.slice(0, 2));
+                  // let convertedTime12HourFormat = 0;
+                  // let timePeriod = "";
+                  // if(dividend !== 12) {
+                  //    convertedTime12HourFormat = dividend % divisor;
+                  //    if(dividend < 12) {
+                  //       timePeriod = convertedTime12HourFormat + "am";
+                  //    } 
+                  //    if (dividend >= 12) {
+                  //     timePeriod = convertedTime12HourFormat + "pm";
+                  //    }
+                  // } else { // divident === 12
+                  //   convertedTime12HourFormat = 12;
+                  //   timePeriod = convertedTime12HourFormat + "pm";
+                  // }
+
+                  let formattedTime = formatTime12Hour(time);
+                  return <option key={time} value={time}>{formattedTime}</option>
+                })
+              }
               
             </select>
 
