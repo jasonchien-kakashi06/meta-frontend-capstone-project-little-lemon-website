@@ -2,8 +2,8 @@ import { useReducer } from "react";
 import BookingForm from "./BookingForm";
 import BookingHero from "./sections/BookingHero";
 
-const BookingPage = () => {
-    function initializeTimes() {
+// export the function for ease of unit testing
+export function initializeTimes() {
         return [
             "10:00",
             "11:00",
@@ -19,19 +19,21 @@ const BookingPage = () => {
             "21:00",
             "22:00",
         ]
-    }
+};
 
-    // updateTime is the reducer
-    const updateTimes = (state, action) => {
-        switch(action.type) {
-            case "UPDATE_TIMES":
-                // "for now" just return the same times regardless of date
-                console.log("updateTimes reducer state: ", state)
-                return state;
-            default:
-                return state;
-        }
+// updateTime is the reducer
+export function updateTimes(state, action) {
+    switch(action.type) {
+        case "UPDATE_TIMES":
+            // "for now" just return the same times regardless of date
+            // console.log("updateTimes reducer state: ", state)
+            return state;
+        default:
+            return state;
     }
+}
+
+const BookingPage = () => {
 
     // state default value is `[]` which is an empty array
     // the state will be initialized by the returned value of `initializeTimes` function
