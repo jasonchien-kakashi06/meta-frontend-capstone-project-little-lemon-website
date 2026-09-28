@@ -24,8 +24,10 @@ export function initializeTimes() {
 // updateTime is the reducer
 export function updateTimes(state, action) {
     switch(action.type) {
+        // "for now" just return the same times (state) regardless of date
         case "UPDATE_TIMES":
-            // "for now" just return the same times regardless of date
+            // [ACTION NEEDED] remember to remove during clean up
+            // code smell for production since reducer is suppose to be side-effect-free (pure fucntion)
             // console.log("updateTimes reducer state: ", state)
             return state;
         default:
