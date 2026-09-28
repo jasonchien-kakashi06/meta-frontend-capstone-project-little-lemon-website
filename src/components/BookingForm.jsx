@@ -1,12 +1,73 @@
+import { useState, useEffect } from "react";
 import Button from "./button/Button";
 import "./bookingForm.css";
+import { formatTime12Hour } from "../utils/formatTime.js"
 
-const BookingForm = () => {
+const BookingForm = ({
+    availableTimes, 
+    dispatch
+}) => {
+    const [fullName, setFullName] = useState("");
+    const [email, setEmail] = useState("");
+    const [date, setDate] = useState("");
+    // reservationTime state may be removed down the road due to the `availableTimeReducer in the `BookingPage` 
+    const [reservationTime, setReservationTime] = useState("");
+    const [guests, setGuests] = useState("1");
+    const [seatingOption, setSeatingOption] = useState("");
+    const [occasion, setOccasion] = useState("none");
+    const [comment, setComment] = useState("");
+
+    const handleFullName = (e) => {
+      setFullName(e.target.value);
+    }
+    const handleEmail = (e) => {
+      setEmail(e.target.value);
+    }
+    const handleDate = (e) => {
+      // pass the selectedDate to updateTimes() (callback function from the parent)
+      setDate(e.target.value);
+      dispatch({ type: "UPDATE_TIMES", payload: e.target.value }); // date included
+    }
+
+    const handleReservationTime = (e) => {
+      setReservationTime(e.target.value);
+    }
+
+    // const handleSetAvailableTimes = (e) => {
+    //   // call the updateTimes function
+    //   // which is a callback function passed down by the parent component BookingPage 
+    //   console.log("handleSetAvailableTimes() is called");
+    //   updateTimes(e.target.value);
+    // }
+
+    const handleGuests = (e) => {
+      setGuests(e.target.value);
+    }
+    const handleSeatingOptions = (e) => {
+      setSeatingOption(e.target.value);
+    }
+    const handleOccasion = (e) => {
+      setOccasion(e.target.value);
+    }
+    const handleComment = (e) => {
+      setComment(e.target.value);
+    }
+
+    const handleSubmit = (e) => {
+      e.preventDefault();
+      console.log("form submitted!");
+    }
+
+
+    useEffect(() => {
+      console.log("useEffect hook BookingForm.jsx");
+      console.log("availableTimes: ", availableTimes);
+    }, [])
     return (
       <section className="twelveColGrid bookingReservationSection">
 
         <h2 id="bookingFormTitle">Book Your Reservation</h2>
-        <form className="bookingFormGrid">  
+        <form className="bookingFormGrid" onSubmit={handleSubmit}>  
           <div className="formFieldContainer fullNameContainer">
             <label htmlFor="fullName">
               Full Name
@@ -19,6 +80,8 @@ const BookingForm = () => {
               name="fullName"
               id="fullName"
               required
+              value={fullName}
+              onChange={handleFullName}
             />
 
           </div>
@@ -35,6 +98,8 @@ const BookingForm = () => {
               id="email"
               type="email"
               required
+              value={email}
+              onChange = {handleEmail}
             />
 
           </div>
@@ -50,6 +115,9 @@ const BookingForm = () => {
               id="date"
               type="date"
               required
+              value= {date}
+              // onChange = {updateTimes}
+              onChange = {handleDate}
             />
 
           </div>
@@ -65,9 +133,56 @@ const BookingForm = () => {
               name="time"
               id="time"
               required
+              value={reservationTime}
+              // value={availableTimes}
+              onChange={handleReservationTime}
+              // onChange={updateTimes}
+
+              // the `options` parameter is not supported in HTML5 
+              // has to use other approach such as `FormikSelect`
+              // options={availableTimes}
             >
-              <option value="12PM">12:00 PM</option>
-              <option value="1PM">1:00 PM</option >
+              <option value="" disabled>Please choose a time</option>
+
+              {/* <option value="10am">10:00 am</option>
+              <option value="11am">11:00 am</option>
+              <option value="12pm">12:00 pm</option>
+              <option value="1pm">1:00 pm</option>
+              <option value="2pm">2:00 pm</option>
+              <option value="3pm">3:00 pm</option>
+              <option value="4pm">4:00 pm</option>
+              <option value="5pm">5:00 pm</option>
+              <option value="6pm">6:00 pm</option>
+              <option value="7pm">7:00 pm</option>
+              <option value="8pm">8:00 pm</option>
+              <option value="9pm">9:00 pm</option>
+              <option value="10pm">10:00 pm</option> */}
+              {
+                // need an algorithm for converting time into 1pm, 2pm ... 10pm format
+                // convert into friendly readable message
+                availableTimes.map((time, index) => {
+                  // let divisor = 12;
+                  // let dividend = Number(time.slice(0, 2));
+                  // let convertedTime12HourFormat = 0;
+                  // let timePeriod = "";
+                  // if(dividend !== 12) {
+                  //    convertedTime12HourFormat = dividend % divisor;
+                  //    if(dividend < 12) {
+                  //       timePeriod = convertedTime12HourFormat + "am";
+                  //    } 
+                  //    if (dividend >= 12) {
+                  //     timePeriod = convertedTime12HourFormat + "pm";
+                  //    }
+                  // } else { // divident === 12
+                  //   convertedTime12HourFormat = 12;
+                  //   timePeriod = convertedTime12HourFormat + "pm";
+                  // }
+
+                  let formattedTime = formatTime12Hour(time);
+                  return <option key={time} value={time}>{formattedTime}</option>
+                })
+              }
+              
             </select>
 
           </div>
@@ -86,28 +201,48 @@ const BookingForm = () => {
               min="1"
               max="10"
               required
+              value={guests}
+              onChange={handleGuests}
             />
 
           </div>
 
           { /* incremental design approach */ } 
-          <div className="formFieldContainer seatingOptionsContainer">            
-              <label htmlFor="seatingOptions">Seating options<span aria-label="Required" className="required">*</span></label>
+          <fieldset className="formFieldContainer seatingOptionsContainer">            
+              <legend>Seating options<span aria-label="Required" className="required">*</span></legend>
               <div className="seatingOptionsContainerRadioButtons">
-                  <input type="radio" id="seatingOption1" name="seatingOptions" value="indoor" />
+                  <input 
+                    type="radio" 
+                    id="seatingOption1" 
+                    name="seatingOptions" 
+                    value="indoor" 
+                    checked={seatingOption === "indoor"}
+                    onChange={handleSeatingOptions}
+                    required
+                  />
                   <label htmlFor="seatingOption1">Indoor</label>
               </div>
               <div className="seatingOptionsContainerRadioButtons">
-                  <input type="radio" id="seatingOption2" name="seatingOptions" value="outdoor" />
+                  <input 
+                    type="radio" 
+                    id="seatingOption2" 
+                    name="seatingOptions" 
+                    value="outdoor" 
+                    checked={seatingOption === "outdoor"}
+                    onChange={handleSeatingOptions}
+                    required
+                  />
                   <label htmlFor="seatingOption2">Outdoor</label>
               </div>
-          </div>
+          </fieldset>
 
           <div className="formFieldContainer occasionContainer">
             <label htmlFor="occasion">Occasion</label>
             <select            
               name="occasion"
               id="occasion"
+              value={occasion}
+              onChange={handleOccasion}
             >
               <option value="none">None</option>
               <option value="birthday">Birthday</option >
@@ -118,7 +253,14 @@ const BookingForm = () => {
 
           <div className="formFieldContainer commentContainer">
               <label htmlFor="comment">Your comment</label>
-              <textarea id="comment" name="comment" rows="10" cols="50">
+              <textarea 
+                id="comment" 
+                name="comment" 
+                rows="10" 
+                cols="50" 
+                value={comment} 
+                onChange={handleComment}
+              >
 
               </textarea>
           </div>

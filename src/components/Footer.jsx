@@ -35,7 +35,7 @@ const Footer = () => {
                             { /* consider using p tag within <li></li> */ }
                             <ul>
                                 <li>Tuesday - Sunday</li>
-                                <li>10:30 AM - 11:00 PM</li>
+                                <li>10:00 AM - 11:00 PM</li>
                                 <br />
                                 <li>1500 West Taylor Street</li>
                                 <li>Chicago, IL 60607</li>

@@ -26,7 +26,8 @@ function App() {
     };
     return (
         <>  
-            <BrowserRouter>
+            {/* <BrowserRouter> */}
+            {/* App.js – no Router here anymore */}
                 <Routes>
                     { /* sections */ }
                     <Route element={<ShowTemplates />}> 
@@ -36,9 +37,8 @@ function App() {
                         {/* <Route path="/" element={<Sections />} />         */}
                         <Route path="/*"  element={<PageNotFound />} />
                     </Route>
-                    
                 </Routes>
-            </BrowserRouter>
+            {/* </BrowserRouter> */}
         </>
     );
 }
