@@ -14,27 +14,15 @@ export function initializeTimes() {
 // updateTime is the reducer
 export function updateTimes(state, action) {
     switch(action.type) {
-        // "for now" just return the same times (state) regardless of date
-        case "UPDATE_TIMES":
-            // [ACTION NEEDED] remember to remove during clean up
-            // code smell for production since reducer is suppose to be side-effect-free (pure fucntion)
-            // console.log("updateTimes reducer state: ", state)
-            // action.payload
-            console.log("action");
-            console.log(action);
-            console.log("action.payload");
-            console.log(action.payload);
-        
-            // call the fetchAPI
-            // console.log(`fetchAPI(${action.payload})`);
-            const newReservationTimes = fetchAPI(action.payload);
-            console.log(newReservationTimes);
-
-            // state = { ...state,  payload: newReservationTimes };
-            state = newReservationTimes;
-            console.log("state");
-            console.log(state);
-            return state;
+        case "UPDATE_TIMES": {
+            const selectedDate = action.payload;
+            // edge case check if the payload is empty or falsy
+            if(!selectedDate) {
+                return state;
+            } else {
+                return fetchAPI(selectedDate);
+            }
+        }
         default:
             return state;
     }
