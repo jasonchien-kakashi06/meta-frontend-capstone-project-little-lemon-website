@@ -60,8 +60,8 @@ const BookingForm = ({
 
 
     useEffect(() => {
-      console.log("useEffect hook BookingForm.jsx");
-      console.log("availableTimes: ", availableTimes);
+      // console.log("useEffect hook BookingForm.jsx");
+      // console.log("availableTimes: ", availableTimes);
     }, [])
     return (
       <section className="twelveColGrid bookingReservationSection">

@@ -6,8 +6,7 @@ import { fetchAPI, submitAPI } from "../utils/metaAPI.js"
 // export the function for ease of unit testing
 export function initializeTimes() {
         // use the `fetchAPI()` fucntion to return the available times for today's date.
-        const date = new Date();
-        const availableReservationTimeForToday = fetchAPI(date);
+        const availableReservationTimeForToday = fetchAPI(new Date());
         return availableReservationTimeForToday;
 };
 
