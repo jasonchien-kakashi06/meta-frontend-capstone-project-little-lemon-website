@@ -10,7 +10,7 @@ const Header = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        console.log("header component reloaded");
+        // console.log("header component reloaded");
     }, []);
 
     return (

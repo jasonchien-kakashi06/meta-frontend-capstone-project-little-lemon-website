@@ -1,24 +1,14 @@
 import { useReducer } from "react";
 import BookingForm from "./BookingForm";
 import BookingHero from "./sections/BookingHero";
+import { fetchAPI, submitAPI } from "../utils/metaAPI.js"
 
 // export the function for ease of unit testing
 export function initializeTimes() {
-        return [
-            "10:00",
-            "11:00",
-            "12:00",
-            "13:00",
-            "14:00",
-            "15:00",
-            "16:00",
-            "17:00",
-            "18:00",
-            "19:00",
-            "20:00",
-            "21:00",
-            "22:00",
-        ]
+        // use the `fetchAPI()` fucntion to return the available times for today's date.
+        const date = new Date();
+        const availableReservationTimeForToday = fetchAPI(date);
+        return availableReservationTimeForToday;
 };
 
 // updateTime is the reducer
@@ -29,6 +19,21 @@ export function updateTimes(state, action) {
             // [ACTION NEEDED] remember to remove during clean up
             // code smell for production since reducer is suppose to be side-effect-free (pure fucntion)
             // console.log("updateTimes reducer state: ", state)
+            // action.payload
+            console.log("action");
+            console.log(action);
+            console.log("action.payload");
+            console.log(action.payload);
+        
+            // call the fetchAPI
+            // console.log(`fetchAPI(${action.payload})`);
+            const newReservationTimes = fetchAPI(action.payload);
+            console.log(newReservationTimes);
+
+            // state = { ...state,  payload: newReservationTimes };
+            state = newReservationTimes;
+            console.log("state");
+            console.log(state);
             return state;
         default:
             return state;
