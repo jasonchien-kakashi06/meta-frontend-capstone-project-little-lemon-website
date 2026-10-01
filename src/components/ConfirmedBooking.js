@@ -1,3 +1,5 @@
+import { CheckCircleFillIcon, CalendarIcon, PeopleIcon } from '@primer/octicons-react';
+
 const ConfirmedBooking = () => {
 
     const mockData = {
@@ -12,14 +14,17 @@ const ConfirmedBooking = () => {
     return (
         <>
             <section className="confirmedBookingContainer">
+                <CheckCircleFillIcon size={24}/>
                 <h1>Your reservation has been booked successfully</h1>
                 <div>
                     {mockData.name} | <span>{mockData.email}</span>
                 </div>
                 <div>
-                    {mockData.date}
+                    <CalendarIcon /> {mockData.date}
                 </div>
-                <div>{mockData.guests} Guests</div>
+                <div>
+                    <PeopleIcon /> {mockData.guests} Guests
+                </div>
                 <div>
                     Seating Options:{mockData.seation_options}
                 </div>
