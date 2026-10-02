@@ -15,37 +15,40 @@ const ConfirmedBooking = () => {
         date: "10-26-2026",
         reservation_time: "1pm",
         guests: "5",
-        seation_options: "indoor",
-        occasion: "none",
+        seating_options: "Indoor",
+        occasion: "None",
         comments:"I would like to sit near the window if possible"
     }
+
+    const { name, email, date, reservation_time, guests, seating_options, occasion, comments } = mockData;
+
     return (
         <>
             <BookingHero />
             <section className="twelveColGrid confirmed-booking-section">
-                <CheckCircleFillIcon style={{color: "#F49B33"}} id="confirmbooking-checkmarkicon" size={36} />
-                <h2 id="confirmed-booking-title">Your reservation has been booked successfully</h2>
+                <CheckCircleFillIcon aria-hidden="true" style={{color: "#F49B33"}} id="confirmbooking-checkmarkicon" size={36} />
+                <h2 id="confirmed-booking-title">Your reservation has been confirmed!</h2>
                 <div className="booking-confirmation-container">
-                    <div className="field-container" id="confirmed-booking-userinfo">
-                        {mockData.name} | <span>{mockData.email}</span>
+                    <div className="field-container">
+                        {name} | <span>{email}</span>
                     </div>
                     <div className="field-container">
-                        <CalendarIcon /> {mockData.date} | {mockData.reservation_time} 
+                        <CalendarIcon style={{ color:"#495E57" }} size={24} /> {date} |<strong>{reservation_time}</strong> 
                     </div>
                     <div className="field-container">
-                        <PeopleIcon /> {mockData.guests} Guests
+                        <PeopleIcon style={{ color:"#495E57" }} size={24} /> {guests} Guests
                     </div>
                     <div className="field-container">
-                        Seating Options:{mockData.seation_options}
+                        Seating Options: <strong>{seating_options}</strong>
                     </div>
                     <div className="field-container">
-                        Occasion:{mockData.occasion}
+                        Occasion: <strong>{occasion}</strong>
                     </div>
                     <div className="field-container">
-                        Your comment:
+                        Your comments:
                     </div>
-                    <div className="field-container">
-                        {mockData.comments}
+                    <div className="field-container comment-label">
+                        {comments}
                     </div>
                 </div>
         </section>
