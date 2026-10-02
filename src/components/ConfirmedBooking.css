@@ -1,25 +1,46 @@
+#confirmbooking-checkmarkicon {
+    grid-row: 1;
+    grid-column-start: 1;
+    grid-column-end: 12;
+    justify-self: center; 
+}
+
+#confirmed-booking-title {
+    grid-row: 2;
+    grid-column-start: 3;
+    grid-column-end: 12;
+    margin-bottom: 2rem;
+    font-size: 40px
+}
+
 .booking-confirmation-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    /* justify-content: center; */
-    height: 100%;
+    grid-row: 3;
+    grid-column-start: 2;
+    grid-column-end: 12;
+
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    /* implicit row creation; utilizing browser's grid auto-placement algorithm
+    * can't fit two of element on the same row, 
+    * so each automatically drops to the next row
+    * this works because each field occupy the same column tracks `grid-column 3 / 10;`
+    */
+    grid-auto-flow: row;
+    /* column-gap: 20px; */
 }
 
-.confirmation-box {
-    display: flex;
-    flex-direction: column;
-    flex-direction: center;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    max-width: 900px;
+.field-container {
+    grid-column: 4 / 13;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 25px;
+
+    /* display: flex; */
+    /* flex-direction: row; */
 }
 
-/* #confirmed-booking-userinfo {
-    align-self: self-start;
-} */
-
-/* .field-container {
-    align-self: self-start;
-} */
+/* .octicon refers to the @primer/octicons-react */
+.booking-confirmation-container .octicon {
+    position: relative;
+    top: -6px;
+}

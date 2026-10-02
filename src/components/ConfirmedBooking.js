@@ -13,6 +13,7 @@ const ConfirmedBooking = () => {
         name: "John Doe",
         email: "johndoe@gmail.com",
         date: "10-26-2026",
+        reservation_time: "1pm",
         guests: "5",
         seation_options: "indoor",
         occasion: "none",
@@ -21,11 +22,10 @@ const ConfirmedBooking = () => {
     return (
         <>
             <BookingHero />
-            <div className="booking-confirmation-container">
-                <div className="confirmation-box">
-                    <CheckCircleFillIcon id="confirmbooking-checkmarkicon" size={24}/>
-                    <h2 id="confirmedBookingTitle">Your reservation has been booked successfully</h2>
-
+            <section className="twelveColGrid confirmed-booking-section">
+                <CheckCircleFillIcon style={{color: "#F49B33"}} id="confirmbooking-checkmarkicon" size={36} />
+                <h2 id="confirmed-booking-title">Your reservation has been booked successfully</h2>
+                <div className="booking-confirmation-container">
                     <div className="field-container" id="confirmed-booking-userinfo">
                         {mockData.name} | <span>{mockData.email}</span>
                     </div>
@@ -48,8 +48,7 @@ const ConfirmedBooking = () => {
                         {mockData.comments}
                     </div>
                 </div>
-            </div>
-
+        </section>
             
         </>
     )
