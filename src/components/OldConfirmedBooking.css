@@ -1,33 +1,25 @@
-#confirmBookingCheckmarkIcon {
-    grid-row: 1;
-    grid-column-start: 3;
-    grid-column-end: 10;
+.booking-confirmation-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content: center; */
+    height: 100%;
 }
 
-
-#confirmedBookingTitle {
-    grid-row: 2;
-    grid-column-start: 3;
-    grid-column-end: 13;
-    font-size: 30px;
+.confirmation-box {
+    display: flex;
+    flex-direction: column;
+    flex-direction: center;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    max-width: 900px;
 }
 
-.confirmedBookingGrid {
-    grid-row: 3;
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    /* implicit row creation; utilizing browser's grid auto-placement algorithm
-    * can't fit two of element on the same row, 
-    * so each automatically drops to the next row
-    * this works because each field occupy the same column tracks `grid-column 3 / 10;`
-    */
-    grid-auto-flow: row;
-    /* column-gap: 20px; */
-}
+/* #confirmed-booking-userinfo {
+    align-self: self-start;
+} */
 
-
-.confirmedBookingUserInfo {
-    grid-row: 1;
-    grid-column-start: 5;
-    grid-column-end: 10;
-}
+/* .field-container {
+    align-self: self-start;
+} */

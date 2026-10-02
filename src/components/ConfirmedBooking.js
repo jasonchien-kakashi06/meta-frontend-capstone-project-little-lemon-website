@@ -2,13 +2,17 @@ import "./ConfirmedBooking.css";
 import BookingHero from "./sections/BookingHero";
 import { CheckCircleFillIcon, CalendarIcon, PeopleIcon } from '@primer/octicons-react';
 
+
+/**
+ * 
+ * Reuse BookingForm's grid + flexbox design
+ */
 const ConfirmedBooking = () => {
 
     const mockData = {
         name: "John Doe",
         email: "johndoe@gmail.com",
         date: "10-26-2026",
-        reservation_time: "1pm",
         guests: "5",
         seation_options: "indoor",
         occasion: "none",
@@ -45,6 +49,7 @@ const ConfirmedBooking = () => {
                     </div>
                 </div>
             </div>
+
             
         </>
     )
