@@ -1,0 +1,33 @@
+#confirmBookingCheckmarkIcon {
+    grid-row: 1;
+    grid-column-start: 3;
+    grid-column-end: 10;
+}
+
+
+#confirmedBookingTitle {
+    grid-row: 2;
+    grid-column-start: 3;
+    grid-column-end: 13;
+    font-size: 30px;
+}
+
+.confirmedBookingGrid {
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    /* implicit row creation; utilizing browser's grid auto-placement algorithm
+    * can't fit two of element on the same row, 
+    * so each automatically drops to the next row
+    * this works because each field occupy the same column tracks `grid-column 3 / 10;`
+    */
+    grid-auto-flow: row;
+    /* column-gap: 20px; */
+}
+
+
+.confirmedBookingUserInfo {
+    grid-row: 1;
+    grid-column-start: 5;
+    grid-column-end: 10;
+}
