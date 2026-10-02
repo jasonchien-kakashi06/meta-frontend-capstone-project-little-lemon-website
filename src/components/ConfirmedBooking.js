@@ -1,3 +1,5 @@
+import "./ConfirmedBooking.css";
+import BookingHero from "./sections/BookingHero";
 import { CheckCircleFillIcon, CalendarIcon, PeopleIcon } from '@primer/octicons-react';
 
 const ConfirmedBooking = () => {
@@ -13,29 +15,33 @@ const ConfirmedBooking = () => {
     }
     return (
         <>
-            <section className="confirmedBookingContainer">
-                <CheckCircleFillIcon size={24}/>
-                <h1>Your reservation has been booked successfully</h1>
-                <div>
-                    {mockData.name} | <span>{mockData.email}</span>
-                </div>
-                <div>
-                    <CalendarIcon /> {mockData.date}
-                </div>
-                <div>
-                    <PeopleIcon /> {mockData.guests} Guests
-                </div>
-                <div>
-                    Seating Options:{mockData.seation_options}
-                </div>
-                <div>
-                    Occasion:{mockData.occasion}
-                </div>
-                <div>
-                    Your comment:
-                </div>
-                <div>
-                    {mockData.comments}
+            <BookingHero />
+            <section className="twelveColGrid confirmedBookingContainer">
+                <CheckCircleFillIcon id="confirmBookingCheckmarkIcon" size={24}/>
+                <h2 id="confirmedBookingTitle">Your reservation has been booked successfully</h2>
+
+                <div className="confirmedBookingGrid">
+                    <div className="fieldContainer confirmedBookingUserInfo">
+                        {mockData.name} | <span>{mockData.email}</span>
+                    </div>
+                    <div className="fieldContainer">
+                        <CalendarIcon /> {mockData.date}
+                    </div>
+                    {/* <div className="fieldContainer">
+                        <PeopleIcon /> {mockData.guests} Guests
+                    </div>
+                    <div className="fieldContainer">
+                        Seating Options:{mockData.seation_options}
+                    </div>
+                    <div className="fieldContainer">
+                        Occasion:{mockData.occasion}
+                    </div>
+                    <div className="fieldContainer">
+                        Your comment:
+                    </div>
+                    <div className="fieldContainer">
+                        {mockData.comments}
+                    </div> */}
                 </div>
             </section>
 

@@ -5,8 +5,8 @@ import { useState } from "react";
 const Navigation = () => {
     // state for enabling the display of hamburger dropdown for mobile navigation 
     const [dropDown, toggleDropdown] = useState(false);
-    // const ANIMATION_DURATION = 500;
-    const ANIMATION_DURATION = 2000;
+    const ANIMATION_DURATION = 500;
+    // const ANIMATION_DURATION = 2000;
     return (
         <>
             <nav>
@@ -39,7 +39,7 @@ const Navigation = () => {
                     <Link to="/booking">Reservation</Link>
                     <Link to="/booking-confirmed">Confirmed Booking</Link>
                     <Link to="/">Order Online</Link>
-                    <Link to="/">Login</Link>
+                    {/* <Link to="/">Login</Link> */}
 
                 </nav>
             </div>
