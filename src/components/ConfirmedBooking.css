@@ -4,7 +4,7 @@
 }
 
 /* row 1:checkmark icon */
-#confirmbooking-checkmarkicon {
+#confirm-booking-checkmark-icon {
     grid-row: 1;
     grid-column-start: 1;
     grid-column-end: 12;

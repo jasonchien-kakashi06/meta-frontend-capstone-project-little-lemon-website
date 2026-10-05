@@ -14,7 +14,7 @@ const BookingForm = ({
     const [reservationTime, setReservationTime] = useState("");
     const [guests, setGuests] = useState("1");
     const [seatingOption, setSeatingOption] = useState("");
-    const [occasion, setOccasion] = useState("none");
+    const [occasion, setOccasion] = useState("None");
     const [comment, setComment] = useState("");
 
     const handleFullName = (e) => {
@@ -215,8 +215,8 @@ const BookingForm = ({
                     type="radio" 
                     id="seatingOption1" 
                     name="seatingOptions" 
-                    value="indoor" 
-                    checked={seatingOption === "indoor"}
+                    value="Indoor" 
+                    checked={seatingOption === "Indoor"}
                     onChange={handleSeatingOptions}
                     required
                   />
@@ -227,8 +227,8 @@ const BookingForm = ({
                     type="radio" 
                     id="seatingOption2" 
                     name="seatingOptions" 
-                    value="outdoor" 
-                    checked={seatingOption === "outdoor"}
+                    value="Outdoor" 
+                    checked={seatingOption === "Outdoor"}
                     onChange={handleSeatingOptions}
                     required
                   />

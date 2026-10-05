@@ -10,45 +10,45 @@ import { CheckCircleFillIcon, CalendarIcon, PeopleIcon } from '@primer/octicons-
 const ConfirmedBooking = () => {
 
     const mockData = {
-        name: "John Doe",
+        fullName: "John Doe",
         email: "johndoe@gmail.com",
         date: "10-26-2026",
-        reservation_time: "1pm",
+        reservationTime: "1pm",
         guests: "5",
-        seating_options: "Indoor",
+        seatingOption: "Indoor",
         occasion: "None",
-        comments:"I would like to sit near the window if possible"
+        comment:"I would like to sit near the window if possible"
     }
 
-    const { name, email, date, reservation_time, guests, seating_options, occasion, comments } = mockData;
+    const { fullName, email, date, reservationTime, guests, seatingOption, occasion, comment } = mockData;
 
     return (
         <>
             <BookingHero />
             <section className="twelveColGrid confirmed-booking-section">
-                <CheckCircleFillIcon aria-hidden="true" style={{color: "#F49B33"}} id="confirmbooking-checkmarkicon" size={36} />
+                <CheckCircleFillIcon aria-hidden="true" style={{color: "#F49B33"}} id="confirm-booking-checkmark-icon" size={36} />
                 <h2 id="confirmed-booking-title">Your reservation has been confirmed!</h2>
                 <div className="booking-confirmation-container">
                     <div className="field-container">
-                        {name} | <span>{email}</span>
+                        {fullName} | <span>{email}</span>
                     </div>
                     <div className="field-container">
-                        <CalendarIcon style={{ color:"#495E57" }} size={24} /> {date} |<strong>{reservation_time}</strong> 
+                        <CalendarIcon style={{ color:"#495E57" }} size={24} /> {date} |<strong>{reservationTime}</strong> 
                     </div>
                     <div className="field-container">
                         <PeopleIcon style={{ color:"#495E57" }} size={24} /> {guests} Guests
                     </div>
                     <div className="field-container">
-                        Seating Options: <strong>{seating_options}</strong>
+                        Seating Options: <strong>{seatingOption}</strong>
                     </div>
                     <div className="field-container">
                         Occasion: <strong>{occasion}</strong>
                     </div>
                     <div className="field-container">
-                        Your comments:
+                        Your comment:
                     </div>
                     <div className="field-container comment-label">
-                        {comments}
+                        {comment}
                     </div>
                 </div>
         </section>
