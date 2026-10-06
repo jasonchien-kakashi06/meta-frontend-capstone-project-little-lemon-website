@@ -1,26 +1,36 @@
 import "./ConfirmedBooking.css";
 import BookingHero from "./sections/BookingHero";
 import { CheckCircleFillIcon, CalendarIcon, PeopleIcon } from '@primer/octicons-react';
-
+import { useLocation, Navigate } from "react-router-dom";
+import { formatTime12Hour } from "../utils/formatTime";
 
 /**
  * 
  * Reuse BookingForm's grid + flexbox design
  */
 const ConfirmedBooking = () => {
+    const { state } = useLocation();
 
-    const mockData = {
-        fullName: "John Doe",
-        email: "johndoe@gmail.com",
-        date: "10-26-2026",
-        reservationTime: "1pm",
-        guests: "5",
-        seatingOption: "Indoor",
-        occasion: "None",
-        comment:"I would like to sit near the window if possible"
+    // edge case: direct visits / refresh have no router state to read
+    // redirect user back to the booking page
+    if(!state) {
+        return <Navigate to="/booking" replace />;
     }
 
-    const { fullName, email, date, reservationTime, guests, seatingOption, occasion, comment } = mockData;
+    const { fullName, email, date, reservationTime, guests, seatingOption, occasion, comment } = state;
+
+    // const mockData = {
+    //     fullName: "John Doe",
+    //     email: "johndoe@gmail.com",
+    //     date: "10-26-2026",
+    //     reservationTime: "1pm",
+    //     guests: "5",
+    //     seatingOption: "Indoor",
+    //     occasion: "None",
+    //     comment:"I would like to sit near the window if possible"
+    // }
+
+    // const { fullName, email, date, reservationTime, guests, seatingOption, occasion, comment } = mockData;
 
     return (
         <>

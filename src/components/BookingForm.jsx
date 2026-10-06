@@ -2,11 +2,10 @@ import { useState, useEffect } from "react";
 import Button from "./button/Button";
 import "./bookingForm.css";
 import { formatTime12Hour } from "../utils/formatTime.js"
+import { useNavigate } from "react-router-dom";
+import { submitAPI } from "../utils/metaAPI.js";
 
-const BookingForm = ({
-    availableTimes, 
-    dispatch
-}) => {
+const BookingForm = ({ availableTimes, dispatch }) => {
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [date, setDate] = useState("");
@@ -16,6 +15,34 @@ const BookingForm = ({
     const [seatingOption, setSeatingOption] = useState("");
     const [occasion, setOccasion] = useState("None");
     const [comment, setComment] = useState("");
+
+    const navigate = useNavigate();
+
+    const handleSubmit = (e) => {
+      e.preventDefault();
+
+      console.log("form submitted!");
+      
+      const reservationData = {
+        fullName,
+        email,
+        date,
+        reservationTime,
+        guests,
+        seatingOption,
+        occasion,
+        comment
+      };
+
+      const isSuccess = submitAPI(reservationData);
+
+      if(isSuccess) {
+        // `replace: true` avoids adding a stale "confirmed" entry the user
+        // could land back on via Back/Forward without fresh state
+        navigate("/booking-confirmed", { state: reservationData, replace: true} );
+       }
+       // else: stay on the form – we can stay an erro state here later
+    }
 
     const handleFullName = (e) => {
       setFullName(e.target.value);
@@ -52,12 +79,6 @@ const BookingForm = ({
     const handleComment = (e) => {
       setComment(e.target.value);
     }
-
-    const handleSubmit = (e) => {
-      e.preventDefault();
-      console.log("form submitted!");
-    }
-
 
     useEffect(() => {
       // console.log("useEffect hook BookingForm.jsx");
@@ -244,10 +265,10 @@ const BookingForm = ({
               value={occasion}
               onChange={handleOccasion}
             >
-              <option value="none">None</option>
-              <option value="birthday">Birthday</option >
-              <option value="engagement">Engagement</option>
-              <option value="anniversary">Anniversary</option>
+              <option value="None">None</option>
+              <option value="Birthday">Birthday</option >
+              <option value="Engagement">Engagement</option>
+              <option value="Anniversary">Anniversary</option>
             </select>
           </div>
 
