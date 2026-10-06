@@ -4,6 +4,8 @@ import { CheckCircleFillIcon, CalendarIcon, PeopleIcon } from '@primer/octicons-
 import { useLocation, Navigate } from "react-router-dom";
 import { formatTime12Hour } from "../utils/formatTime";
 
+
+const RESERVATION_STORAGE_KEY = "little-lemon-reservation";
 /**
  * 
  * Reuse BookingForm's grid + flexbox design
@@ -11,13 +13,15 @@ import { formatTime12Hour } from "../utils/formatTime";
 const ConfirmedBooking = () => {
     const { state } = useLocation();
 
-    // edge case: direct visits / refresh have no router state to read
-    // redirect user back to the booking page
-    if(!state) {
+    // get the state object from useLocation or get the RESERVATION_STORAGE_KEY from the localStorage
+    const reservationData = state ?? JSON.parse(localStorage.getItem(RESERVATION_STORAGE_KEY));
+
+    // edge case check for empty reservationData; redirect user go booking page
+    if(!reservationData) {
         return <Navigate to="/booking" replace />;
     }
 
-    const { fullName, email, date, reservationTime, guests, seatingOption, occasion, comment } = state;
+    const { fullName, email, date, reservationTime, guests, seatingOption, occasion, comment } = reservationData;
 
     // const mockData = {
     //     fullName: "John Doe",

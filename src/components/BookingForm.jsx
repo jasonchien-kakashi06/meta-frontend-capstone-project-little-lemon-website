@@ -4,6 +4,7 @@ import "./bookingForm.css";
 import { formatTime12Hour } from "../utils/formatTime.js"
 import { useNavigate } from "react-router-dom";
 import { submitAPI } from "../utils/metaAPI.js";
+const RESERVATION_STORAGE_KEY = "little-lemon-reservation"
 
 const BookingForm = ({ availableTimes, dispatch }) => {
     const [fullName, setFullName] = useState("");
@@ -21,7 +22,7 @@ const BookingForm = ({ availableTimes, dispatch }) => {
     const handleSubmit = (e) => {
       e.preventDefault();
 
-      console.log("form submitted!");
+      // console.log("form submitted!");
       
       const reservationData = {
         fullName,
@@ -37,6 +38,8 @@ const BookingForm = ({ availableTimes, dispatch }) => {
       const isSuccess = submitAPI(reservationData);
 
       if(isSuccess) {
+        // store the reservationData to the localStorage with the related key
+        localStorage.setItem(RESERVATION_STORAGE_KEY, JSON.stringify(reservationData));
         // `replace: true` avoids adding a stale "confirmed" entry the user
         // could land back on via Back/Forward without fresh state
         navigate("/booking-confirmed", { state: reservationData, replace: true} );
