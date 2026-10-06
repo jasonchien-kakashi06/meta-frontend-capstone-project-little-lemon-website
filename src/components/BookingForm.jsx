@@ -4,7 +4,7 @@ import "./bookingForm.css";
 import { formatTime12Hour } from "../utils/formatTime.js"
 import { useNavigate } from "react-router-dom";
 import { submitAPI } from "../utils/metaAPI.js";
-const RESERVATION_STORAGE_KEY = "little-lemon-reservation"
+import { RESERVATION_STORAGE_KEY } from "../utils/storageKeys";
 
 const BookingForm = ({ availableTimes, dispatch }) => {
     const [fullName, setFullName] = useState("");

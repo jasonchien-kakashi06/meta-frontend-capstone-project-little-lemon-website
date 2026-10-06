@@ -2,10 +2,9 @@ import "./ConfirmedBooking.css";
 import BookingHero from "./sections/BookingHero";
 import { CheckCircleFillIcon, CalendarIcon, PeopleIcon } from '@primer/octicons-react';
 import { useLocation, Navigate } from "react-router-dom";
-import { formatTime12Hour } from "../utils/formatTime";
+// import { formatTime12Hour } from "../utils/formatTime";
+import { RESERVATION_STORAGE_KEY } from "../utils/storageKeys";
 
-
-const RESERVATION_STORAGE_KEY = "little-lemon-reservation";
 /**
  * 
  * Reuse BookingForm's grid + flexbox design

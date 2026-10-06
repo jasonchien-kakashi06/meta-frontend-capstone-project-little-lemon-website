@@ -1,0 +1,1 @@
+export const RESERVATION_STORAGE_KEY = "little-lemon-reservation";
