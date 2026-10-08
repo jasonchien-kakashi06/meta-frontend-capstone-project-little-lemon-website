@@ -9,7 +9,7 @@ const Footer = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        console.log("footer component reloaded");
+        // console.log("footer component reloaded");
     }, []);
     
 

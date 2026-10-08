@@ -2,11 +2,11 @@ import { useState, useEffect } from "react";
 import Button from "./button/Button";
 import "./bookingForm.css";
 import { formatTime12Hour } from "../utils/formatTime.js"
+import { useNavigate } from "react-router-dom";
+import { submitAPI } from "../utils/metaAPI.js";
+import { RESERVATION_STORAGE_KEY } from "../utils/storageKeys";
 
-const BookingForm = ({
-    availableTimes, 
-    dispatch
-}) => {
+const BookingForm = ({ availableTimes, dispatch }) => {
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [date, setDate] = useState("");
@@ -14,8 +14,38 @@ const BookingForm = ({
     const [reservationTime, setReservationTime] = useState("");
     const [guests, setGuests] = useState("1");
     const [seatingOption, setSeatingOption] = useState("");
-    const [occasion, setOccasion] = useState("none");
+    const [occasion, setOccasion] = useState("None");
     const [comment, setComment] = useState("");
+
+    const navigate = useNavigate();
+
+    const handleSubmit = (e) => {
+      e.preventDefault();
+
+      // console.log("form submitted!");
+      
+      const reservationData = {
+        fullName,
+        email,
+        date,
+        reservationTime,
+        guests,
+        seatingOption,
+        occasion,
+        comment
+      };
+
+      const isSuccess = submitAPI(reservationData);
+
+      if(isSuccess) {
+        // store the reservationData to the localStorage with the related key
+        localStorage.setItem(RESERVATION_STORAGE_KEY, JSON.stringify(reservationData));
+        // `replace: true` avoids adding a stale "confirmed" entry the user
+        // could land back on via Back/Forward without fresh state
+        navigate("/booking-confirmed", { state: reservationData, replace: true} );
+       }
+       // else: stay on the form – we can stay an erro state here later
+    }
 
     const handleFullName = (e) => {
       setFullName(e.target.value);
@@ -53,15 +83,9 @@ const BookingForm = ({
       setComment(e.target.value);
     }
 
-    const handleSubmit = (e) => {
-      e.preventDefault();
-      console.log("form submitted!");
-    }
-
-
     useEffect(() => {
-      console.log("useEffect hook BookingForm.jsx");
-      console.log("availableTimes: ", availableTimes);
+      // console.log("useEffect hook BookingForm.jsx");
+      // console.log("availableTimes: ", availableTimes);
     }, [])
     return (
       <section className="twelveColGrid bookingReservationSection">
@@ -215,8 +239,8 @@ const BookingForm = ({
                     type="radio" 
                     id="seatingOption1" 
                     name="seatingOptions" 
-                    value="indoor" 
-                    checked={seatingOption === "indoor"}
+                    value="Indoor" 
+                    checked={seatingOption === "Indoor"}
                     onChange={handleSeatingOptions}
                     required
                   />
@@ -227,8 +251,8 @@ const BookingForm = ({
                     type="radio" 
                     id="seatingOption2" 
                     name="seatingOptions" 
-                    value="outdoor" 
-                    checked={seatingOption === "outdoor"}
+                    value="Outdoor" 
+                    checked={seatingOption === "Outdoor"}
                     onChange={handleSeatingOptions}
                     required
                   />
@@ -244,10 +268,10 @@ const BookingForm = ({
               value={occasion}
               onChange={handleOccasion}
             >
-              <option value="none">None</option>
-              <option value="birthday">Birthday</option >
-              <option value="engagement">Engagement</option>
-              <option value="anniversary">Anniversary</option>
+              <option value="None">None</option>
+              <option value="Birthday">Birthday</option >
+              <option value="Engagement">Engagement</option>
+              <option value="Anniversary">Anniversary</option>
             </select>
           </div>
 

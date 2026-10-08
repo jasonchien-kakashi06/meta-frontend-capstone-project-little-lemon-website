@@ -1,0 +1,25 @@
+.booking-confirmation-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content: center; */
+    height: 100%;
+}
+
+.confirmation-box {
+    display: flex;
+    flex-direction: column;
+    flex-direction: center;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    max-width: 900px;
+}
+
+/* #confirmed-booking-userinfo {
+    align-self: self-start;
+} */
+
+/* .field-container {
+    align-self: self-start;
+} */

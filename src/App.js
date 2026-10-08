@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import { BrowserRouter, Routes, Route, Outlet, useLocation } from "react-router-dom";
 import BookingPage from "./components/BookingPage";
 import PageNotFound from "./components/PageNotFound";
+import ConfirmedBooking from './components/ConfirmedBooking';
 
 // import Sections from "./components/sections/Sections"
 
@@ -32,7 +33,11 @@ function App() {
                     { /* sections */ }
                     <Route element={<ShowTemplates />}> 
                         <Route path="/" element={<Home />} />
+                        
                         <Route path="/booking" element={<BookingPage />} />
+                        { /* temporary testing url for ConfirmedBooking component */ }
+                        <Route path="/booking-confirmed" element={<ConfirmedBooking />} />
+
 
                         {/* <Route path="/" element={<Sections />} />         */}
                         <Route path="/*"  element={<PageNotFound />} />

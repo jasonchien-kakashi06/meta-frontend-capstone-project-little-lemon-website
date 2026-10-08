@@ -66,7 +66,7 @@ header nav ul a {
     /* setup for cross mark "x" transition */
     /* the delay here is not connected with the ANIMATION_DURATION from React */
     transition-property: all;
-    transition-duration: 0.5s;
+    transition-duration: 0.2s;
     /* transition-duration: 2s; */
 } 
 
@@ -99,7 +99,7 @@ header nav ul a {
     border-radius: 16px;
 
     animation-name: fadingDown;
-    animation-duration: 0.5s;
+    animation-duration: 0.2s;
     /* animation-duration: 2s; */
     animation-timing-function: ease;
     /* preserve the last keyframe effect of `fadingDown` animation */
@@ -111,7 +111,7 @@ header nav ul a {
 .mobileDropdownContainer .mobileHamburgerMenu.active + .dropdown {
     /* animation: fadingUp 0.5s ease-out both; */
     animation-name: fadingUp;
-    animation-duration: 0.5s;
+    animation-duration: 0.2s;
     /* animation-duration: 2s; */
     /* original design */
     /* animation-timing-function: ease; */

@@ -1,0 +1,41 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from "react-router-dom";
+
+import { RESERVATION_STORAGE_KEY } from '../utils/storageKeys';
+import userEvent from "@testing-library/user-event";
+import BookingForm from "./BookingForm";
+import { validReservationInput } from "./__fixtures__/reservation"
+
+// testing BookingForm localStorage behaviour
+describe("BookingForm localStorage behaviour", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  test("writes reservation data to localStorage on successful submit", () => {
+    render(
+      <MemoryRouter>
+        <BookingForm availableTimes={["17:00", "18:00"]} dispatch={jest.fn()} />
+      </MemoryRouter>
+    )
+
+    // i means case in-sensitivity
+    userEvent.type(screen.getByLabelText(/full name/i), "John Doe");
+    userEvent.type(screen.getByLabelText(/email/i), "john@email.com");
+    // native type="date"/type="time" inputs are finicky with userEvent.type:
+    // fireEvent.change is more reliable tool for these specific input types
+    fireEvent.change(screen.getByLabelText(/choose reservation date/i), {
+      target: { value: "2026-12-01"},
+    });
+
+    userEvent.selectOptions(screen.getByLabelText(/choose reservation time/i), "17:00");
+    userEvent.click(screen.getByLabelText(/indoor/i));
+
+    userEvent.click(screen.getByRole("button", { name: /reserve now/i}));
+    // get the formData in the localStorage
+    const stored = JSON.parse(localStorage.getItem(RESERVATION_STORAGE_KEY));
+
+    // confirm the formData with the localStorage
+    expect(stored).toEqual(validReservationInput);
+  });
+})
