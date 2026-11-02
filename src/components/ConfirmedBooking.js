@@ -4,6 +4,7 @@ import { CheckCircleFillIcon, CalendarIcon, PeopleIcon } from '@primer/octicons-
 import { useLocation, Navigate } from "react-router-dom";
 // import { formatTime12Hour } from "../utils/formatTime";
 import { RESERVATION_STORAGE_KEY } from "../utils/storageKeys";
+import { formatTime12Hour } from "../utils/formatTime";
 
 /**
  * 
@@ -46,7 +47,7 @@ const ConfirmedBooking = () => {
                         {fullName} | <span>{email}</span>
                     </div>
                     <div className="field-container">
-                        <CalendarIcon style={{ color:"#495E57" }} size={24} /> {date} |<strong>{reservationTime}</strong> 
+                        <CalendarIcon style={{ color:"#495E57" }} size={24} /> {date} |<strong>{formatTime12Hour(reservationTime)}</strong> 
                     </div>
                     <div className="field-container">
                         <PeopleIcon style={{ color:"#495E57" }} size={24} /> {guests} Guests
