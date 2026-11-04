@@ -59,7 +59,7 @@ const ConfirmedBooking = () => {
                         Occasion: <strong>{occasion}</strong>
                     </div>
                     <div className="field-container">
-                        Your comment:
+                        Your comments:
                     </div>
                     <div className="field-container comment-label">
                         {comment}

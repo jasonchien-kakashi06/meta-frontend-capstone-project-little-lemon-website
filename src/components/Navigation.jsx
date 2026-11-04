@@ -38,7 +38,7 @@ const Navigation = () => {
                     <Link to="/">Menu</Link>
                     <Link to="/booking">Reservation</Link>
                     { /* temporary added for testing purpose */ }
-                    <Link to="/booking-confirmed">Confirmed Booking</Link>
+                    {/* <Link to="/booking-confirmed">Confirmed Booking</Link> */}
                     <Link to="/">Order Online</Link>
                     { /* commented out for testing purpose }
                     {/* <Link to="/">Login</Link> */}
