@@ -1,7 +1,7 @@
 import { useReducer } from "react";
 import BookingForm from "./BookingForm";
 import BookingHero from "./sections/BookingHero";
-import { fetchAPI, submitAPI } from "../utils/metaAPI.js"
+import { fetchAPI } from "../utils/metaAPI.js"
 
 // export the function for ease of unit testing
 export function initializeTimes() {
@@ -32,6 +32,7 @@ export function updateTimes(state, action) {
             }
         }
         default:
+            console.log("default case");
             return state;
     }
 }

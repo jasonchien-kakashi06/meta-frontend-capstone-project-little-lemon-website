@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from "react-router-dom";
 import App from './App';
-import { initializeTimes, updateTimes } from "./components/BookingPage";
+import { initializeTimes, updateTimes, UPDATE_RESERVATION_TIMES } from "./components/BookingPage";
 
 // testing routing smoke test
 describe("BookingPage routing smoke test", () => {
@@ -62,7 +62,7 @@ describe("BookingPage routing smoke test", () => {
     const currentDate = new Date();
     // console.log(currentDate);
 
-    const action = { type: "UPDATE_TIMES", payload: currentDate };
+    const action = { type: UPDATE_RESERVATION_TIMES, payload: currentDate };
 
     const result = updateTimes({}, action);
     // console.log(result);

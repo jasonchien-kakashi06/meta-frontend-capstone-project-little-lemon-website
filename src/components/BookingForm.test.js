@@ -15,7 +15,7 @@ describe("BookingForm localStorage behaviour", () => {
   test("writes reservation data to localStorage on successful submit", () => {
     render(
       <MemoryRouter>
-        <BookingForm availableTimes={["17:00", "18:00"]} dispatch={jest.fn()} />
+        <BookingForm state={{reservationList: ["17:00", "18:00"]}} dispatch={jest.fn()} />
       </MemoryRouter>
     )
 
