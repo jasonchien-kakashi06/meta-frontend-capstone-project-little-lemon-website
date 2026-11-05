@@ -92,6 +92,7 @@ const BookingForm = ({ state, dispatch }) => {
       // pass the selectedDate to updateTimes() (callback function from the parent)
       setDate(e.target.value);
       dispatch({ type: UPDATE_RESERVATION_TIMES, payload: e.target.value }); // date included
+      setReservationTime(""); // reset reservation time
     }
 
     const handleReservationTime = (e) => {
