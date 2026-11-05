@@ -9,6 +9,12 @@ const seededRandom = function (seed) {
 }
 
 // a list of available reservation times for the provided date
+/**
+ * 
+ * @param {*} date 
+ * @returns {Array}
+ */
+// ["17:00", "17:30", "18:00", "18:30", "20:00", "20:30"]
 export const fetchAPI = function(date) {
     let result = [];
     // original API code
@@ -17,7 +23,7 @@ export const fetchAPI = function(date) {
     const userDate = new Date(date);
     let random = seededRandom(userDate.getDate());
 
-    for(let i = 17; i <= 23; i++) {
+    for(let i = 17; i <= 22; i++) {
         if(random() < 0.5) {
             result.push(i + ':00');
         }

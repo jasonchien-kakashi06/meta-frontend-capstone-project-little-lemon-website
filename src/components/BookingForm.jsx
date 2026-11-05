@@ -5,6 +5,7 @@ import { formatTime12Hour } from "../utils/formatTime.js"
 import { useNavigate } from "react-router-dom";
 import { submitAPI } from "../utils/metaAPI.js";
 import { RESERVATION_STORAGE_KEY } from "../utils/storageKeys";
+import { UPDATE_RESERVATION_TIMES } from "./BookingPage.jsx";
 
 
 const isNotEmpty = (input) => {
@@ -28,7 +29,7 @@ const isValidGuests = (input) => {
 
 
 
-const BookingForm = ({ availableTimes, dispatch }) => {
+const BookingForm = ({ state, dispatch }) => {
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [date, setDate] = useState("");
@@ -90,19 +91,12 @@ const BookingForm = ({ availableTimes, dispatch }) => {
     const handleDate = (e) => {
       // pass the selectedDate to updateTimes() (callback function from the parent)
       setDate(e.target.value);
-      dispatch({ type: "UPDATE_TIMES", payload: e.target.value }); // date included
+      dispatch({ type: UPDATE_RESERVATION_TIMES, payload: e.target.value }); // date included
     }
 
     const handleReservationTime = (e) => {
       setReservationTime(e.target.value);
     }
-
-    // const handleSetAvailableTimes = (e) => {
-    //   // call the updateTimes function
-    //   // which is a callback function passed down by the parent component BookingPage 
-    //   console.log("handleSetAvailableTimes() is called");
-    //   updateTimes(e.target.value);
-    // }
 
     const handleGuests = (e) => {
       setGuests(e.target.value);
@@ -119,7 +113,7 @@ const BookingForm = ({ availableTimes, dispatch }) => {
 
     useEffect(() => {
       // console.log("useEffect hook BookingForm.jsx");
-      // console.log("availableTimes: ", availableTimes);
+      // console.log("state: ", state);
     }, [])
 
 
@@ -177,7 +171,6 @@ const BookingForm = ({ availableTimes, dispatch }) => {
               type="date"
               required
               value= {date}
-              // onChange = {updateTimes}
               onChange = {handleDate}
             />
 
@@ -195,52 +188,18 @@ const BookingForm = ({ availableTimes, dispatch }) => {
               id="time"
               required
               value={reservationTime}
-              // value={availableTimes}
-              onChange={handleReservationTime}
-              // onChange={updateTimes}
-
+              onChange={handleReservationTime} 
               // the `options` parameter is not supported in HTML5 
               // has to use other approach such as `FormikSelect`
-              // options={availableTimes}
+              // options={state}
             >
               <option value="" disabled>Please choose a time</option>
-
-              {/* <option value="10am">10:00 am</option>
-              <option value="11am">11:00 am</option>
-              <option value="12pm">12:00 pm</option>
-              <option value="1pm">1:00 pm</option>
-              <option value="2pm">2:00 pm</option>
-              <option value="3pm">3:00 pm</option>
-              <option value="4pm">4:00 pm</option>
-              <option value="5pm">5:00 pm</option>
-              <option value="6pm">6:00 pm</option>
-              <option value="7pm">7:00 pm</option>
-              <option value="8pm">8:00 pm</option>
-              <option value="9pm">9:00 pm</option>
-              <option value="10pm">10:00 pm</option> */}
               {
                 // need an algorithm for converting time into 1pm, 2pm ... 10pm format
                 // convert into friendly readable message
-                availableTimes.map((time, index) => {
-                  // let divisor = 12;
-                  // let dividend = Number(time.slice(0, 2));
-                  // let convertedTime12HourFormat = 0;
-                  // let timePeriod = "";
-                  // if(dividend !== 12) {
-                  //    convertedTime12HourFormat = dividend % divisor;
-                  //    if(dividend < 12) {
-                  //       timePeriod = convertedTime12HourFormat + "am";
-                  //    } 
-                  //    if (dividend >= 12) {
-                  //     timePeriod = convertedTime12HourFormat + "pm";
-                  //    }
-                  // } else { // divident === 12
-                  //   convertedTime12HourFormat = 12;
-                  //   timePeriod = convertedTime12HourFormat + "pm";
-                  // }
-
-                  let formattedTime = formatTime12Hour(time);
-                  return <option key={time} value={time}>{formattedTime}</option>
+                state.reservationList.map((reservation, index) => {
+                  let formattedTime = formatTime12Hour(reservation);
+                  return <option key={reservation} value={reservation}>{formattedTime}</option>
                 })
               }
               

@@ -7,19 +7,28 @@ import { fetchAPI, submitAPI } from "../utils/metaAPI.js"
 export function initializeTimes() {
         // use the `fetchAPI()` fucntion to return the available times for today's date.
         const availableReservationTimeForToday = fetchAPI(new Date());
-        return availableReservationTimeForToday;
+        return {
+            reservationList: availableReservationTimeForToday
+        };
 };
+
+export const UPDATE_RESERVATION_TIMES = "UPDATE_RESERVATION_TIMES"
 
 // updateTime is the reducer
 export function updateTimes(state, action) {
     switch(action.type) {
-        case "UPDATE_TIMES": {
+        case UPDATE_RESERVATION_TIMES: {
             const selectedDate = action.payload;
             // edge case check if the payload is empty or falsy
+            // return the state as in
             if(!selectedDate) {
                 return state;
             } else {
-                return fetchAPI(selectedDate);
+                const reservationTimes = fetchAPI(selectedDate); 
+                return {
+                    ...state,
+                    reservationList: reservationTimes,
+                }
             }
         }
         default:
@@ -31,17 +40,17 @@ const BookingPage = () => {
 
     // state default value is `[]` which is an empty array
     // the state will be initialized by the returned value of `initializeTimes` function
-    const [availableTimes, dispatch] = useReducer(updateTimes, [], initializeTimes);
+    const [state, dispatch] = useReducer(
+        updateTimes, 
+        { reservationList: [] }, 
+        initializeTimes
+    );
 
     return (
         <>
             <BookingHero />
-            {/* <BookingForm 
-                availableTimes = {state.availableTimes}
-                updateTimes = {updateTimes}
-            /> */}
             <BookingForm
-                availableTimes = { availableTimes }
+                state = { state }
                 dispatch = { dispatch }
             />
         </>
