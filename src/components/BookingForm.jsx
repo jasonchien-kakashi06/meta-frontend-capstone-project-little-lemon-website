@@ -6,6 +6,28 @@ import { useNavigate } from "react-router-dom";
 import { submitAPI } from "../utils/metaAPI.js";
 import { RESERVATION_STORAGE_KEY } from "../utils/storageKeys";
 
+
+const isNotEmpty = (input) => {
+  // required field accepts whitespaces "   " so trim() fill in the gap and ensure we receive an empty string
+  // trim() will trim out the the whitespaces from both end of the input (beginning and ending whitespace, but not whitespace in between)
+  return input.trim() !== "";
+}
+
+const isValidEmail = (input) => {
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input);
+  // if(!validEmail) {
+  //   alert("the email format is invalid");
+  // }
+  return validEmail;
+}
+
+const isValidGuests = (input) => {
+  const n = Number(input);
+  return Number.isInteger && n >= 1 && n <= 10; // mirrors the HTML attributes min="1" and max="10"
+}
+
+
+
 const BookingForm = ({ availableTimes, dispatch }) => {
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
@@ -19,7 +41,19 @@ const BookingForm = ({ availableTimes, dispatch }) => {
 
     const navigate = useNavigate();
 
+    const isFormValid = 
+      isNotEmpty(fullName) &&
+      isValidEmail(email) &&
+      isNotEmpty(reservationTime) && 
+      isValidGuests(guests) &&
+      isNotEmpty(seatingOption);
+
     const handleSubmit = (e) => {
+      // if the form is invalid then return immediately
+      // this is an additional guard
+      if(!isFormValid) {
+        return;
+      }
       e.preventDefault();
 
       // console.log("form submitted!");
@@ -87,6 +121,9 @@ const BookingForm = ({ availableTimes, dispatch }) => {
       // console.log("useEffect hook BookingForm.jsx");
       // console.log("availableTimes: ", availableTimes);
     }, [])
+
+
+    
     return (
       <section className="twelveColGrid bookingReservationSection">
 
@@ -293,6 +330,7 @@ const BookingForm = ({ availableTimes, dispatch }) => {
             text="Reserve Now"
             type="submit"
             id="reserve_button"
+            disabled={!isFormValid}
           />
         </form>
       </section>

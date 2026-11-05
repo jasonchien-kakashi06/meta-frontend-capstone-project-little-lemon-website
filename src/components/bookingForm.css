@@ -116,6 +116,16 @@ form * {
     font-family: "Karla", sans-serif;
 }
 
+input:invalid {
+    border: 2px solid red;
+}
+
+.primary-btn:disabled {
+    background-color: #e0e0e0;
+    color: #9e9e9e;
+    cursor: not-allowed;
+}
+
 /* desktop design */
 @media screen and (max-width: 1024px) {
     #bookingFormTitle {
