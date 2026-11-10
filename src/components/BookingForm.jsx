@@ -23,11 +23,9 @@ const isValidEmail = (input) => {
 }
 
 const isValidGuests = (input) => {
-  const n = Number(input);
-  return Number.isInteger && n >= 1 && n <= 10; // mirrors the HTML attributes min="1" and max="10"
+  const n = Number(input); // converting the string input into number
+  return Number.isInteger(n) && n >= 1 && n <= 10; // mirrors the HTML attributes min="1" and max="10"
 }
-
-
 
 const BookingForm = ({ state, dispatch }) => {
     const [fullName, setFullName] = useState("");
@@ -39,23 +37,29 @@ const BookingForm = ({ state, dispatch }) => {
     const [seatingOption, setSeatingOption] = useState("");
     const [occasion, setOccasion] = useState("None");
     const [comment, setComment] = useState("");
+    
+    const [fullNameError, setFullNameError] = useState("");
+    const [emailError, setEmailError] = useState("");
 
     const navigate = useNavigate();
 
     const isFormValid = 
       isNotEmpty(fullName) &&
       isValidEmail(email) &&
+      isNotEmpty(date) &&
       isNotEmpty(reservationTime) && 
       isValidGuests(guests) &&
       isNotEmpty(seatingOption);
+    
 
     const handleSubmit = (e) => {
+      e.preventDefault();
       // if the form is invalid then return immediately
       // this is an additional guard
       if(!isFormValid) {
         return;
       }
-      e.preventDefault();
+      
 
       // console.log("form submitted!");
       
@@ -83,10 +87,47 @@ const BookingForm = ({ state, dispatch }) => {
     }
 
     const handleFullName = (e) => {
-      setFullName(e.target.value);
+      const value = e.target.value;
+      // console.log("handleFullName triggered");
+      setFullName(value);
+      // if the new full name value is not empty then we clear the full name error message right away
+      if(fullNameError && isNotEmpty(value)) {
+        // console.log("fullNameError && isNotEmpty(value) is true");
+        // console.log(`fullNameError: ${fullNameError} value: ${value}`);
+        setFullNameError(""); // reset the full name error message to empty string
+      }
+    };  
+    
+    const handleFullNameBlur = () => {
+      // console.log("onBlur triggered");
+      // console.log(("handleFullNameBlur triggered"));
+      if(!isNotEmpty(fullName)) {
+        // console.log(`full name is empty fullName: ${fullName}`);
+        // console.log("Full name is required");
+        setFullNameError("Full name is required");
+      } else {
+        // console.log(`full name is NOT empty fullName: ${fullName}`);
+        setFullNameError("");
+      }
     }
+
     const handleEmail = (e) => {
-      setEmail(e.target.value);
+      const value = e.target.value;
+      setEmail(value);
+      // if the incoming email is valid && error message exist then clear out the error message right away
+      if(emailError && isValidEmail(value)) {
+        setEmailError("");
+      }
+    }
+
+    const handleEmailBlur = () => {
+      // console.log("onBlur triggered");
+      // console.log(("handleEmailBlur triggered"));
+      if(!isValidEmail(email)) {
+        setEmailError("Enter a valid email, e.g. name@email.com");
+      } else {
+        setEmailError("");
+      }
     }
     const handleDate = (e) => {
       // pass the selectedDate to updateTimes() (callback function from the parent)
@@ -138,7 +179,17 @@ const BookingForm = ({ state, dispatch }) => {
               required
               value={fullName}
               onChange={handleFullName}
+              onBlur={handleFullNameBlur}
+              aria-invalid={fullNameError ? "true": "false"}
+              aria-describedby={fullNameError ? "fullName-error" : undefined }
             />
+            {fullNameError && (
+              <p id="fullName-error" className="errorMessage" role="alert">
+                {fullNameError}
+              </p>
+            )
+
+            }
 
           </div>
           
@@ -156,7 +207,16 @@ const BookingForm = ({ state, dispatch }) => {
               required
               value={email}
               onChange = {handleEmail}
+              onBlur={handleEmailBlur}
+              aria-invalid={emailError? "true": "false"}
             />
+            {emailError && (
+              <p id="email-error" className="errorMessage" role="alert">
+                {emailError}
+              </p>
+            )
+
+            }
 
           </div>
           <div className="formFieldContainer dateContainer">
