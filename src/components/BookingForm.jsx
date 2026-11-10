@@ -40,6 +40,7 @@ const BookingForm = ({ state, dispatch }) => {
     
     const [fullNameError, setFullNameError] = useState("");
     const [emailError, setEmailError] = useState("");
+    const [dateError, setDateError] = useState("");
 
     const navigate = useNavigate();
 
@@ -62,7 +63,6 @@ const BookingForm = ({ state, dispatch }) => {
       
 
       // console.log("form submitted!");
-      
       const reservationData = {
         fullName,
         email,
@@ -130,12 +130,27 @@ const BookingForm = ({ state, dispatch }) => {
       }
     }
     const handleDate = (e) => {
+      const value = e.target.value;
+      setDate(value);
       // pass the selectedDate to updateTimes() (callback function from the parent)
-      setDate(e.target.value);
-      dispatch({ type: UPDATE_RESERVATION_TIMES, payload: e.target.value }); // date included
-      setReservationTime(""); // reset reservation time
+      dispatch({ type: UPDATE_RESERVATION_TIMES, payload: value }); // date included
+      setReservationTime(""); // reset reservation time to prevent user select a passed reservation time that is no longer valid
+      // if the coming date is invalid && date error message exist then clear out the date error message right away for better user experience
+      if(dateError && isNotEmpty(value)) {
+        setDateError("");
+      }
+
     }
 
+    const handleDateBlur = () => {
+      // console.log("handleDateBlur");
+      // console.log(`date: ${date}`);
+      if(!isNotEmpty(date)) {
+        setDateError("Please pick a date");
+      } else {
+        setDateError("");
+      }
+    }
     const handleReservationTime = (e) => {
       setReservationTime(e.target.value);
     }
@@ -186,9 +201,7 @@ const BookingForm = ({ state, dispatch }) => {
             {fullNameError && (
               <p id="fullName-error" className="errorMessage" role="alert">
                 {fullNameError}
-              </p>
-            )
-
+              </p>)
             }
 
           </div>
@@ -209,14 +222,13 @@ const BookingForm = ({ state, dispatch }) => {
               onChange = {handleEmail}
               onBlur={handleEmailBlur}
               aria-invalid={emailError? "true": "false"}
+              aria-describedby={emailError ? "email-error" : undefined }
             />
             {emailError && (
               <p id="email-error" className="errorMessage" role="alert">
                 {emailError}
-              </p>
-            )
-
-            }
+              </p> 
+            )}
 
           </div>
           <div className="formFieldContainer dateContainer">
@@ -233,7 +245,15 @@ const BookingForm = ({ state, dispatch }) => {
               required
               value= {date}
               onChange = {handleDate}
+              onBlur={handleDateBlur}
+              aria-invalid={dateError ? "true" : "false"}
+              aria-describedby={dateError ? "date-error": undefined}
             />
+            {dateError && (
+              <p id="date-error" className="errorMessage" role="alert">
+                {dateError}
+              </p>
+            )}
 
           </div>
 

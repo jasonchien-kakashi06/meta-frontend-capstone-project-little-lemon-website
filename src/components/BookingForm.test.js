@@ -38,4 +38,20 @@ describe("BookingForm localStorage behaviour", () => {
     // confirm the formData with the localStorage
     expect(stored).toEqual(validReservationInput);
   });
+
+  test("shows full name error after blur, then clears it when valid", () => {
+    render(
+      <MemoryRouter>
+        <BookingForm state={{reservationList: []}} dispatch={jest.fn()} />
+      </MemoryRouter>
+    );
+
+    const input = screen.getByLabelText(/full name/i);
+    userEvent.click(input);
+    userEvent.tab();
+    expect(screen.getByText(/full name is required/i)).toBeInTheDocument();
+
+    userEvent.type(input, "John Doe");
+    expect(screen.queryByText(/full name is required/i)).not.toBeInTheDocument();
+  });
 })
