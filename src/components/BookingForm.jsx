@@ -22,6 +22,29 @@ const isValidEmail = (input) => {
   return validEmail;
 }
 
+const validateFullName = (value) => {
+  // if isNotEmpty is true return a non empty string message (non valid case)
+  // otherwise return an empty string (valid case)
+  return !isNotEmpty(value) ? "Full name is required" : "";
+}
+
+/**
+ * 
+ * @param {String} value 
+ * @returns {String} 
+ * if the string is empty it means the `value` is valid
+ * otherwise the `value` is invalid
+ */
+const validateEmail = (value) => {
+  if(!isNotEmpty(value)) {
+    return "Email is required";
+  }
+  if(!isValidEmail(value)) {
+    return "Enter a valid email, e.g. email@example.com";
+  }
+  return "";
+}
+
 const isValidGuests = (input) => {
   const n = Number(input); // converting the string input into number
   return Number.isInteger(n) && n >= 1 && n <= 10; // mirrors the HTML attributes min="1" and max="10"
@@ -42,23 +65,31 @@ const BookingForm = ({ state, dispatch }) => {
     const [emailError, setEmailError] = useState("");
     const [dateError, setDateError] = useState("");
 
+    const [touched, setTouched] = useState({ fullName: false, email: false});
+    const errors = {
+      fullName: validateFullName(fullName),
+      email: validateEmail(email),
+    }
+
+
     const navigate = useNavigate();
 
     const isFormValid = 
-      isNotEmpty(fullName) &&
-      isValidEmail(email) &&
+      // isNotEmpty(fullName) &&
+      // isValidEmail(email) &&
+      !errors.fullName &&
+      !errors.email &&
       isNotEmpty(date) &&
       isNotEmpty(reservationTime) && 
       isValidGuests(guests) &&
       isNotEmpty(seatingOption);
     
-
-    const handleSubmit = (e) => {
-      e.preventDefault();
-      // if the form is invalid then return immediately
-      // this is an additional guard
-      if(!isFormValid) {
-        return;
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        // if the form is invalid then return immediately
+        // this is an additional guard
+        if(!isFormValid) {
+          return;
       }
       
 
@@ -98,6 +129,43 @@ const BookingForm = ({ state, dispatch }) => {
       }
     };  
     
+    const handleEmail = (e) => {
+      const value = e.target.value;
+      setEmail(value);
+      // if the incoming email is valid && error message exist then clear out the error message right away
+      if(emailError && isValidEmail(value)) {
+        setEmailError("");
+      }
+    }
+
+    const handleDate = (e) => {
+      const value = e.target.value;
+      setDate(value);
+      // pass the selectedDate to updateTimes() (callback function from the parent)
+      dispatch({ type: UPDATE_RESERVATION_TIMES, payload: value }); // date included
+      setReservationTime(""); // reset reservation time to prevent user select a passed reservation time that is no longer vali
+      // if the coming date is invalid && date error message exist then clear out the date error message right away for better user experience
+      if(dateError && isNotEmpty(value)) {
+        setDateError("");
+      }
+
+    }
+
+    // 3: one generic `onBlur` handler
+    const handleBlur =(e) => {
+      const eventTarget = e.target;
+      console.log("hanbleBlur()");
+      // console.log(JSON.stringify(eventTarget));
+      console.log(eventTarget);
+      console.log(typeof(eventTarget));
+      const { name } = eventTarget; // e.target returns a string -> "fullName" or "email"
+      setTouched((prev) => ({ ...prev, [name]: true } ));  // we set the object's key to true  { "fullName": true } or { "email": true }
+    };
+
+    // 3b: a tiny helper
+    // showError return true if the field is touched && the field has a valid error message
+    const showError = (field) => touched[field] && errors[field];
+
     const handleFullNameBlur = () => {
       // console.log("onBlur triggered");
       // console.log(("handleFullNameBlur triggered"));
@@ -111,15 +179,6 @@ const BookingForm = ({ state, dispatch }) => {
       }
     }
 
-    const handleEmail = (e) => {
-      const value = e.target.value;
-      setEmail(value);
-      // if the incoming email is valid && error message exist then clear out the error message right away
-      if(emailError && isValidEmail(value)) {
-        setEmailError("");
-      }
-    }
-
     const handleEmailBlur = () => {
       // console.log("onBlur triggered");
       // console.log(("handleEmailBlur triggered"));
@@ -128,18 +187,6 @@ const BookingForm = ({ state, dispatch }) => {
       } else {
         setEmailError("");
       }
-    }
-    const handleDate = (e) => {
-      const value = e.target.value;
-      setDate(value);
-      // pass the selectedDate to updateTimes() (callback function from the parent)
-      dispatch({ type: UPDATE_RESERVATION_TIMES, payload: value }); // date included
-      setReservationTime(""); // reset reservation time to prevent user select a passed reservation time that is no longer valid
-      // if the coming date is invalid && date error message exist then clear out the date error message right away for better user experience
-      if(dateError && isNotEmpty(value)) {
-        setDateError("");
-      }
-
     }
 
     const handleDateBlur = () => {
@@ -151,6 +198,7 @@ const BookingForm = ({ state, dispatch }) => {
         setDateError("");
       }
     }
+
     const handleReservationTime = (e) => {
       setReservationTime(e.target.value);
     }
@@ -194,16 +242,25 @@ const BookingForm = ({ state, dispatch }) => {
               required
               value={fullName}
               onChange={handleFullName}
-              onBlur={handleFullNameBlur}
-              aria-invalid={fullNameError ? "true": "false"}
-              aria-describedby={fullNameError ? "fullName-error" : undefined }
+              // onBlur={handleFullNameBlur}
+              // aria-invalid={fullNameError ? "true": "false"}
+              // aria-describedby={fullNameError ? "fullName-error" : undefined }
+
+              onBlur={handleBlur}
+              aria-invalid={showError("fullName") ? "true": "false" }
+              aria-describedby={showError("fullName") ? "fullName-error" : undefined}
             />
-            {fullNameError && (
+            {/* {fullNameError && (
               <p id="fullName-error" className="errorMessage" role="alert">
                 {fullNameError}
               </p>)
-            }
+            } */}
 
+            {showError("fullName") && (
+              <p id="fullName-error" className="errorMessage" role="alert">
+                {errors.fullName}
+              </p>
+            )}
           </div>
           
           <div className="formFieldContainer emailContainer">
@@ -220,15 +277,26 @@ const BookingForm = ({ state, dispatch }) => {
               required
               value={email}
               onChange = {handleEmail}
-              onBlur={handleEmailBlur}
-              aria-invalid={emailError? "true": "false"}
-              aria-describedby={emailError ? "email-error" : undefined }
+              // onBlur={handleEmailBlur}
+              // aria-invalid={emailError? "true": "false"}
+              // aria-describedby={emailError ? "email-error" : undefined }
+              onBlur={handleBlur}
+              aria-invalid={showError("email") ? "true" : "false"}
+              aria-describedby={showError("email")? "email-error" : undefined }
+              
             />
-            {emailError && (
+            {/* {emailError && (
               <p id="email-error" className="errorMessage" role="alert">
                 {emailError}
               </p> 
-            )}
+            )} */}
+           {showError("email") && (
+            <p id="email-error" className="errorMessage" role="alert">
+              {errors.email}
+            </p>
+           )
+
+           }
 
           </div>
           <div className="formFieldContainer dateContainer">
