@@ -71,6 +71,16 @@ const validate = values => {
   } else if (!isValidEmail(values.email)) {
     errors.email = "Invalid email address, valid email format: john@example.com"
   }
+  // validate the date field
+  if(!values.date) {
+    errors.date = "Required";
+  }
+
+  // validate the guests field
+  if (!isValidGuests(values.guests)) {
+    errors.guests = "Invalid guest number, please enter a value between 1 to 10";
+  }
+
   return errors;
 }
 
@@ -79,6 +89,9 @@ const BookingForm = ({ state, dispatch }) => {
       initialValues: {
         fullName: "",
         email: "",
+        date: "",
+        guests: "1",
+        comment: "",
       }, 
       validate,
       onSubmit: values => {
@@ -358,18 +371,25 @@ const BookingForm = ({ state, dispatch }) => {
               name="date"
               id="date"
               type="date"
-              required
-              value= {date}
-              onChange = {handleDate}
-              onBlur={handleDateBlur}
-              aria-invalid={dateError ? "true" : "false"}
-              aria-describedby={dateError ? "date-error": undefined}
+              // required
+              // value= {date}
+              // onChange = {handleDate}
+              // onBlur={handleDateBlur}
+              // aria-invalid={dateError ? "true" : "false"}
+              // aria-describedby={dateError ? "date-error": undefined}
+
+              // formik integration
+              value={formik.values.date}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
-            {dateError && (
+            {/* {dateError && (
               <p id="date-error" className="errorMessage" role="alert">
                 {dateError}
               </p>
-            )}
+            )} */}
+            {formik.touched.date && formik.errors.date ? <div className="error">{formik.errors.date}</div>: null}
+
 
           </div>
 
@@ -415,15 +435,21 @@ const BookingForm = ({ state, dispatch }) => {
               name="guests"
               id="guests"
               type="number"
-              min="1"
-              max="10"
-              required
-              value={guests}
-              onChange={handleGuests}
+              // min="1"
+              // max="10"
+              // required
+              // value={guests}
+              // onChange={handleGuests}
+
+              // formik integration
+              value={formik.values.guests}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+
             />
-
+            {formik.touched.guests && formik.errors.guests ? <div className="error">{formik.errors.guests}</div>: null}
           </div>
-
+          
           { /* incremental design approach */ } 
           <fieldset className="formFieldContainer seatingOptionsContainer">            
               <legend>Seating options<span aria-label="Required" className="required">*</span></legend>
@@ -475,11 +501,17 @@ const BookingForm = ({ state, dispatch }) => {
                 name="comment" 
                 rows="10" 
                 cols="50" 
-                value={comment} 
-                onChange={handleComment}
-              >
+                // value={comment} 
+                // onChange={handleComment}
 
+                // formik integration
+                value={formik.values.comment}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              >
+                
               </textarea>
+              
           </div>
 
           <Button
