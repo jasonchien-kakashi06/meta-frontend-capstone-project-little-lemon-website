@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { submitAPI } from "../utils/metaAPI.js";
 import { RESERVATION_STORAGE_KEY } from "../utils/storageKeys";
 import { UPDATE_RESERVATION_TIMES } from "./BookingPage.jsx";
+import { useFormik } from 'formik';
 
 
 const isNotEmpty = (input) => {
@@ -14,6 +15,14 @@ const isNotEmpty = (input) => {
   return input.trim() !== "";
 }
 
+/**
+ * 
+ * @param {String} input 
+ * @returns boolean
+ * returns true if the email is valid
+ * otherwise returns false
+ * valid email format name@emai..com
+ */
 const isValidEmail = (input) => {
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input);
   // if(!validEmail) {
@@ -50,7 +59,33 @@ const isValidGuests = (input) => {
   return Number.isInteger(n) && n >= 1 && n <= 10; // mirrors the HTML attributes min="1" and max="10"
 }
 
+// a custom validation function for formik
+const validate = values => {
+  const errors = { };
+  if(!values.fullName) {
+    errors.fullName = "Required";
+  }
+
+  if(!values.email) {
+    errors.email = "Required";
+  } else if (!isValidEmail(values.email)) {
+    errors.email = "Invalid email address, valid email format: john@example.com"
+  }
+  return errors;
+}
+
 const BookingForm = ({ state, dispatch }) => {
+    const formik = useFormik({
+      initialValues: {
+        fullName: "",
+        email: "",
+      }, 
+      validate,
+      onSubmit: values => {
+        alert(JSON.stringify(values, null, 2));
+      }
+    })
+
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [date, setDate] = useState("");
@@ -74,47 +109,49 @@ const BookingForm = ({ state, dispatch }) => {
 
     const navigate = useNavigate();
 
+    // form validation for native and refactored native form validation
     const isFormValid = 
-      // isNotEmpty(fullName) &&
-      // isValidEmail(email) &&
-      !errors.fullName &&
-      !errors.email &&
+      // refactored form validation
+      // !errors.fullName &&
+      // !errors.email &&
+
+      // native form validation
+      isNotEmpty(fullName) &&
+      isValidEmail(email) &&
       isNotEmpty(date) &&
       isNotEmpty(reservationTime) && 
       isValidGuests(guests) &&
       isNotEmpty(seatingOption);
     
-      const handleSubmit = (e) => {
+    const defaultNativeFormValidationHandleSubmit = (e) => {
         e.preventDefault();
         // if the form is invalid then return immediately
         // this is an additional guard
         if(!isFormValid) {
           return;
-      }
-      
+        }
+        // console.log("form submitted!");
+        const reservationData = {
+          fullName,
+          email,
+          date,
+          reservationTime,
+          guests,
+          seatingOption,
+          occasion,
+          comment
+        };
 
-      // console.log("form submitted!");
-      const reservationData = {
-        fullName,
-        email,
-        date,
-        reservationTime,
-        guests,
-        seatingOption,
-        occasion,
-        comment
-      };
+        const isSuccess = submitAPI(reservationData);
 
-      const isSuccess = submitAPI(reservationData);
-
-      if(isSuccess) {
-        // store the reservationData to the localStorage with the related key
-        localStorage.setItem(RESERVATION_STORAGE_KEY, JSON.stringify(reservationData));
-        // `replace: true` avoids adding a stale "confirmed" entry the user
-        // could land back on via Back/Forward without fresh state
-        navigate("/booking-confirmed", { state: reservationData, replace: true} );
-       }
-       // else: stay on the form – we can stay an erro state here later
+        if(isSuccess) {
+          // store the reservationData to the localStorage with the related key
+          localStorage.setItem(RESERVATION_STORAGE_KEY, JSON.stringify(reservationData));
+          // `replace: true` avoids adding a stale "confirmed" entry the user
+          // could land back on via Back/Forward without fresh state
+          navigate("/booking-confirmed", { state: reservationData, replace: true} );
+        }
+        // else: stay on the form – we can stay an erro state here later
     }
 
     const handleFullName = (e) => {
@@ -227,7 +264,7 @@ const BookingForm = ({ state, dispatch }) => {
       <section className="twelveColGrid bookingReservationSection">
 
         <h2 id="bookingFormTitle">Book Your Reservation</h2>
-        <form className="bookingFormGrid" onSubmit={handleSubmit}>  
+        <form className="bookingFormGrid" onSubmit={formik.handleSubmit}>  
           <div className="formFieldContainer fullNameContainer">
             <label htmlFor="fullName">
               Full Name
@@ -239,16 +276,20 @@ const BookingForm = ({ state, dispatch }) => {
               type="text"
               name="fullName"
               id="fullName"
-              required
-              value={fullName}
-              onChange={handleFullName}
+              // required
+              // value={fullName}
+              // onChange={handleFullName}
               // onBlur={handleFullNameBlur}
               // aria-invalid={fullNameError ? "true": "false"}
               // aria-describedby={fullNameError ? "fullName-error" : undefined }
 
-              onBlur={handleBlur}
-              aria-invalid={showError("fullName") ? "true": "false" }
-              aria-describedby={showError("fullName") ? "fullName-error" : undefined}
+              // onBlur={handleBlur}
+              // aria-invalid={showError("fullName") ? "true": "false" }
+              // aria-describedby={showError("fullName") ? "fullName-error" : undefined}
+              // formik integration
+              value={formik.values.fullName}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
             {/* {fullNameError && (
               <p id="fullName-error" className="errorMessage" role="alert">
@@ -256,11 +297,13 @@ const BookingForm = ({ state, dispatch }) => {
               </p>)
             } */}
 
-            {showError("fullName") && (
+            {/* {showError("fullName") && (
               <p id="fullName-error" className="errorMessage" role="alert">
                 {errors.fullName}
               </p>
-            )}
+            )} */}
+            {formik.touched.fullName && formik.errors.fullName ? <div className="error">{formik.errors.fullName}</div>: null}
+
           </div>
           
           <div className="formFieldContainer emailContainer">
@@ -274,15 +317,20 @@ const BookingForm = ({ state, dispatch }) => {
               name="email"
               id="email"
               type="email"
-              required
-              value={email}
-              onChange = {handleEmail}
+              // required
+              // value={email}
+              // onChange = {handleEmail}
               // onBlur={handleEmailBlur}
               // aria-invalid={emailError? "true": "false"}
               // aria-describedby={emailError ? "email-error" : undefined }
-              onBlur={handleBlur}
-              aria-invalid={showError("email") ? "true" : "false"}
-              aria-describedby={showError("email")? "email-error" : undefined }
+              // onBlur={handleBlur}
+              // aria-invalid={showError("email") ? "true" : "false"}
+              // aria-describedby={showError("email")? "email-error" : undefined }
+
+              // formik integration
+              value={formik.values.email}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
               
             />
             {/* {emailError && (
@@ -290,14 +338,14 @@ const BookingForm = ({ state, dispatch }) => {
                 {emailError}
               </p> 
             )} */}
-           {showError("email") && (
+           {/* {showError("email") && (
             <p id="email-error" className="errorMessage" role="alert">
               {errors.email}
             </p>
            )
 
-           }
-
+           } */}
+           {formik.touched.email && formik.errors.email ? <div className="error">{formik.errors.email}</div>: null}
           </div>
           <div className="formFieldContainer dateContainer">
             <label htmlFor="date">
@@ -438,7 +486,7 @@ const BookingForm = ({ state, dispatch }) => {
             text="Reserve Now"
             type="submit"
             id="reserve_button"
-            disabled={!isFormValid}
+            // disabled={!isFormValid}
           />
         </form>
       </section>

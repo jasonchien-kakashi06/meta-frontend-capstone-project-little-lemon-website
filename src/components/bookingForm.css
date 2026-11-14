@@ -122,7 +122,7 @@ form * {
     cursor: not-allowed;
 }
 
-.errorMessage {
+/* .errorMessage {
     color: #b00020;
     font-size: 1rem;
     margin: 0.25rem 0 0;
@@ -130,6 +130,13 @@ form * {
 .formFieldContainer input[aria-invalid="true"] {
     border-width: 2px;
     border-color: #b00020;
+} */
+
+/* styling for formik form integartion */
+.error {
+  font-size: 18px;
+  color: #e53e3e;
+  margin-top: 0.25rem;
 }
 
 /* desktop design */
