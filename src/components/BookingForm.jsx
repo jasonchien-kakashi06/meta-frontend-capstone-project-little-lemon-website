@@ -31,29 +31,6 @@ const isValidEmail = (input) => {
   return validEmail;
 }
 
-const validateFullName = (value) => {
-  // if isNotEmpty is true return a non empty string message (non valid case)
-  // otherwise return an empty string (valid case)
-  return !isNotEmpty(value) ? "Full name is required" : "";
-}
-
-/**
- * 
- * @param {String} value 
- * @returns {String} 
- * if the string is empty it means the `value` is valid
- * otherwise the `value` is invalid
- */
-const validateEmail = (value) => {
-  if(!isNotEmpty(value)) {
-    return "Email is required";
-  }
-  if(!isValidEmail(value)) {
-    return "Enter a valid email, e.g. email@example.com";
-  }
-  return "";
-}
-
 const isValidGuests = (input) => {
   const n = Number(input); // converting the string input into number
   return Number.isInteger(n) && n >= 1 && n <= 10; // mirrors the HTML attributes min="1" and max="10"
@@ -99,171 +76,97 @@ const BookingForm = ({ state, dispatch }) => {
       }
     })
 
-    const [fullName, setFullName] = useState("");
-    const [email, setEmail] = useState("");
-    const [date, setDate] = useState("");
     // reservationTime state may be removed down the road due to the `availableTimeReducer in the `BookingPage` 
     const [reservationTime, setReservationTime] = useState("");
-    const [guests, setGuests] = useState("1");
     const [seatingOption, setSeatingOption] = useState("");
     const [occasion, setOccasion] = useState("None");
-    const [comment, setComment] = useState("");
-    
-    const [fullNameError, setFullNameError] = useState("");
-    const [emailError, setEmailError] = useState("");
-    const [dateError, setDateError] = useState("");
-
-    const [touched, setTouched] = useState({ fullName: false, email: false});
-    const errors = {
-      fullName: validateFullName(fullName),
-      email: validateEmail(email),
-    }
 
 
     const navigate = useNavigate();
-
-    // form validation for native and refactored native form validation
-    const isFormValid = 
-      // refactored form validation
-      // !errors.fullName &&
-      // !errors.email &&
-
-      // native form validation
-      isNotEmpty(fullName) &&
-      isValidEmail(email) &&
-      isNotEmpty(date) &&
-      isNotEmpty(reservationTime) && 
-      isValidGuests(guests) &&
-      isNotEmpty(seatingOption);
     
-    const defaultNativeFormValidationHandleSubmit = (e) => {
-        e.preventDefault();
-        // if the form is invalid then return immediately
-        // this is an additional guard
-        if(!isFormValid) {
-          return;
-        }
-        // console.log("form submitted!");
-        const reservationData = {
-          fullName,
-          email,
-          date,
-          reservationTime,
-          guests,
-          seatingOption,
-          occasion,
-          comment
-        };
+    // previous refactored native form validation
+    // commented out for reference purpose
+    // const defaultNativeFormValidationHandleSubmit = (e) => {
+    //     e.preventDefault();
+    //     // if the form is invalid then return immediately
+    //     // this is an additional guard
+    //     if(!isFormValid) {
+    //       return;
+    //     }
+    //     // console.log("form submitted!");
+    //     const reservationData = {
+    //       fullName,
+    //       email,
+    //       date,
+    //       reservationTime,
+    //       guests,
+    //       seatingOption,
+    //       occasion,
+    //       comment
+    //     };
 
-        const isSuccess = submitAPI(reservationData);
+    //     const isSuccess = submitAPI(reservationData);
 
-        if(isSuccess) {
-          // store the reservationData to the localStorage with the related key
-          localStorage.setItem(RESERVATION_STORAGE_KEY, JSON.stringify(reservationData));
-          // `replace: true` avoids adding a stale "confirmed" entry the user
-          // could land back on via Back/Forward without fresh state
-          navigate("/booking-confirmed", { state: reservationData, replace: true} );
-        }
-        // else: stay on the form – we can stay an erro state here later
-    }
+    //     if(isSuccess) {
+    //       // store the reservationData to the localStorage with the related key
+    //       localStorage.setItem(RESERVATION_STORAGE_KEY, JSON.stringify(reservationData));
+    //       // `replace: true` avoids adding a stale "confirmed" entry the user
+    //       // could land back on via Back/Forward without fresh state
+    //       navigate("/booking-confirmed", { state: reservationData, replace: true} );
+    //     }
+    //     // else: stay on the form – we can stay an erro state here later
+    // }
 
-    const handleFullName = (e) => {
-      const value = e.target.value;
-      // console.log("handleFullName triggered");
-      setFullName(value);
-      // if the new full name value is not empty then we clear the full name error message right away
-      if(fullNameError && isNotEmpty(value)) {
-        // console.log("fullNameError && isNotEmpty(value) is true");
-        // console.log(`fullNameError: ${fullNameError} value: ${value}`);
-        setFullNameError(""); // reset the full name error message to empty string
-      }
-    };  
+    // const handleFullName = (e) => {
+    //   const value = e.target.value;
+    //   // console.log("handleFullName triggered");
+    //   setFullName(value);
+    //   // if the new full name value is not empty then we clear the full name error message right away
+    //   if(fullNameError && isNotEmpty(value)) {
+    //     // console.log("fullNameError && isNotEmpty(value) is true");
+    //     // console.log(`fullNameError: ${fullNameError} value: ${value}`);
+    //     setFullNameError(""); // reset the full name error message to empty string
+    //   }
+    // };  
     
-    const handleEmail = (e) => {
-      const value = e.target.value;
-      setEmail(value);
-      // if the incoming email is valid && error message exist then clear out the error message right away
-      if(emailError && isValidEmail(value)) {
-        setEmailError("");
-      }
-    }
 
-    const handleDate = (e) => {
-      const value = e.target.value;
-      setDate(value);
-      // pass the selectedDate to updateTimes() (callback function from the parent)
-      dispatch({ type: UPDATE_RESERVATION_TIMES, payload: value }); // date included
-      setReservationTime(""); // reset reservation time to prevent user select a passed reservation time that is no longer vali
-      // if the coming date is invalid && date error message exist then clear out the date error message right away for better user experience
-      if(dateError && isNotEmpty(value)) {
-        setDateError("");
-      }
+    // // 3: one generic `onBlur` handler
+    // const handleBlur =(e) => {
+    //   const eventTarget = e.target;
+    //   console.log("hanbleBlur()");
+    //   // console.log(JSON.stringify(eventTarget));
+    //   console.log(eventTarget);
+    //   console.log(typeof(eventTarget));
+    //   const { name } = eventTarget; // e.target returns a string -> "fullName" or "email"
+    //   setTouched((prev) => ({ ...prev, [name]: true } ));  // we set the object's key to true  { "fullName": true } or { "email": true }
+    // };
 
-    }
+    // // 3b: a tiny helper
+    // // showError return true if the field is touched && the field has a valid error message
+    // const showError = (field) => touched[field] && errors[field];
 
-    // 3: one generic `onBlur` handler
-    const handleBlur =(e) => {
-      const eventTarget = e.target;
-      console.log("hanbleBlur()");
-      // console.log(JSON.stringify(eventTarget));
-      console.log(eventTarget);
-      console.log(typeof(eventTarget));
-      const { name } = eventTarget; // e.target returns a string -> "fullName" or "email"
-      setTouched((prev) => ({ ...prev, [name]: true } ));  // we set the object's key to true  { "fullName": true } or { "email": true }
-    };
-
-    // 3b: a tiny helper
-    // showError return true if the field is touched && the field has a valid error message
-    const showError = (field) => touched[field] && errors[field];
-
-    const handleFullNameBlur = () => {
-      // console.log("onBlur triggered");
-      // console.log(("handleFullNameBlur triggered"));
-      if(!isNotEmpty(fullName)) {
-        // console.log(`full name is empty fullName: ${fullName}`);
-        // console.log("Full name is required");
-        setFullNameError("Full name is required");
-      } else {
-        // console.log(`full name is NOT empty fullName: ${fullName}`);
-        setFullNameError("");
-      }
-    }
-
-    const handleEmailBlur = () => {
-      // console.log("onBlur triggered");
-      // console.log(("handleEmailBlur triggered"));
-      if(!isValidEmail(email)) {
-        setEmailError("Enter a valid email, e.g. name@email.com");
-      } else {
-        setEmailError("");
-      }
-    }
-
-    const handleDateBlur = () => {
-      // console.log("handleDateBlur");
-      // console.log(`date: ${date}`);
-      if(!isNotEmpty(date)) {
-        setDateError("Please pick a date");
-      } else {
-        setDateError("");
-      }
-    }
+    // const handleFullNameBlur = () => {
+    //   // console.log("onBlur triggered");
+    //   // console.log(("handleFullNameBlur triggered"));
+    //   if(!isNotEmpty(fullName)) {
+    //     // console.log(`full name is empty fullName: ${fullName}`);
+    //     // console.log("Full name is required");
+    //     setFullNameError("Full name is required");
+    //   } else {
+    //     // console.log(`full name is NOT empty fullName: ${fullName}`);
+    //     setFullNameError("");
+    //   }
+    // }
 
     const handleReservationTime = (e) => {
       setReservationTime(e.target.value);
     }
 
-    const handleGuests = (e) => {
-      setGuests(e.target.value);
-    }
     const handleSeatingOptions = (e) => {
       setSeatingOption(e.target.value);
     }
     const handleOccasion = (e) => {
       setOccasion(e.target.value);
-    }
-    const handleComment = (e) => {
-      setComment(e.target.value);
     }
 
     useEffect(() => {
@@ -303,19 +206,15 @@ const BookingForm = ({ state, dispatch }) => {
               value={formik.values.fullName}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
+              aria-invalid={formik.touched.fullName && formik.errors.fullName ? "true": "false" }
+              aria-describedby={formik.touched.fullName && formik.errors.fullName ? "fullName-error" : undefined}
             />
-            {/* {fullNameError && (
-              <p id="fullName-error" className="errorMessage" role="alert">
-                {fullNameError}
-              </p>)
-            } */}
-
             {/* {showError("fullName") && (
               <p id="fullName-error" className="errorMessage" role="alert">
                 {errors.fullName}
               </p>
             )} */}
-            {formik.touched.fullName && formik.errors.fullName ? <div className="error">{formik.errors.fullName}</div>: null}
+            {formik.touched.fullName && formik.errors.fullName ? <div  id="fullName-error" className="error">{formik.errors.fullName}</div>: null}
 
           </div>
           
@@ -330,35 +229,14 @@ const BookingForm = ({ state, dispatch }) => {
               name="email"
               id="email"
               type="email"
-              // required
-              // value={email}
-              // onChange = {handleEmail}
-              // onBlur={handleEmailBlur}
-              // aria-invalid={emailError? "true": "false"}
-              // aria-describedby={emailError ? "email-error" : undefined }
-              // onBlur={handleBlur}
-              // aria-invalid={showError("email") ? "true" : "false"}
-              // aria-describedby={showError("email")? "email-error" : undefined }
-
               // formik integration
               value={formik.values.email}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              
+              aria-invalid={formik.touched.email && formik.errors.email ? "true" : "false"}
+              aria-describedby={formik.touched.email && formik.errors.email ? "email-error" : undefined }
             />
-            {/* {emailError && (
-              <p id="email-error" className="errorMessage" role="alert">
-                {emailError}
-              </p> 
-            )} */}
-           {/* {showError("email") && (
-            <p id="email-error" className="errorMessage" role="alert">
-              {errors.email}
-            </p>
-           )
-
-           } */}
-           {formik.touched.email && formik.errors.email ? <div className="error">{formik.errors.email}</div>: null}
+           {formik.touched.email && formik.errors.email ? <div id="email-error" className="error">{formik.errors.email}</div>: null}
           </div>
           <div className="formFieldContainer dateContainer">
             <label htmlFor="date">
@@ -371,24 +249,15 @@ const BookingForm = ({ state, dispatch }) => {
               name="date"
               id="date"
               type="date"
-              // required
-              // value= {date}
-              // onChange = {handleDate}
-              // onBlur={handleDateBlur}
-              // aria-invalid={dateError ? "true" : "false"}
-              // aria-describedby={dateError ? "date-error": undefined}
-
               // formik integration
               value={formik.values.date}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
+              aria-invalid={formik.touched.date && formik.errors.date ? "true" : "false"}
+              aria-describedby={formik.touched.date && formik.errors.date ? "date-error": undefined}
             />
-            {/* {dateError && (
-              <p id="date-error" className="errorMessage" role="alert">
-                {dateError}
-              </p>
-            )} */}
-            {formik.touched.date && formik.errors.date ? <div className="error">{formik.errors.date}</div>: null}
+
+            {formik.touched.date && formik.errors.date ? <div id="date-error" className="error">{formik.errors.date}</div>: null}
 
 
           </div>
@@ -435,19 +304,14 @@ const BookingForm = ({ state, dispatch }) => {
               name="guests"
               id="guests"
               type="number"
-              // min="1"
-              // max="10"
-              // required
-              // value={guests}
-              // onChange={handleGuests}
-
               // formik integration
               value={formik.values.guests}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-
+              aria-invalid={formik.touched.guests && formik.errors.guests ? "true" : "false"}
+              aria-describedby={formik.touched.guests && formik.errors.guests ? "guests-error": undefined}
             />
-            {formik.touched.guests && formik.errors.guests ? <div className="error">{formik.errors.guests}</div>: null}
+            {formik.touched.guests && formik.errors.guests ? <div id="guests-error" className="error">{formik.errors.guests}</div>: null}
           </div>
           
           { /* incremental design approach */ } 
@@ -501,13 +365,11 @@ const BookingForm = ({ state, dispatch }) => {
                 name="comment" 
                 rows="10" 
                 cols="50" 
-                // value={comment} 
-                // onChange={handleComment}
-
                 // formik integration
                 value={formik.values.comment}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
+                
               >
                 
               </textarea>
