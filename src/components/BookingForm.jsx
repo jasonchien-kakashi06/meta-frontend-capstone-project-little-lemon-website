@@ -52,7 +52,7 @@ const validate = values => {
     errors.date = "Required";
   }
   if(!values.reservationTime) {
-    errors.reservation = "Please choose a reservation time";
+    errors.reservationTime = "Please choose a reservation time";
   }
   if (!isValidGuests(values.guests)) {
     errors.guests = "Invalid guest number, please enter a value between 1 to 10";
@@ -82,7 +82,7 @@ const BookingForm = ({ state, dispatch }) => {
       validate,
       validateOnMount: true, // new step 3: 
       onSubmit: values => {
-        alert(JSON.stringify(values, null, 4));
+        alert(JSON.stringify(values, null, 4));  // a placeholder for onSubmit function
       }
     })
 
@@ -93,7 +93,7 @@ const BookingForm = ({ state, dispatch }) => {
       // console.log(formik.values);
       // console.log("state: ", state);
 
-    })
+    }, [])
 
 
     
@@ -226,6 +226,8 @@ const BookingForm = ({ state, dispatch }) => {
                     checked={formik.values.seatingOption === "Indoor"}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    
+                    aria-describedby={formik.touched.seatingOption && formik.errors.seatingOption ? "seatingOption-error": undefined}
                   />
                   <label htmlFor="seatingOption1">Indoor</label>
               </div>
@@ -238,6 +240,7 @@ const BookingForm = ({ state, dispatch }) => {
                     checked={formik.values.seatingOption === "Outdoor"}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
+                    aria-describedby={formik.touched.seatingOption && formik.errors.seatingOption ? "seatingOption-error": undefined}
                   />
                   <label htmlFor="seatingOption2">Outdoor</label>
               </div>
