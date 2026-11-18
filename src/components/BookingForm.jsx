@@ -89,8 +89,8 @@ const BookingForm = ({ state, dispatch }) => {
     const navigate = useNavigate();
 
     useEffect(() => {
-      console.log("useEffect hook BookingForm.jsx");
-      console.log(formik.values);
+      // console.log("useEffect hook BookingForm.jsx");
+      // console.log(formik.values);
       // console.log("state: ", state);
 
     })
@@ -285,7 +285,7 @@ const BookingForm = ({ state, dispatch }) => {
             text="Reserve Now"
             type="submit"
             id="reserve_button"
-            disabled={!formik.isValid } // new step 7
+            disabled= { !formik.isValid || formik.isSubmitting } // new step 7
           />
         </form>
       </section>
