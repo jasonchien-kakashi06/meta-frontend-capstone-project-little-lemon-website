@@ -12,11 +12,13 @@ const seededRandom = function (seed) {
 /**
  * 
  * @param {*} date 
- * @returns {Array}
+ * @returns {Array} returns an array of time in string
  */
 // ["17:00", "17:30", "18:00", "18:30", "20:00", "20:30"]
 export const fetchAPI = function(date) {
     let result = [];
+    // console.log("fetchAPI function");
+    // console.log(`date ${date}`);
     // original API code
     // let random = seededRandom(date.getDate());
     

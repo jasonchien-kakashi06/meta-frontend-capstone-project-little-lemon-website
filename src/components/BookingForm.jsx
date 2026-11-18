@@ -5,8 +5,8 @@ import { formatTime12Hour } from "../utils/formatTime.js"
 import { useNavigate } from "react-router-dom";
 import { submitAPI } from "../utils/metaAPI.js";
 import { RESERVATION_STORAGE_KEY } from "../utils/storageKeys";
-import { UPDATE_RESERVATION_TIMES } from "./BookingPage.jsx";
 import { useFormik } from 'formik';
+import { UPDATE_RESERVATION_TIMES } from "../utils/reservationActions.js";
 
 
 const isNotEmpty = (input) => {
@@ -86,12 +86,20 @@ const BookingForm = ({ state, dispatch }) => {
       }
     })
 
+    const handleDateChange = (e) => {
+      formik.handleChange(e);                                               // 1 call the formik handle change to udpate the date field's value
+      const selectedDate = e.target.value; 
+      dispatch({type: UPDATE_RESERVATION_TIMES, payload: selectedDate });   // 2 dispatch the new selected date and the action.type to the updateTimes reducer
+      formik.setFieldValue("reservationTime", "");                          // 3 reset the reservationTime filed as an empty string in case of containing invalid time from the previous date
+      formik.setFieldTouched("reservationTime", false, false);              // 4 set the field untocuehd and set shouldValid to false
+    }
     const navigate = useNavigate();
 
+
     useEffect(() => {
-      // console.log("useEffect hook BookingForm.jsx");
+      console.log("useEffect hook BookingForm.jsx");
       // console.log(formik.values);
-      // console.log("state: ", state);
+      console.log("state: ", state);
 
     }, [])
 
@@ -157,7 +165,8 @@ const BookingForm = ({ state, dispatch }) => {
               type="date"
               // formik integration
               value={formik.values.date}
-              onChange={formik.handleChange}
+              // onChange={formik.handleChange}
+              onChange={handleDateChange}
               onBlur={formik.handleBlur}
               aria-invalid={formik.touched.date && formik.errors.date ? "true" : "false"}
               aria-describedby={formik.touched.date && formik.errors.date ? "date-error": undefined}
@@ -178,6 +187,7 @@ const BookingForm = ({ state, dispatch }) => {
               value={formik.values.reservationTime}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
+              disabled={!formik.values.date}
               aria-invalid={formik.touched.reservationTime && formik.errors.reservationTime ? "true" : "false"}
               aria-describedby={formik.touched.reservationTime && formik.errors.reservationTime ? "reservationTime-error": undefined}
             >

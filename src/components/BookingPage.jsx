@@ -2,6 +2,7 @@ import { useReducer } from "react";
 import BookingForm from "./BookingForm";
 import BookingHero from "./sections/BookingHero";
 import { fetchAPI } from "../utils/metaAPI.js"
+import { UPDATE_RESERVATION_TIMES } from "../utils/reservationActions.js";
 
 // export the function for ease of unit testing
 export function initializeTimes() {
@@ -12,10 +13,11 @@ export function initializeTimes() {
         };
 };
 
-export const UPDATE_RESERVATION_TIMES = "UPDATE_RESERVATION_TIMES"
 
 // updateTime is the reducer
 export function updateTimes(state, action) {
+    // console.log("updateTimes reducer");
+    // update the state based on the action object's type
     switch(action.type) {
         case UPDATE_RESERVATION_TIMES: {
             const selectedDate = action.payload;
@@ -24,13 +26,18 @@ export function updateTimes(state, action) {
             if(!selectedDate) {
                 return state;
             } else {
+                // fetchAPI() => return an array of time in string with the `selectedDate` as the parameter
                 const reservationTimes = fetchAPI(selectedDate); 
-                return {
+                const newState = {
                     ...state,
                     reservationList: reservationTimes,
                 }
+                // console.log(newState);
+                return newState;
             }
         }
+        // default state, return state as is
+        // in our case we are not throwing an error message
         default:
             console.log("default case");
             return state;

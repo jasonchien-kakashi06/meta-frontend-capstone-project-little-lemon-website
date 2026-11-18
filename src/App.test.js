@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from "react-router-dom";
 import App from './App';
-import { initializeTimes, updateTimes, UPDATE_RESERVATION_TIMES } from "./components/BookingPage";
-
+import { initializeTimes, updateTimes,  } from "./components/BookingPage";
+import { UPDATE_RESERVATION_TIMES } from "./utils/reservationActions.js";
 // testing routing smoke test
 describe("BookingPage routing smoke test", () => {
   test("Renders BookingPage component when navigating to /booking", () => {
