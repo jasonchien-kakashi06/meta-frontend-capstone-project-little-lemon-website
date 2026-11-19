@@ -83,7 +83,7 @@ const BookingForm = ({ state, dispatch }) => {
       validateOnMount: true, 
       // custom onSubmit handler
         onSubmit: (values, { setSubmitting }) => {
-          alert(JSON.stringify(values, null, 4));  // debugging message
+          // alert(JSON.stringify(values, null, 4));  // debugging message
           const isSuccess = submitAPI(values);
 
           if(isSuccess) {
@@ -95,7 +95,7 @@ const BookingForm = ({ state, dispatch }) => {
 
           }
           // else: stay on the form (an error message can be added later)
-          setSubmitting(false);     // we need to call `setSubmittting(false)` on our own because our onSubmit function is synchornous
+          setSubmitting(false);     // we need to call `setSubmitting(false)` on our own because our onSubmit function is synchrnous
         }
 
 
@@ -112,12 +112,11 @@ const BookingForm = ({ state, dispatch }) => {
 
 
 
-    useEffect(() => {
-      // console.log("useEffect hook BookingForm.jsx");
-      // console.log(formik.values);
-      // console.log("state: ", state);
-
-    }, [])
+    // useEffect(() => {
+    //   // console.log("useEffect hook BookingForm.jsx");
+    //   // console.log(formik.values);
+    //   // console.log("state: ", state);
+    // }, [])
 
 
     
