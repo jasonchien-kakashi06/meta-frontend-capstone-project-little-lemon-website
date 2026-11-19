@@ -66,6 +66,8 @@ const validate = values => {
 }
 
 const BookingForm = ({ state, dispatch }) => {
+    const navigate = useNavigate();
+
     const formik = useFormik({
       initialValues: {
         fullName: "",
@@ -76,14 +78,27 @@ const BookingForm = ({ state, dispatch }) => {
         seatingOption: "",    
         occasion: "None",     
         comment: "",
-        
-        
       }, 
       validate,
       validateOnMount: true, 
-      onSubmit: values => {
-        alert(JSON.stringify(values, null, 4));  // a placeholder for onSubmit function
-      }
+      // custom onSubmit handler
+        onSubmit: (values, { setSubmitting }) => {
+          alert(JSON.stringify(values, null, 4));  // debugging message
+          const isSuccess = submitAPI(values);
+
+          if(isSuccess) {
+            // set formData to the localStorage with the key of `RESERVATION_STORAGE_KEY`
+            localStorage.setItem(RESERVATION_STORAGE_KEY, JSON.stringify(values));
+            // redirect to `/booking-confirmed` url and pass along the `values` data as an object
+            // replace: true it will replace the current entry in the history stack instead of adding a new entry
+            navigate("/booking-confirmed", { state: values, replace: true });
+
+          }
+          // else: stay on the form (an error message can be added later)
+          setSubmitting(false);     // we need to call `setSubmittting(false)` on our own because our onSubmit function is synchornous
+        }
+
+
     })
 
     const handleDateChange = (e) => {
@@ -93,7 +108,8 @@ const BookingForm = ({ state, dispatch }) => {
       formik.setFieldValue("reservationTime", "");                          // 3 reset the reservationTime filed as an empty string in case of containing invalid time from the previous date
       formik.setFieldTouched("reservationTime", false, false);              // 4 set the field untocuehd and set shouldValid to false
     }
-    const navigate = useNavigate();
+
+
 
 
     useEffect(() => {

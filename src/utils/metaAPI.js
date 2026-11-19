@@ -39,4 +39,5 @@ export const fetchAPI = function(date) {
 // accepts the bookingForm data as a parameter and will return true if the data was successfully submitted.
 export const submitAPI = function(formData) {
     return true;
+    // return false; // temporarily added for testing purpose
 };
