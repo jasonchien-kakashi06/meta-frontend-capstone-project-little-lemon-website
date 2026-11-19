@@ -59,7 +59,7 @@ const validate = values => {
   }
 
   if(!values.seatingOption) {
-    errors.seatingOption = "Pleaese choose a seating option";
+    errors.seatingOption = "Please choose a seating option";
   }
 
   return errors;
@@ -71,16 +71,16 @@ const BookingForm = ({ state, dispatch }) => {
         fullName: "",
         email: "",
         date: "",
-        reservationTime: "",  // new step 1
+        reservationTime: "",  
         guests: "1",
-        seatingOption: "",    // new step 1
-        occasion: "None",     // new step 1
+        seatingOption: "",    
+        occasion: "None",     
         comment: "",
         
         
       }, 
       validate,
-      validateOnMount: true, // new step 3: 
+      validateOnMount: true, 
       onSubmit: values => {
         alert(JSON.stringify(values, null, 4));  // a placeholder for onSubmit function
       }
@@ -97,9 +97,9 @@ const BookingForm = ({ state, dispatch }) => {
 
 
     useEffect(() => {
-      console.log("useEffect hook BookingForm.jsx");
+      // console.log("useEffect hook BookingForm.jsx");
       // console.log(formik.values);
-      console.log("state: ", state);
+      // console.log("state: ", state);
 
     }, [])
 
@@ -121,7 +121,6 @@ const BookingForm = ({ state, dispatch }) => {
               type="text"
               name="fullName"
               id="fullName"
-              // formik integration
               value={formik.values.fullName}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -143,7 +142,6 @@ const BookingForm = ({ state, dispatch }) => {
               name="email"
               id="email"
               type="email"
-              // formik integration
               value={formik.values.email}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -163,10 +161,8 @@ const BookingForm = ({ state, dispatch }) => {
               name="date"
               id="date"
               type="date"
-              // formik integration
               value={formik.values.date}
-              // onChange={formik.handleChange}
-              onChange={handleDateChange}
+              onChange={handleDateChange} // custom handler and it calls formik's handleChange handler
               onBlur={formik.handleBlur}
               aria-invalid={formik.touched.date && formik.errors.date ? "true" : "false"}
               aria-describedby={formik.touched.date && formik.errors.date ? "date-error": undefined}
@@ -215,7 +211,6 @@ const BookingForm = ({ state, dispatch }) => {
               name="guests"
               id="guests"
               type="number"
-              // formik integration
               value={formik.values.guests}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -298,7 +293,7 @@ const BookingForm = ({ state, dispatch }) => {
             text="Reserve Now"
             type="submit"
             id="reserve_button"
-            disabled= { !formik.isValid || formik.isSubmitting } // new step 7
+            disabled= { !formik.isValid || formik.isSubmitting }
           />
         </form>
       </section>
