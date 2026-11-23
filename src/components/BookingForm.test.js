@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from "react-router-dom";
 
 import { RESERVATION_STORAGE_KEY } from '../utils/storageKeys';
@@ -12,7 +12,7 @@ describe("BookingForm localStorage behaviour", () => {
     localStorage.clear();
   });
 
-  test("writes reservation data to localStorage on successful submit", () => {
+  test("writes reservation data to localStorage on successful submit", async () => {
     render(
       <MemoryRouter>
         <BookingForm state={{reservationList: ["17:00", "18:00"]}} dispatch={jest.fn()} />
@@ -32,14 +32,16 @@ describe("BookingForm localStorage behaviour", () => {
     userEvent.click(screen.getByLabelText(/indoor/i));
 
     userEvent.click(screen.getByRole("button", { name: /reserve now/i}));
-    // get the formData in the localStorage
-    const stored = JSON.parse(localStorage.getItem(RESERVATION_STORAGE_KEY));
-
-    // confirm the formData with the localStorage
-    expect(stored).toEqual(validReservationInput);
+    await waitFor(() => {
+      // get the formData in the localStorage
+      const stored = JSON.parse(localStorage.getItem(RESERVATION_STORAGE_KEY));
+      // confirm the formData with the localStorage
+      expect(stored).toEqual(validReservationInput);
   });
+    })
 
-  test("shows full name error after blur, then clears it when valid", () => {
+
+  test("shows full name error after blur, then clears it when valid", async () => {
     render(
       <MemoryRouter>
         <BookingForm state={{reservationList: []}} dispatch={jest.fn()} />
@@ -49,9 +51,16 @@ describe("BookingForm localStorage behaviour", () => {
     const input = screen.getByLabelText(/full name/i);
     userEvent.click(input);
     userEvent.tab();
-    expect(screen.getByText(/full name is required/i)).toBeInTheDocument();
+    // need to wait for formik's validate function
+    // use findByText is it returns a promise
+    expect(await screen.findByText(/full name is required/i)).toBeInTheDocument();
+
+    // original code for checking the full name's validation message
+    // getByLabelText is synchronous
+    // expect(await screen.getByLabelText(/full name is required/i)).toBeInTheDocument();
 
     userEvent.type(input, "John Doe");
-    expect(screen.queryByText(/full name is required/i)).not.toBeInTheDocument();
+    // need to wait for formik's validate function
+    await waitFor(() => expect(screen.queryByText(/full name is required/i)).not.toBeInTheDocument());
   });
 })

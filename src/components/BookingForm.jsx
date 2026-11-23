@@ -39,17 +39,18 @@ const isValidGuests = (input) => {
 // a custom validation function for formik
 const validate = values => {
   const errors = { };
+  console.log("running validate function");
   if(!isNotEmpty(values.fullName)) {
-    errors.fullName = "Required";
+    errors.fullName = "Full name is required";
   }
 
   if(!values.email) {
-    errors.email = "Required";
+    errors.email = "Email is required";
   } else if (!isValidEmail(values.email)) {
     errors.email = "Invalid email address, valid email format: john@example.com"
   }
   if(!values.date) {
-    errors.date = "Required";
+    errors.date = "Rerservation date is required";
   }
   if(!values.reservationTime) {
     errors.reservationTime = "Please choose a reservation time";
