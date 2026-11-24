@@ -12,7 +12,7 @@ describe("ConfirmedBooking data source fallback", () => {
 
   test("branch 1: renders using router location.state when present", () => {
     render(
-      <MemoryRouter initialEntries={[{ pathname: "/booking-confirmed", state: mockReservation}]}>
+      <MemoryRouter initialEntries={[{ pathname: "/booking-confirmed", state: mockReservation}]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ConfirmedBooking />
       </MemoryRouter>
     )
@@ -23,7 +23,7 @@ describe("ConfirmedBooking data source fallback", () => {
     localStorage.setItem(RESERVATION_STORAGE_KEY, JSON.stringify(mockReservation));
 
     render(
-      <MemoryRouter initialEntries={["/booking-confirmed"]}>
+      <MemoryRouter initialEntries={["/booking-confirmed"]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ConfirmedBooking />
       </MemoryRouter>
     );
@@ -33,7 +33,7 @@ describe("ConfirmedBooking data source fallback", () => {
 
   test("branch 3: redirects to /booking when neither state nor localStorage data exists", () => {
     render(
-      <MemoryRouter initialEntries={["/booking-confirmed"]}>
+      <MemoryRouter initialEntries={["/booking-confirmed"]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes> 
           <Route path="/booking-confirmed" element={<ConfirmedBooking />} />
           <Route path="/booking" element={<div>Book Your Reservation</div>} />

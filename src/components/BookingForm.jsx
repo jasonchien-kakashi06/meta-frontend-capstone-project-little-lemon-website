@@ -39,7 +39,7 @@ const isValidGuests = (input) => {
 // a custom validation function for formik
 const validate = values => {
   const errors = { };
-  console.log("running validate function");
+  // console.log("running validate function");
   if(!isNotEmpty(values.fullName)) {
     errors.fullName = "Full name is required";
   }

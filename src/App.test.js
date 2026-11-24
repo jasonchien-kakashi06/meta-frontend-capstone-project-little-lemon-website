@@ -5,15 +5,14 @@ import { initializeTimes, updateTimes,  } from "./components/BookingPage";
 import { UPDATE_RESERVATION_TIMES } from "./utils/reservationActions.js";
 // testing routing smoke test
 describe("BookingPage routing smoke test", () => {
-  test("Renders BookingPage component when navigating to /booking", () => {
+  test("Renders BookingPage component when navigating to /booking", async () => {
     render(
-      <MemoryRouter initialEntries={["/booking"]}>
+      <MemoryRouter initialEntries={["/booking"]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <App />
       </MemoryRouter>
     );
 
-    const bookingPageHeader = screen.getByText("Book Your Reservation");
-    expect(bookingPageHeader).toBeInTheDocument();
+    expect(await screen.findByText("Book Your Reservation")).toBeInTheDocument();
   });
 
   // previos unit test for testing the initializeTimes function
