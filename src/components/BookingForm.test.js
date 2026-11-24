@@ -39,8 +39,8 @@ describe("BookingForm localStorage behaviour", () => {
       const stored = JSON.parse(localStorage.getItem(RESERVATION_STORAGE_KEY));
       // confirm the formData with the localStorage
       expect(stored).toEqual(validReservationInput);
-  });
-    })
+    });
+  })
 
 
   test("shows full name error after blur, then clears it when valid", async () => {
@@ -139,13 +139,18 @@ describe("BooingForm validation and behaviour", () => {
     await waitFor(() => expect(screen.queryByText(/Invalid email address, valid email format: john@example.com/i)).not.toBeInTheDocument());
   })
 
-  test("time select is disabled until a date is chosen", () => {
+  test("time select is disabled until a date is chosen", async () => {
     render(
       <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <BookingForm state={{reservationList: []}} dispatch={jest.fn()} />
       </MemoryRouter>
     );
-    expect(screen.getByLabelText(/choose reservation time/i)).toBeDisabled();
+
+    // original 
+    // expect(screen.getByLabelText(/choose reservation time/i)).toBeDisabled();
+
+    // new for fixing the `act(...)` console.error caused by formik
+    await waitFor(() => expect(screen.getByLabelText(/choose reservation time/i)).toBeDisabled());
   });
 
   test("changing the date dispatches UPDATE_RESERVATION_TIMES and resets the time", async () => {

@@ -11,7 +11,7 @@ describe("BookingPage routing smoke test", () => {
         <App />
       </MemoryRouter>
     );
-
+    // new
     expect(await screen.findByText("Book Your Reservation")).toBeInTheDocument();
   });
 
