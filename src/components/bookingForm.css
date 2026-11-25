@@ -116,6 +116,29 @@ form * {
     font-family: "Karla", sans-serif;
 }
 
+.primary-btn:disabled {
+    background-color: #e0e0e0;
+    color: #9e9e9e;
+    cursor: not-allowed;
+}
+
+/* .errorMessage {
+    color: #b00020;
+    font-size: 1rem;
+    margin: 0.25rem 0 0;
+}
+.formFieldContainer input[aria-invalid="true"] {
+    border-width: 2px;
+    border-color: #b00020;
+} */
+
+/* styling for formik form integartion */
+.error {
+  font-size: 18px;
+  color: #e53e3e;
+  margin-top: 0.25rem;
+}
+
 /* desktop design */
 @media screen and (max-width: 1024px) {
     #bookingFormTitle {
