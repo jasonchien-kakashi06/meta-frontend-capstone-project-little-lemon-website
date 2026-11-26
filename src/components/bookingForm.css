@@ -76,6 +76,19 @@ form * {
     font-size: 20px;
 }
 
+
+/* .formFieldContainer #date {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+} */
+
+.formFieldContainer #date::-webkit-calendar-picker-indicator {
+    order: -1;    
+    margin:0;
+    cursor: pointer;
+}
+
 .formFieldContainer select {
     padding: 0.5rem;
     border: 1px solid #999;
