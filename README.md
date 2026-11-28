@@ -13,10 +13,10 @@ The project involves developing a modern, responsive website for Little Lemon. T
 
 > **Note:** The “Menu”, “Order Online” and “Login” functionality are not within the scope of the project.
 
-## Screenshots
+# Screenshots
 This is a placeholder. Screenshots will be provided afterwards.
 
-## Technologies Used
+# Technologies Used
 - HTML & CSS
 - JavaScript
 - React
@@ -24,8 +24,18 @@ This is a placeholder. Screenshots will be provided afterwards.
 - Formik (React form management and validation library)
 - Octicons (icon library)
 
-## Features
+# Features
 - **Responsive Design:** The website is designed to be fully responsive, providing an optimal user experience across a wide range of devices and screen sizes.
 - **Interactive Elements:** Interactive elements such as buttons, navigation links, and forms enhance the overall user experience.
 - **Form Management & Validation:** Formik is used to manage form state and handle client-side form validation, helping ensure data integrity and validate user input.
 - **Icon Integration:** Octicons are used to enhance the website's visual presentation and improve the user interface.
+
+# Technical Implementations
+
+# Design Process
+
+# Installation and Setup
+
+# Unit Testing
+
+# Author
