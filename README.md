@@ -1,70 +1,31 @@
-# Getting Started with Create React App
+# Little Lemon Website – Meta Coursera Capstone Project
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This repository contains the final assignment of the **Little Lemon Website** for the ["Front-End Developer Capstone"](https://www.coursera.org/learn/meta-front-end-developer-capstone) course,
+part of ["Meta Front-End Developer Professional Certificate"](https://www.coursera.org/professional-certificates/meta-front-end-developer)
 
-## Available Scripts
+# Project Summary
 
-In the project directory, you can run:
+## Introduction
+The **Little Lemon Website** is a web development project created as part of the **Front-End Developer Capstone** course on Coursera. It showcases an online platform for a restaurant specializing in Meditterranean cuisine. The website features an online reservation system that allows guests to book a table conveniently.
 
-### `npm start`
+## Project Overview
+The project involves developing a modern, responsive website for Little Lemon. The development process began with designing wireframes and prototypes using Figma during the design phase. Following the design phase, we proceeded to implementation, with the online reservation system serving as the project's key feature. Additionally, we were required to write comprehensive tests to ensure the application's reliability.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+> **Note:** The “Menu”, “Order Online” and “Login” functionality are not within the scope of the project.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Screenshots
+This is a placeholder. Screenshots will be provided afterwards.
 
-### `npm test`
+## Technologies Used
+- HTML & CSS
+- JavaScript
+- React
+- React Router
+- Formik (React form management and validation library)
+- Octicons (icon library)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Features
+- **Responsive Design:** The website is designed to be fully responsive, providing an optimal user experience across a wide range of devices and screen sizes.
+- **Interactive Elements:** Interactive elements such as buttons, navigation links, and forms enhance the overall user experience.
+- **Form Management & Validation:** Formik is used to manage form state and handle client-side form validation, helping ensure data integrity and validate user input.
+- **Icon Integration:** Octicons are used to enhance the website's visual presentation and improve the user interface.
