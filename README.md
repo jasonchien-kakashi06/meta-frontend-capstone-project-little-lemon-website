@@ -32,6 +32,21 @@ This is a placeholder. Screenshots will be provided afterwards.
 
 # Technical Implementations
 
+## 1. React – Component-Based Architecture
+The application uses React's component-bsed architecture to organize the user interface into reusable components. This approach improves code maintainability, reduces code duplication, and makes individual components easier to manage.
+
+## 2. React Hooks – State Management
+React's `useState` Hook is used to manage component-level state, allowing the interface to respond dynamically to user interactions. For example, form input values and available reservation options are managed through React state.
+
+## 3. React Router – Client-Side Navigation
+React Router is implemented to provide client-side navigation between different pages of the application without requiring a full browser page reload. This allows users to navigate between the home page and reservation page while maintaining a smooth browsing experience.
+
+## 4. Formik – Form Management and Validation
+Formik is used to manage the reservation form's state, handle form submissions, and perform client-side validation. Validation rules are applied to ensure that users provide the required information and that their input meets the expected format before submission.
+
+## 5. Responsive Design – CSS
+CSS media queries and responsive layout techniques are implemented to adapt the website's layout to different screen sizes. This ensures that the application provides a consistent user experience across the desktop, tablet, and mobile devices.
+
 # Design Process
 
 # Installation and Setup
