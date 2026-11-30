@@ -32,7 +32,7 @@ header nav ul {
 
 header nav ul a {
     font-family: "Markazi Text", serif;
-    font-size: 1rem;
+    font-size: 1.3rem;
 }
 
 /* Stage 1 Hiding the desktop nav & showing the hamburger icon at 850 px */
