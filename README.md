@@ -104,8 +104,83 @@ Formik is used to manage the reservation form's state, handle form submissions, 
 ## 5. Responsive Design – CSS
 CSS media queries and responsive layout techniques are implemented to adapt the website's layout to different screen sizes. This ensures that the application provides a consistent user experience across the desktop, tablet, and mobile devices.
 
+
 # Installation and Setup
 
-# Unit Testing
+Follow the steps below to clone the repository, install the required dependencies, and run the application locally.
+
+## 1. Prerequisites
+
+Before getting started, ensure that you have the following installed:
+
+- [Node.js](https://nodejs.org/) (includes npm)
+- An IDE or code editor, such as [Visual Studio Code](https://code.visualstudio.com/)
+
+## 2. Clone the repository
+
+Clone the project repository to your local machine using the following command:
+
+```bash
+git clone https://github.com/jasonchien-kakashi06/meta-frontend-capstone-project-little-lemon-website.git
+```
+
+## 3. Navigate to the project directory
+
+```bash
+cd meta-frontend-capstone-project-little-lemon-website
+```
+
+## 4. Install the required dependencies
+
+```bash
+npm install
+```
+
+This command installs the packages and dependencies specified in the project's `package.json` file.
+
+## 5. Start the application
+
+```bash
+npm run start
+```
+
+This command starts the development server. Once the server is running, open your web browser and navigate to:
+
+`http://localhost:3000`
+
+**Note:** If port `3000` is already in use, the development server may prompt you to use another available port, such as `3001`.
+
+You are now ready to explore the Little Lemon Website!
+
+# Automated Testing
+
+## Overview
+
+The **Little Lemon Website** includes automated tests to verify the functionality and expected behaviour of key application features. The test suite covers several aspects of the application, including:
+
+- **Routing**: Verifying that navigation between different pages works as expected.
+- **Booking Form Validation**: Ensuring that user input is validated according to the defined validation rules.
+- **Booking Form Submission**: Verifying that the booking form handles submissions correctly and that the expected behaviour occurs when users submit their reservation details.
+
+## Running Tests
+
+The project uses Jest and React Testing Library for automated testing.
+
+To run the test suite, execute the following command in your terminal:
+
+```bash
+npm run test
+```
+
+This command starts the Jest test runner in interactive watch mode, allowing tests to run again when relevant files change.
+
+`Press Ctrl + C` in the terminal to stop the test runner.
 
 # Author
+
+Hi, I'm Jason Chien, a Front-End Developer with a passion for creating elegant and functional web experiences. With a background in Computer Science, I am dedicated to building robust, user-centric solutions that make a positive impact.
+
+Feel free to connect with me on LinkedIn or explore my GitHub repositories to learn more about my work.
+
+[![linkedin](https://img.shields.io/badge/Jason_Chien-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jason-chien/)
+
