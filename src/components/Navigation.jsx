@@ -24,7 +24,7 @@ const Navigation = () => {
             <nav>
                 <ul>
                     <li><Link to="/">Home</Link></li>
-                    <li><Link onClick={handleClick("about")}>About</Link></li>
+                    <li><Link to="/" onClick={handleClick("about")}>About</Link></li>
                     <li><Link to="/">Menu</Link></li>
                     <li><Link to="/booking">Reservation</Link></li>
                     <li><Link to="/">Order Online</Link></li>
@@ -46,7 +46,7 @@ const Navigation = () => {
                 </div>
                 <nav className="dropdown">
                     <Link to="/">Home</Link>
-                    <Link onClick={handleClick("about")}>About</Link>
+                    <Link to="/" onClick={handleClick("about")}>About</Link>
                     <Link to="/">Menu</Link>
                     <Link to="/booking">Reservation</Link>
                     <Link to="/">Order Online</Link>
