@@ -7,12 +7,24 @@ const Navigation = () => {
     const [dropDown, toggleDropdown] = useState(false);
     const ANIMATION_DURATION = 200;
     // const ANIMATION_DURATION = 2000;
+
+
+    const handleClick = (anchor) => () => {
+        const id = `${anchor}-section`;
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            })
+        }
+    }
     return (
         <>
             <nav>
                 <ul>
                     <li><Link to="/">Home</Link></li>
-                    <li><Link to="/">About</Link></li>
+                    <li><Link onClick={handleClick("about")}>About</Link></li>
                     <li><Link to="/">Menu</Link></li>
                     <li><Link to="/booking">Reservation</Link></li>
                     <li><Link to="/">Order Online</Link></li>
@@ -34,14 +46,11 @@ const Navigation = () => {
                 </div>
                 <nav className="dropdown">
                     <Link to="/">Home</Link>
-                    <Link to="/">About</Link>
+                    <Link onClick={handleClick("about")}>About</Link>
                     <Link to="/">Menu</Link>
                     <Link to="/booking">Reservation</Link>
-                    { /* temporary added for testing purpose */ }
-                    {/* <Link to="/booking-confirmed">Confirmed Booking</Link> */}
                     <Link to="/">Order Online</Link>
-                    { /* commented out for testing purpose }
-                    {/* <Link to="/">Login</Link> */}
+                    <Link to="/">Login</Link>
 
                 </nav>
             </div>

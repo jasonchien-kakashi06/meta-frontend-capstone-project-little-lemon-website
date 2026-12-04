@@ -25,7 +25,7 @@ const Home = () => {
             </section>
 
             { /* about section */ }
-            <section aria-label="About Section" className="about-section twelveColGrid">
+            <section aria-label="About Section" className="about-section twelveColGrid" id="about-section">
                 <About />
             </section>
 
