@@ -1,6 +1,6 @@
 import "./header.css";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const Navigation = () => {
     // state for enabling the display of hamburger dropdown for mobile navigation 
@@ -8,23 +8,35 @@ const Navigation = () => {
     const ANIMATION_DURATION = 200;
     // const ANIMATION_DURATION = 2000;
 
+    // const homePageHandleClick = (anchor) => () => {
+    //     const currentPath = window.location.pathname;
+    //     if(currentPath !== "/") {
+    //         navigate("/");
+    //     }
+    //     const id = `${anchor}-section`;
+    //     const element = document.getElementById(id);
+    //     if (element) {
+    //         element.scrollIntoView({
+    //             behavior: "smooth",
+    //             block: "start",
+    //         })
+    //     }
+    // }
 
-    const handleClick = (anchor) => () => {
-        const id = `${anchor}-section`;
-        const element = document.getElementById(id);
-        if (element) {
-            element.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-            })
-        }
-    }
+    useEffect(() => {
+        console.log("Navigation");
+        const currentUrl = window.location.href;
+        console.log(`currentUrl: ${currentUrl}`);
+        const currentPath = window.location.pathname;
+        console.log(`currentPath: ${currentPath}`)
+    }, [])
     return (
         <>
             <nav>
                 <ul>
                     <li><Link to="/">Home</Link></li>
-                    <li><Link to="/" onClick={handleClick("about")}>About</Link></li>
+                    {/* <li><Link to="/" onClick={homePageHandleClick("about")}>About</Link></li> */}
+                    <li><Link to="/#about-section">About</Link></li>
                     <li><Link to="/">Menu</Link></li>
                     <li><Link to="/booking">Reservation</Link></li>
                     <li><Link to="/">Order Online</Link></li>
@@ -46,7 +58,8 @@ const Navigation = () => {
                 </div>
                 <nav className="dropdown">
                     <Link to="/">Home</Link>
-                    <Link to="/" onClick={handleClick("about")}>About</Link>
+                    {/* <Link onClick={homePageHandleClick("about")}>About</Link> */}
+                    <li><Link to="/#about-section">About</Link></li>
                     <Link to="/">Menu</Link>
                     <Link to="/booking">Reservation</Link>
                     <Link to="/">Order Online</Link>
