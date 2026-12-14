@@ -9,6 +9,7 @@ const Home = () => {
             { /* hero section */ }
             <section aria-label="Hero Section" className="twelveColGrid hero-section">
                 <Hero />
+                { /* testing */ }
             </section>
             
 
